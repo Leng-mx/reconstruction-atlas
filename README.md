@@ -8,7 +8,7 @@ The default view starts in 2016 and pools mentions over 13 weeks. Use From and T
 
 A scheduled GitHub Actions run refreshes the archive on Mondays at 10:23 UTC (18:23 in Shanghai) and publishes it to Pages. [Weekly run history](https://github.com/Leng-mx/reconstruction-atlas/actions/workflows/weekly.yml)
 
-Codex checks official conference listings and GitHub star counts each Monday at 11:05 UTC. Select **3DGS** to open the linked conference timeline. It indexes 1,498 papers and accepted presentations across 19 venues in 2023–2027. Select a paper title to visit its source. [Open the paper timeline](https://leng-mx.github.io/reconstruction-atlas/3dgs.html)
+Codex checks official conference listings and GitHub star counts each Monday at 11:05 UTC. Select **3DGS** to open the linked conference timeline. It indexes 1,499 papers and accepted presentations across 19 venues in 2023–2027. Select a paper title to visit its source. [Open the paper timeline](https://leng-mx.github.io/reconstruction-atlas/3dgs.html)
 
 The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Application Histomap*. Instrument Serif and Inter are distributed under the SIL Open Font License. [Design reference](https://xiangchen-dvi.github.io/llm-application-trend/) · [Instrument Serif license](assets/fonts/Instrument-Serif-LICENSE.txt) · [Inter license](assets/fonts/Inter-LICENSE.txt)
 
@@ -19,7 +19,7 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 
 <!-- BEGIN TIMELINE PAPERS -->
 
-**1,498 papers and accepted presentations across 19 venues in 2023–2027 (2026-12-05).**
+**1,499 papers and accepted presentations across 19 venues in 2023–2027 (2026-12-05).**
 
 <details><summary>2023 · 1 paper</summary>
 
@@ -858,7 +858,7 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 
 </details>
 
-<details><summary>2026 · 677 papers</summary>
+<details><summary>2026 · 678 papers</summary>
 
 #### Per-scene optimization (402)
 
@@ -1267,7 +1267,7 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 | WACV | [Surgical Gaussian Surfels: Highly Accurate Real-time Surgical Scene Rendering using Gaussian Surfels](<https://openaccess.thecvf.com/content/WACV2026/html/Sunmola_Surgical_Gaussian_Surfels_Highly_Accurate_Real-time_Surgical_Scene_Rendering_using_WACV_2026_paper.html>) | [Code](https://github.com/aloma85/SurgicalGaussianSurfels) | 8 |
 | WACV | [TriaGS: Differentiable Triangulation-Guided Geometric Consistency for 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/WACV2026/html/Tran_TriaGS_Differentiable_Triangulation-Guided_Geometric_Consistency_for_3D_Gaussian_Splatting_WACV_2026_paper.html>) | — | — |
 
-#### Fixed-model priors (135)
+#### Fixed-model priors (136)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
@@ -1363,6 +1363,7 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 | ICRA | [AMG-SLAM: Adaptive Monocular Gaussian SLAM for Efficient Surface Reconstruction](<https://doi.org/10.1109/icra57385.2026.11697405>) | — | — |
 | ICRA | [Diffusion-Guided Generalizable Enhancer for Urban Scene Reconstruction](<https://doi.org/10.1109/icra57385.2026.11696540>) | — | — |
 | ICRA | [GauSem-SLAM: Gaussian Semantic Submaps with Loop Closure for Globally Consistent SLAM](<https://ieeexplore.ieee.org/document/11696589>) | — | — |
+| ICRA | [GaussTwin: Unified Simulation and Correction with Gaussian Splatting for Robotic Digital Twins](<https://doi.org/10.1109/icra57385.2026.11696587>) | [Code](https://github.com/6cyc6/gausstwin) | 32 |
 | ICRA | [GeoGS-SLAM: Online Monocular Reconstruction Using Gaussian Splatting with Geometric Priors](<https://doi.org/10.1109/icra57385.2026.11697048>) | — | — |
 | ICRA | [GGD-SLAM: Monocular 3DGS SLAM Powered by Generalizable Motion Model for Dynamic Environments](<https://doi.org/10.1109/icra57385.2026.11696808>) | — | — |
 | ICRA (program) | [High-Quality Sparse-View Gaussian Splatting without Ground-Truth Camera Poses](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_4.html#wei2i_424>) | — | — |
