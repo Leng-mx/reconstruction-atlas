@@ -55,7 +55,7 @@ function displayName(term) {
 
 function bandPath(slices, term, rowH) {
   const patches = [];
-  const at = (i) => slices[i]?.[term];
+  const at = (i) => slices[i] && slices[i][term];
   const hasSpan = (span) => span && span.right > span.left;
   let right = [],
     left = [];
@@ -107,8 +107,8 @@ function labelPosition(slices, term, rowH, halfWidth, halfHeight, occupied) {
   const radius = halfHeight / rowH;
   const spanAt = (y) => {
     const i = Math.floor(y - 0.5);
-    const a = slices[i]?.[term],
-      b = slices[i + 1]?.[term];
+    const a = slices[i] && slices[i][term],
+      b = slices[i + 1] && slices[i + 1][term];
     if (!a) return y >= i + 1 ? b : null;
     if (!b) return y <= i + 1 ? a : null;
     const t = y - i - 0.5;
@@ -129,7 +129,7 @@ function labelPosition(slices, term, rowH, halfWidth, halfHeight, occupied) {
     let left = Math.max(a.left, b.left),
       right = Math.min(a.right, b.right);
     for (let k = Math.ceil(top - 0.5); k + 0.5 < bottom; k++) {
-      const span = slices[k]?.[term];
+      const span = slices[k] && slices[k][term];
       if (!span) {
         right = -Infinity;
         break;
@@ -161,34 +161,78 @@ function labelPosition(slices, term, rowH, halfWidth, halfHeight, occupied) {
   return best;
 }
 
+function setChartMode(interactive) {
+  const sheet = get("chart-sheet");
+  if (sheet) sheet.classList.toggle("static-sheet", !interactive);
+  ["chart-form", "interaction-hint", "plot", "chart-footer", "key-panel"].forEach((id) => {
+    const node = get(id);
+    if (node) node.hidden = !interactive;
+  });
+  if (!interactive) {
+    ["early-records", "scroll-hint"].forEach((id) => {
+      const node = get(id);
+      if (node) node.hidden = true;
+    });
+    const snapshot = get("chart-fallback");
+    if (snapshot) snapshot.hidden = false;
+  }
+}
+
+async function loadArchive() {
+  const timeout = 8000;
+  let timer;
+  const abort = typeof AbortController === "function" ? new AbortController() : null;
+  const archive = typeof fetch === "function"
+    ? fetch("data/weeks.json", abort ? { signal: abort.signal } : undefined).then((response) => {
+        if (!response.ok) throw new Error("Could not load weekly records");
+        return response.json();
+      })
+    : new Promise((resolve, reject) => {
+        const request = new XMLHttpRequest();
+        request.open("GET", "data/weeks.json");
+        request.timeout = timeout;
+        const fail = () => reject(new Error("Could not load weekly records"));
+        request.onerror = request.ontimeout = fail;
+        request.onload = () => {
+          if (request.status < 200 || request.status >= 300) return fail();
+          try { resolve(JSON.parse(request.responseText)); }
+          catch (error) { reject(error); }
+        };
+        request.send();
+      });
+  try {
+    return await Promise.race([archive, new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new Error("Weekly records timed out"));
+        if (abort) abort.abort();
+      }, timeout);
+    })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function init() {
-  const response = await fetch("data/weeks.json");
-  if (!response.ok) throw new Error("Could not load weekly records");
-  const { terms, weeks } = await response.json();
+  const { terms, weeks } = await loadArchive();
   if (!weeks.length || !terms.length) throw new Error("Empty archive");
   const chart = get("chart");
   const plot = get("plot");
   const canvas = get("plot-canvas");
   const slider = get("week");
-  const settings = get("settings");
   const form = get("chart-form");
   const startInput = get("start-date"),
     endInput = get("end-date");
-  const windowInput = get("smoothing"),
-    widthMode = get("width-mode"),
-    widthInput = get("pixel-width");
+  const windowInput = get("smoothing");
   const errorMessage = get("settings-error");
   const palette = terms.map((t) => ink[t.id] || "#838d82");
   const lastWeek = weeks.length - 1;
   const overview = weeks.findIndex((w) => w.date >= "2016-01-01");
   const defaultStart = Math.max(0, overview);
   const defaultWindow = "13";
-  const defaultWidth = widthInput.value;
   const firstDate = weeks[0].date;
   const lastDate = dayISO(dayTime(weeks[lastWeek].date) + 6 * utcDay);
   const indices = new Map(weeks.map((w, i) => [w.date, i]));
   let windowSize = defaultWindow;
-  let fixedWidth = null;
   let start = defaultStart,
     end = lastWeek;
   let week = end;
@@ -215,7 +259,7 @@ async function init() {
   }
 
   function highlight() {
-    const active = over ?? pinned;
+    const active = over === null ? pinned : over;
     paths.forEach((path, j) => {
       const opacity = active === null || j === active ? "1" : ".45";
       path.style.opacity = opacity;
@@ -243,7 +287,7 @@ async function init() {
   }
 
   function inspect() {
-    const active = over ?? pinned;
+    const active = over === null ? pinned : over;
     const record = weeks[week];
     get("inspect-date").textContent = formatDate(record.date);
     slider.value = week;
@@ -321,16 +365,11 @@ async function init() {
     startInput.value = weeks[start].date;
     endInput.value = weeks[end].date;
     windowInput.value = windowSize;
-    widthMode.value = fixedWidth === null ? "auto" : "fixed";
-    widthInput.value = fixedWidth ?? defaultWidth;
-    get("pixel-field").hidden = fixedWidth === null;
-    get("active-window").textContent =
-      windowSize === "1" ? "Weekly" : `${windowSize} weeks`;
   }
 
   function clearError() {
     errorMessage.hidden = true;
-    [startInput, endInput, windowInput, widthInput].forEach((input) =>
+    [startInput, endInput, windowInput].forEach((input) =>
       input.removeAttribute("aria-invalid"),
     );
   }
@@ -339,37 +378,22 @@ async function init() {
     input.setAttribute("aria-invalid", "true");
     errorMessage.textContent = message;
     errorMessage.hidden = false;
-    input.focus();
   }
 
-  function commit(a, b, smoothing, width, focus = true) {
+  function commit(a, b, smoothing) {
+    if (start === a && end === b && windowSize === smoothing) return;
     const refresh = windowSize !== smoothing;
     start = a;
     end = b;
     windowSize = smoothing;
-    fixedWidth = width;
     over = null;
     if (refresh) calculate();
     hideTip();
     draw();
-    plot.scrollLeft = 0;
-    syncSettings();
-    settings.open = false;
-    if (focus) get("settings-summary").focus({ preventScroll: true });
   }
 
-  function applySettings(range = null) {
+  function applySettings() {
     clearError();
-    if (range) {
-      const first =
-        range === "overview"
-          ? defaultStart
-          : range === "last"
-            ? Math.max(0, lastWeek - 51)
-            : 0;
-      startInput.value = weeks[first].date;
-      endInput.value = weeks[lastWeek].date;
-    }
     for (const [input, name] of [
       [startInput, "a start"],
       [endInput, "an end"],
@@ -405,18 +429,8 @@ async function init() {
       invalid(windowInput, "Enter a positive whole number of weeks.");
       return;
     }
-    const width = widthMode.value === "fixed" ? widthInput.valueAsNumber : null;
-    if (
-      width !== null &&
-      (!Number.isInteger(width) || !widthInput.validity.valid)
-    ) {
-      invalid(
-        widthInput,
-        `Enter a whole width from ${widthInput.min} to ${widthInput.max} pixels.`,
-      );
-      return;
-    }
-    commit(a, b, smoothing, width);
+    commit(a, b, smoothing);
+    return true;
   }
 
   function drawBandLabels(marks, slices, rowH) {
@@ -469,9 +483,8 @@ async function init() {
     get("foundations").hidden = start !== 0 && start !== defaultStart;
     get("early-records").hidden = start !== defaultStart || defaultStart === 0;
     const axis = parseFloat(getComputedStyle(plot).getPropertyValue("--axis"));
-    const width = fixedWidth ?? Math.max(axis + 1, plot.clientWidth);
-    const overflow = fixedWidth !== null && width > plot.clientWidth;
-    canvas.style.width = fixedWidth === null ? "100%" : `${width}px`;
+    const width = Math.max(axis + 1, canvas.clientWidth);
+    const overflow = width > plot.clientWidth;
     plot.tabIndex = overflow ? 0 : -1;
     get("scroll-hint").hidden = !overflow;
     if (overflow) plot.setAttribute("aria-describedby", "scroll-hint");
@@ -486,9 +499,9 @@ async function init() {
     geometry = { axis, height, width, rowH };
     chart.setAttribute("viewBox", "0 0 " + width + " " + height);
     chart.style.height = height + "px";
-    chart
-      .querySelectorAll(":scope > g, :scope > defs")
-      .forEach((n) => n.remove());
+    Array.from(chart.children).forEach((node) => {
+      if (node.localName === "g" || node.localName === "defs") node.remove();
+    });
     const defs = element("defs");
     const hatch = element("pattern", {
       id: "hatch",
@@ -619,7 +632,8 @@ async function init() {
   function hideTip() {
     touchTip = false;
     get("tip").hidden = true;
-    get("week-line")?.setAttribute("visibility", "hidden");
+    const line = get("week-line");
+    if (line) line.setAttribute("visibility", "hidden");
   }
   function pointWeek(event) {
     const box = chart.getBoundingClientRect();
@@ -657,14 +671,15 @@ async function init() {
     detail.textContent =
       formatDate(weeks[week].date) +
       (term === null ? "" : " · " + termStats(week, term));
-    tip.replaceChildren(heading, detail);
+    tip.textContent = "";
+    tip.append(heading, detail);
     tip.hidden = false;
     const tipBox = tip.getBoundingClientRect();
     const viewport = window.visualViewport;
-    const left = viewport?.offsetLeft ?? 0,
-      top = viewport?.offsetTop ?? 0;
-    const width = viewport?.width ?? innerWidth,
-      height = viewport?.height ?? innerHeight;
+    const left = viewport ? viewport.offsetLeft : 0,
+      top = viewport ? viewport.offsetTop : 0;
+    const width = viewport ? viewport.width : innerWidth,
+      height = viewport ? viewport.height : innerHeight;
     tip.style.left =
       Math.max(
         left + 4,
@@ -748,33 +763,22 @@ async function init() {
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    applySettings();
+    if (applySettings()) syncSettings();
   });
   form.addEventListener("input", clearError);
-  widthMode.addEventListener("change", () => {
-    get("pixel-field").hidden = widthMode.value !== "fixed";
+  form.addEventListener("change", applySettings);
+  form.addEventListener("focusout", (event) => {
+    if (event.target.matches("input") && applySettings()) syncSettings();
   });
-  form.querySelectorAll("[data-range]").forEach((button) => {
-    button.addEventListener("click", () => applySettings(button.dataset.range));
-  });
-  get("reset-settings").addEventListener("click", () => {
-    clearError();
-    week = lastWeek;
-    commit(defaultStart, lastWeek, defaultWindow, null);
-  });
-  settings.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !settings.open || event.defaultPrevented)
-      return;
+  windowInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
     event.preventDefault();
-    settings.open = false;
-    get("settings-summary").focus();
-  });
-  document.addEventListener("pointerdown", (event) => {
-    if (settings.open && !settings.contains(event.target))
-      settings.open = false;
+    if (applySettings()) syncSettings();
   });
   get("early-weeks").addEventListener("click", () => {
-    commit(0, lastWeek, windowSize, fixedWidth, false);
+    clearError();
+    commit(0, lastWeek, windowSize);
+    syncSettings();
     plot.focus({ preventScroll: true });
   });
 
@@ -800,19 +804,31 @@ async function init() {
   window.addEventListener("hashchange", () => {
     if (location.hash === "#method") methodNotes.open = true;
   });
+  setChartMode(true);
   draw();
   plot.setAttribute("aria-busy", "false");
-  let measured = plot.clientWidth;
-  new ResizeObserver(() => {
-    if (Math.abs(measured - plot.clientWidth) > 1) {
-      measured = plot.clientWidth;
-      hideTip();
-      draw();
-    }
-  }).observe(plot);
+  let measured = [plot.clientWidth, canvas.clientWidth];
+  const redraw = () => {
+    const next = [plot.clientWidth, canvas.clientWidth];
+    if (next.every((width, i) => width === measured[i])) return;
+    measured = next;
+    hideTip();
+    draw();
+  };
+  if (typeof ResizeObserver === "function") {
+    const resize = new ResizeObserver(redraw);
+    resize.observe(plot);
+    resize.observe(canvas);
+  } else {
+    window.addEventListener("resize", redraw);
+    canvas.addEventListener("pointerup", redraw);
+  }
+  const snapshot = get("chart-fallback");
+  if (snapshot) snapshot.hidden = true;
 }
 init().catch((error) => {
   console.error(error);
+  setChartMode(false);
   get("plot").setAttribute("aria-busy", "false");
   get("load-error").hidden = false;
 });

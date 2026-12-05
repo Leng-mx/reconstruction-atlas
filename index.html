@@ -10,8 +10,8 @@
     />
     <title>Reconstruction Atlas — Term lifecycles</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="atlas.js"></script>
+    <link rel="stylesheet" href="style.css?v=filters-1" />
+    <script defer src="atlas.js?v=filters-1"></script>
   </head>
   <body>
     <a class="skip" href="#atlas">Skip to chart</a>
@@ -55,90 +55,22 @@
       <section id="atlas" class="wrap atlas" aria-labelledby="atlas-title">
         <header class="section-head">
           <div><h2 id="atlas-title">Vocabulary lifecycles</h2></div>
-          <details class="chart-settings" id="settings">
-            <summary id="settings-summary">
-              <span>Chart settings</span
-              ><span id="active-window">13 weeks</span>
-            </summary>
-            <form id="chart-form" class="settings-form" novalidate>
-              <div class="settings-fields">
-                <label
-                  >Start date<input
-                    id="start-date"
-                    type="date"
-                    required
-                    aria-describedby="date-hint"
-                /></label>
-                <label
-                  >End date<input
-                    id="end-date"
-                    type="date"
-                    required
-                    aria-describedby="date-hint"
-                /></label>
-              </div>
-              <p id="date-hint" class="settings-hint">
-                Dates align to UTC Mondays. Both weeks are included.
-              </p>
-              <div
-                class="quick-ranges"
-                role="group"
-                aria-label="Apply a preset date range"
-              >
-                <button type="button" data-range="overview">Since 2016</button>
-                <button type="button" data-range="all">Full archive</button>
-                <button type="button" data-range="last">Last 52 weeks</button>
-              </div>
-              <div class="settings-fields">
-                <label
-                  >Smoothing (weeks)<input
-                    id="smoothing"
-                    type="text"
-                    inputmode="numeric"
-                    pattern="[0-9]+"
-                    value="13"
-                    required
-                    aria-describedby="window-hint"
-                /></label>
-                <label
-                  >Chart width<select id="width-mode">
-                    <option value="auto">Fit to screen</option>
-                    <option value="fixed">Fixed width</option>
-                  </select></label
-                >
-                <label id="pixel-field" hidden
-                  >Width in pixels<input
-                    id="pixel-width"
-                    type="number"
-                    min="240"
-                    max="6000"
-                    step="1"
-                    value="1200"
-                /></label>
-              </div>
-              <p id="window-hint" class="settings-hint">
-                Use 1 for raw weekly values.
-              </p>
-              <p
-                id="settings-error"
-                class="settings-error"
-                role="alert"
-                hidden
-              ></p>
-              <div class="settings-actions">
-                <button id="reset-settings" type="button">
-                  Restore defaults
-                </button>
-                <button type="submit">Apply</button>
-              </div>
-            </form>
-          </details>
+          <form id="chart-form" class="chart-filters" aria-label="Chart range and smoothing" novalidate hidden>
+            <div class="filter-fields">
+              <label>From<input id="start-date" type="date" required aria-describedby="date-hint" /></label>
+              <label>To<input id="end-date" type="date" required aria-describedby="date-hint" /></label>
+              <label>Weeks<input id="smoothing" type="text" inputmode="numeric" pattern="[0-9]+" value="13" required aria-describedby="window-hint" /></label>
+            </div>
+            <p id="date-hint" class="sr">Dates align to UTC Mondays. Both weeks are included.</p>
+            <p id="window-hint" class="sr">Smoothing window in weeks. Use 1 for raw weekly values.</p>
+            <p id="settings-error" class="settings-error" role="alert" hidden></p>
+          </form>
         </header>
         <p class="chart-intro">
-          Wider bands show a larger share of mentions. Hover or tap to inspect a
-          week.
+          Wider bands show a larger share of mentions.
+          <span id="interaction-hint" hidden>Hover or tap to inspect a week.</span>
         </p>
-        <div class="sheet">
+        <div class="sheet static-sheet" id="chart-sheet">
           <div class="chart-column">
             <div class="plot-heading">
               <span>Year</span><span>Share of term mentions</span>
@@ -175,12 +107,19 @@
                   >Structure from motion</a
                 ><span>Ullman</span>
               </div>
-              <div id="early-records">
+              <div id="early-records" hidden>
                 <time>1999</time
                 ><button id="early-weeks" type="button">
                   Early arXiv records <span aria-hidden="true">↗</span></button
                 ><span>Explore 1999–2015</span>
               </div>
+            </div>
+            <p id="load-error" role="alert" hidden>Live data could not be loaded. The static view is still available.</p>
+            <div class="chart-fallback" id="chart-fallback">
+              <a href="assets/atlas-bands.png">
+                <span>Static preview · Open full size ↗</span>
+                <img src="assets/atlas-bands.png" alt="13-week trends in relative frequency of reconstruction terms since 2016" width="770" height="1081" />
+              </a>
             </div>
             <p id="scroll-hint" hidden>Scroll across to see the full chart.</p>
             <div
@@ -190,6 +129,7 @@
               aria-label="Weekly chart"
               aria-busy="true"
               tabindex="-1"
+              hidden
             >
               <div class="plot-canvas" id="plot-canvas">
                 <div class="measure-head" aria-hidden="true">
@@ -215,12 +155,12 @@
               </div>
             </div>
             <div id="tip" role="tooltip" hidden></div>
-            <div class="chart-footer">
+            <div class="chart-footer" id="chart-footer" hidden>
               <span><i class="gap-key"></i> No plotted mentions</span>
               <span id="span-label" role="status"></span>
             </div>
           </div>
-          <aside class="key-panel" aria-labelledby="key-title">
+          <aside class="key-panel" id="key-panel" aria-labelledby="key-title" hidden>
             <div class="key-stick">
               <div class="key-title">
                 <h3 id="key-title">Term index</h3>
@@ -247,15 +187,12 @@
             </div>
           </aside>
         </div>
-        <p id="load-error" role="alert" hidden>
-          The frequency data could not be loaded. Reload the page to try again.
-        </p>
       </section>
       <section class="wrap method" id="method" aria-labelledby="method-title">
         <details id="method-notes">
           <summary id="method-title">Method and sources</summary>
           <div class="method-body">
-            <p id="sample">Loading the research sample…</p>
+            <p id="sample">First arXiv submissions grouped by UTC week and matched by title and abstract.</p>
             <p>
               Shares count one mention per term per paper. A trailing window
               includes the selected week and can extend before the visible
