@@ -21,8 +21,10 @@
 }
 :root {
   color-scheme: light;
-  --paper: #faf9f5;
-  --white: #fffefa;
+  --paper: #eeeee6;
+  --white: #fffef9;
+  --rim: #99a596;
+  --sheet-shadow: 0 2px 0 #b2b8a9, 0 6px 14px -6px #35463648;
   --ink: #1e3831;
   --text: #34423d;
   --muted: #57685e;
@@ -43,6 +45,8 @@
 }
 body {
   margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(155deg, #f8f7f1, var(--paper) 56%, #e7eae1);
 }
 a {
   color: inherit;
@@ -81,7 +85,8 @@ summary:focus-visible,
   gap: 16px;
   min-height: 58px;
   padding-block: 5px;
-  border-bottom: 1px solid #b9c5b9;
+  border-bottom: 1px solid #bbc5b7;
+  box-shadow: 0 1px 0 #ffffffad;
 }
 .mast h1 {
   margin: 0;
@@ -100,6 +105,7 @@ summary:focus-visible,
 .brand img {
   width: 25px;
   height: 25px;
+  filter: drop-shadow(0 1px 1px #20382d30);
 }
 .brand em {
   font: italic 400 1.1em/1 var(--serif);
@@ -153,6 +159,10 @@ summary:focus-visible,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(75px, 0.5fr);
   align-items: center;
+  border: 1px solid #b6c1b1;
+  border-radius: 4px;
+  background: linear-gradient(var(--white), #f5f5ee);
+  box-shadow: inset 0 1px #fff, 0 1px 0 #cad0c3;
 }
 .filter-fields label {
   display: flex;
@@ -205,8 +215,10 @@ summary:focus-visible,
 .sheet {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--rail-width);
-  border-top: 1px solid #bac5b7;
-  border-bottom: 1px solid #c3cebd;
+  border: 1px solid var(--rim);
+  border-radius: 5px;
+  background: var(--white);
+  box-shadow: var(--sheet-shadow);
   overflow: clip;
 }
 .sheet.static-sheet {
@@ -215,7 +227,7 @@ summary:focus-visible,
 .chart-column {
   min-width: 0;
   --axis: 46px;
-  padding: 0 clamp(10px, 1.1vw, 19px) 8px 0;
+  padding: 0 clamp(10px, 1.1vw, 18px) 8px clamp(7px, 0.7vw, 12px);
   container-type: inline-size;
 }
 .foundations {
@@ -239,7 +251,9 @@ summary:focus-visible,
   content: "";
   grid-area: rule;
   align-self: center;
-  border-top: 1px solid #d7ddd3;
+  height: 2px;
+  background: linear-gradient(to right, #a9b5a5, #cad1c5);
+  border-bottom: 1px solid #fffdf6;
 }
 .foundations time {
   grid-area: year;
@@ -288,7 +302,7 @@ summary:focus-visible,
   display: grid;
   grid-template-columns: var(--axis) minmax(0, 1fr);
   align-items: end;
-  margin: 7px 0 5px;
+  margin: 9px 0 7px;
   color: #495e51;
   font-size: 0.79rem;
   font-weight: 520;
@@ -303,6 +317,18 @@ summary:focus-visible,
   bottom: 0;
   font-family: var(--sans);
   font-size: 0.75rem;
+}
+/* Short 5% and long 25% ticks extend the share scale down to the figure. */
+.ruler::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 6px;
+  background:
+    repeating-linear-gradient(90deg, #768978 0 1px, transparent 1px 25%) bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, #a7b2a3 0 1px, transparent 1px 5%) bottom / 100% 3px no-repeat;
+  border-right: 1px solid #889b89;
+  pointer-events: none;
 }
 .ticks {
   display: grid;
@@ -354,6 +380,10 @@ summary:focus-visible,
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
+/* Month-and-year labels need a wider gutter than four-digit years. */
+.plot[data-ticks="months"] {
+  --axis: 55px;
+}
 .plot-canvas {
   width: 100%;
   min-width: 100%;
@@ -377,7 +407,36 @@ summary:focus-visible,
   width: 100%;
   overflow: visible;
 }
-.band {
+.plot-surface {
+  position: relative;
+  isolation: isolate;
+}
+.plot-surface::before,
+.plot-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 var(--axis);
+  pointer-events: none;
+}
+.plot-surface::before {
+  z-index: -1;
+  background: var(--white);
+  box-shadow: 0 2px 0 #a5b0a0, 0 4px 6px -2px #30483157;
+}
+.plot-surface::after {
+  border: 1px solid #425b4bd1;
+  box-shadow: inset 1px 1px 0 #ffffee55, inset 0 -2px 3px -2px #21392c75;
+}
+.time-rule.major {
+  stroke: #354e40;
+  stroke-width: 0.95;
+  stroke-opacity: 0.42;
+}
+.year-label.major {
+  fill: #263e31;
+  font-weight: 720;
+}
+.band-layer {
   transition: opacity 0.15s ease;
 }
 .year-label {
@@ -417,8 +476,9 @@ summary:focus-visible,
 
 .key-panel {
   min-width: 0;
-  border-left: 1px solid #c3cebd;
-  background: #f3f5ee;
+  border-left: 1px solid #aab6a8;
+  background: #f5f6ef;
+  box-shadow: inset 2px 0 3px #233c2b0d;
 }
 .key-stick {
   position: sticky;
@@ -458,6 +518,7 @@ summary:focus-visible,
 .term .swatch {
   background: var(--color);
   border-radius: 2px;
+  box-shadow: inset 0 1px 0 #ffffff50, inset 0 -1px 0 #273a312c;
   width: 11px;
   height: 11px;
   flex: none;
@@ -471,7 +532,8 @@ summary:focus-visible,
   flex: 0 0 21%;
   height: 4px;
   border-radius: 2px;
-  background: #d6dfcf;
+  background: #dbe2d5;
+  box-shadow: inset 0 1px 1px #41573c24;
   overflow: hidden;
 }
 .term-meter i {
@@ -519,12 +581,14 @@ summary:focus-visible,
 
 .inspector {
   padding: 10px clamp(10px, 1.05vw, 18px) 6px;
-  background: #edf1e7;
-  border-bottom: 1px solid #ccd6c8;
+  color: #f5f5ea;
+  background: linear-gradient(130deg, #365d51, #294a40 72%, #29473d);
+  border-bottom: 1px solid #1c382e;
+  box-shadow: inset 0 1px 0 #cbdaca50, 0 2px 4px #314b3d29;
 }
 .inspector .eyebrow {
   gap: 0.35em;
-  color: #465e4d;
+  color: #d5e1d4;
   font-size: 0.77rem;
   font-weight: 500;
 }
@@ -532,7 +596,7 @@ summary:focus-visible,
   margin: 3px 0 0;
   font: 400 clamp(1.58rem, 2vw, 1.9rem)/1.06 var(--serif);
   letter-spacing: -0.016em;
-  color: var(--ink);
+  color: #fffdf1;
 }
 #inspect-value {
   display: grid;
@@ -548,18 +612,18 @@ summary:focus-visible,
   padding-right: 4px;
 }
 #inspect-value > div + div {
-  border-left: 1px solid #c3d1c0;
+  border-left: 1px solid #6c8879;
   padding-left: 7px;
 }
 #inspect-value dt {
-  color: #4f6253;
+  color: #d5e1d4;
   font-size: 0.71rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 #inspect-value dd {
   margin: 0;
-  color: var(--ink);
+  color: #fffdf1;
   font: 620 clamp(0.93rem, 1.15vw, 1.22rem)/1.18 var(--sans);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -576,31 +640,37 @@ summary:focus-visible,
 .inspector input::-webkit-slider-runnable-track {
   height: 3px;
   border-radius: 3px;
-  background: #b3c4b2;
+  background: #92aa98;
+  box-shadow: 0 1px 0 #1d392e;
 }
 .inspector input::-moz-range-track {
   height: 3px;
   border-radius: 3px;
-  background: #b3c4b2;
+  background: #92aa98;
+  box-shadow: 0 1px 0 #1d392e;
 }
 .inspector input::-webkit-slider-thumb {
   appearance: none;
   width: 13px;
   height: 13px;
   margin-top: -5px;
-  border: 2px solid var(--white);
+  border: 2px solid #5c7967;
   border-radius: 50%;
-  background: #426452;
-  box-shadow: 0 0 0 1px #819782;
+  background: #f8f6e7;
+  box-shadow: 0 0 0 1px #d9dfca, 0 2px 3px #1b322a60;
 }
 .inspector input::-moz-range-thumb {
   box-sizing: border-box;
   width: 13px;
   height: 13px;
-  border: 2px solid var(--white);
+  border: 2px solid #5c7967;
   border-radius: 50%;
-  background: #426452;
-  box-shadow: 0 0 0 1px #819782;
+  background: #f8f6e7;
+  box-shadow: 0 0 0 1px #d9dfca, 0 2px 3px #1b322a60;
+}
+.inspector input:focus-visible {
+  outline-color: #e3e9cc;
+  outline-offset: 1px;
 }
 .inspector input:disabled {
   opacity: 0.55;
@@ -658,7 +728,7 @@ summary:focus-visible,
   color: var(--ink);
 }
 .method {
-  padding-block: 5px 13px;
+  padding-block: 8px 13px;
 }
 .method summary {
   width: fit-content;
@@ -674,8 +744,10 @@ summary:focus-visible,
   align-items: start;
   margin-top: 5px;
   padding: 13px clamp(12px, 1.4vw, 24px);
-  border: 1px solid #cdd6c8;
-  background: #eef2e9;
+  border: 1px solid #bdc7b8;
+  border-radius: 4px;
+  background: #f8f9f2;
+  box-shadow: 0 2px 0 #cdd4c6;
 }
 .source-notes {
   max-width: 93ch;
@@ -817,7 +889,8 @@ summary:focus-visible,
     padding: 4px 6px;
     border: 0;
     border-radius: 3px;
-    background: transparent;
+    background: linear-gradient(var(--white), #eaece3);
+    box-shadow: inset 0 0 0 1px #bdc8b7, 0 1px 0 #c3cbba;
     color: var(--ink);
     font: 530 0.76rem/1.1 var(--sans);
   }
@@ -879,7 +952,7 @@ summary:focus-visible,
   }
   .chart-column {
     --axis: 36px;
-    padding: 0 0 4px;
+    padding: 0 5px 5px;
   }
   .key-panel:not([hidden]),
   .key-stick {
@@ -976,7 +1049,7 @@ summary:focus-visible,
   }
   .measure-head {
     font-size: 0.73rem;
-    margin: 4px 0 3px;
+    margin: 5px 0 7px;
   }
   .measure-title {
     font-size: 0.71rem;

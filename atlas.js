@@ -54,16 +54,21 @@ function displayName(term) {
   return term.short || term.name;
 }
 
-function bandPath(slices, term, rowH) {
-  const patches = [];
+function bandPaths(slices, term, rowH, bevel) {
+  const fills = [], lights = [], shades = [];
   const at = (i) => slices[i] && slices[i][term];
   const hasSpan = (span) => span && span.right > span.left;
-  let right = [],
-    left = [];
+  let right = [], left = [], lightEdge = [], shadeEdge = [];
+  const polygon = (outward, back) => "M" + outward.join("L") + "L" + back.join("L") + "Z";
   const add = (span, y) => {
     const ordinate = (rowH * y).toFixed(2);
-    right.push(span.right.toFixed(2) + "," + ordinate);
-    left.push(span.left.toFixed(2) + "," + ordinate);
+    const point = (x) => x.toFixed(2) + "," + ordinate;
+    const width = span.right - span.left;
+    // Each face stays inside the measured band and tapers to zero with its share.
+    right.push(point(span.right));
+    left.push(point(span.left));
+    lightEdge.push(point(span.left + Math.min(bevel * 0.7, width * 0.14)));
+    shadeEdge.push(point(span.right - Math.min(bevel, width * 0.18)));
   };
   for (let i = 0; i < slices.length; i++) {
     const span = at(i);
@@ -78,14 +83,17 @@ function bandPath(slices, term, rowH) {
     add(span, i + 0.5);
     if (!hasSpan(next)) {
       add(next || span, next ? i + 1.5 : i + 1);
-      patches.push(
-        "M" + right.join("L") + "L" + left.reverse().join("L") + "Z",
-      );
+      left.reverse();
+      fills.push(polygon(right, left));
+      lights.push(polygon(lightEdge, left));
+      shades.push(polygon(right, shadeEdge.reverse()));
       right = [];
       left = [];
+      lightEdge = [];
+      shadeEdge = [];
     }
   }
-  return patches.join("");
+  return { fill: fills.join(""), light: lights.join(""), shade: shades.join("") };
 }
 
 function labelTone(color) {
@@ -253,7 +261,7 @@ async function init() {
   let downPointer = null;
   let rows = [];
   let geometry;
-  const paths = [];
+  const bandLayers = [];
   const labels = [];
   const keys = [];
   const meterFills = [];
@@ -272,9 +280,9 @@ async function init() {
 
   function highlight() {
     const active = over === undefined ? pinned : over;
-    paths.forEach((path, j) => {
+    bandLayers.forEach((layer, j) => {
       const opacity = active === null || j === active ? "1" : ".45";
-      path.style.opacity = opacity;
+      layer.style.opacity = opacity;
       if (labels[j]) labels[j].style.opacity = opacity;
     });
     keys.forEach((key, j) => {
@@ -568,6 +576,9 @@ async function init() {
     slider.min = start;
     slider.max = end;
     slider.disabled = start === end;
+    const length = end - start + 1;
+    const short = length < 105;
+    plot.dataset.ticks = short ? "months" : "years";
     const axis = parseFloat(getComputedStyle(plot).getPropertyValue("--axis"));
     const width = Math.max(axis + 1, canvas.clientWidth);
     const overflow = width > plot.clientWidth;
@@ -575,7 +586,6 @@ async function init() {
     get("scroll-hint").hidden = !overflow;
     if (overflow) plot.setAttribute("aria-describedby", "scroll-hint");
     else plot.removeAttribute("aria-describedby");
-    const length = end - start + 1;
     // Quantize the mean Gregorian year to whole plotted weeks. Beyond the
     // threshold, preserve the pixels per week reached at that span.
     const fixedWeeks = Math.round(fixedYears * 365.2425 / 7);
@@ -626,24 +636,36 @@ async function init() {
       });
     });
     get("chart-footer").hidden = !slices.includes(null);
-    paths.length = 0;
+    const bevel = Math.min(5, Math.max(2, w * 0.006));
+    bandLayers.length = 0;
     for (let j = 0; j < terms.length; j++) {
+      const surfaces = bandPaths(slices, j, rowH, bevel);
+      const layer = element("g", { class: "band-layer" });
       const path = element("path", {
-        d: bandPath(slices, j, rowH),
+        d: surfaces.fill,
         fill: palette[j],
         class: "band",
         "data-term": j,
       });
+      layer.append(path);
+      if (surfaces.fill) {
+        const relief = element("g", { "aria-hidden": "true", "pointer-events": "none" });
+        relief.append(
+          element("path", { class: "band-light", d: surfaces.light, fill: "#fff8e8", "fill-opacity": 0.40 }),
+          element("path", { class: "band-shade", d: surfaces.shade, fill: "#263d36", "fill-opacity": 0.32 }),
+        );
+        layer.append(relief);
+      }
       if (terms[j].id === "3dgs") {
         path.dataset.link = "true";
         const link = element("a", {
           href: "3dgs.html",
           "aria-label": "Open 3DGS paper timeline",
         });
-        link.append(path);
+        link.append(layer);
         bands.append(link);
-      } else bands.append(path);
-      paths.push(path);
+      } else bands.append(layer);
+      bandLayers.push(layer);
     }
     for (const fraction of [0, 0.25, 0.5, 0.75, 1]) {
       const x = axis + w * fraction;
@@ -660,7 +682,6 @@ async function init() {
         }),
       );
     }
-    const short = length < 105;
     const tickSpacing = short ? 29 : 14;
     let lastTick = -tickSpacing;
     for (let i = 0; i < length; i++) {
@@ -678,11 +699,15 @@ async function init() {
               timeZone: "UTC",
             })
           : date.slice(0, 4);
+        const major = short
+          ? ["01", "07"].includes(date.slice(5, 7))
+          : Number(date.slice(0, 4)) % 5 === 0;
         marks.append(
-          element("text", { x: 0, y: y + 12, class: "year-label" }, label),
+          element("text", { x: 0, y: y + 12, class: major ? "year-label major" : "year-label" }, label),
         );
         marks.append(
           element("line", {
+            class: major ? "time-rule major" : "time-rule",
             x1: axis - 8,
             x2: width,
             y1: y,

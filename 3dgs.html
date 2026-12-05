@@ -206,8 +206,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 */
       :root {
         color-scheme: light;
-        --ground: #f7f8f3;
-        --page: #fdfdf8;
+        --ground: #eeeee6;
+        --page: #fffef9;
         --ink: #203c34;
         --text: #263a34;
         --quiet: #59685e;
@@ -272,6 +272,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         padding: 0 var(--margin);
         height: 48px;
         border-bottom: 1px solid var(--rule);
+        background: var(--page);
       }
       .brand {
         display: inline-flex;
@@ -305,6 +306,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         align-items: center;
         justify-content: space-between;
         padding: 19px var(--margin) 19px;
+        background: var(--page);
       }
       h1 {
         color: var(--ink);
@@ -368,6 +370,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         background: var(--tint);
         color: var(--ink);
       }
+      #years a[aria-current] {
+        box-shadow: inset 0 1px #c0cebb, inset 0 -1px #f6f9f0;
+      }
       #years a[aria-disabled="true"] {
         opacity: 0.45;
       }
@@ -402,7 +407,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         display: flex;
         align-items: center;
         gap: 12px;
-        background: #f0f3eb;
+        background: linear-gradient(#f4f5ed, #e5e9dd);
+        box-shadow: inset 0 1px #fffef9;
       }
       .query-box,
       .route-box {
@@ -535,8 +541,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         cursor: default;
       }
       .library {
-        margin: 0 var(--margin);
-        padding-top: 16px;
+        --inset: clamp(6px, 0.9vw, 14px);
+        margin: 8px calc(var(--margin) - var(--inset) - 1px) 3px;
+        padding: 7px var(--inset) 0;
+        background: var(--page);
+        border: 1px solid #bbc5b7;
+        border-radius: 4px;
+        box-shadow: 0 2px 0 #c9cebf, 0 4px 9px #263a3410;
         --cols: 3;
         --scale: 1;
         flex: 1;
@@ -644,11 +655,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       .year-break {
         display: flex;
+        position: relative;
         align-items: baseline;
         gap: 10px;
         padding: 2px 1px 6px;
-        border-bottom: 1px solid #8da08e;
+        border-bottom: 1px solid #acb9a9;
         color: var(--ink);
+      }
+      .year-break::after {
+        content: "";
+        position: absolute;
+        inset: auto auto -1px 0;
+        width: 2.8rem;
+        height: 2px;
+        background: var(--pine);
       }
       .year-break h2 {
         font: 400 calc(33px * var(--scale)) / 1 var(--serif);
@@ -666,7 +686,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         padding-top: 8px;
       }
       #year-2023:not([hidden]) + .entry {
-        background: #e7eddf;
+        background: linear-gradient(112deg, #e5ebdf, #f2f4ea);
+        box-shadow: inset 2px 0 #84997f;
         border-bottom: 0;
         padding: 11px 13px 13px;
         border-radius: 0 0 3px 3px;
@@ -697,7 +718,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         padding: 5px var(--margin);
         font-size: 11px;
         color: var(--quiet);
-        background: var(--ground);
+        background: transparent;
         min-height: 40px;
       }
       .foot-note {
@@ -723,6 +744,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         font-size: 17px;
         line-height: 1;
         background: var(--page);
+        box-shadow: 0 1px 0 #bcc7b9;
         padding: 1px 8px;
       }
       .sr {
@@ -825,7 +847,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         .library {
           --cols: 1;
-          padding-top: 10px;
+          margin-block-start: 5px;
+          padding-top: 4px;
         }
         .entry {
           padding-block: 9px 10px;
