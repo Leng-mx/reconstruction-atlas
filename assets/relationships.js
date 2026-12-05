@@ -98,3 +98,8 @@ document.addEventListener("keydown", (event) => {
 });
 window.addEventListener("scroll", closeCard, { passive: true });
 window.addEventListener("resize", closeCard);
+
+// A reader may already be over a mark when the deferred script becomes available.
+const initialMark = matrix.querySelector(".relation-link:focus") ||
+  (matchMedia("(hover: hover)").matches && matrix.querySelector(".relation-link:hover"));
+if (initialMark) showCard(initialMark);
