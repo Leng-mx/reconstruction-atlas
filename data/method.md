@@ -1,0 +1,44 @@
+# arXiv weekly term data
+
+The atlas counts **papers that mention a term** in a defined subset of arXiv. A rise in a series means that more papers in this subset used the term. One paper can count toward several series even if it only mentions a method as a comparison.
+
+## Corpus and dates
+
+- Start with arXiv papers primarily or secondarily classified as `cs.CV`, `cs.GR`, `cs.RO`, or `eess.IV`.
+- Keep papers with a reconstruction context in the title or abstract. The rule covers photogrammetry, structure from motion, multi-view stereo, SLAM, visual odometry, depth estimation, novel-view synthesis, radiance fields, and reconstruction of geometry, scenes, or surfaces. The exact regular expression is `CONTEXT` in [build_weeks.py](build_weeks.py). A count depends on this rule, so it should be read relative to this corpus.
+- Use one record per base arXiv ID. Assign a paper to the UTC week of its initial submission, from `versions[v1].created` in the snapshot and `published` in the arXiv Atom records. Weeks start on Monday. The final week in this release ends **November 29, 2026**.
+- Match terms against the title and abstract available in the snapshot or API response. These texts may include changes after the initial submission, so an early match can reflect a later revision. `firstObserved` means the earliest matching record in this corpus. Use separate sources to establish the historical origin of a method.
+
+For NeRF, 3DGS, and 4DGS, matches earlier than the corresponding reference paper receive an additional original-version check. The builder fetches the matched paper's `v1` from the official Atom API. It keeps a match if the original title or abstract uses the same term and otherwise removes only that term's count. This check leaves the corpus denominator and the other term counts unchanged. The May 2023 Deceptive-NeRF and July 2023 NEAT records both gained 3DGS in later revisions. The audited IDs, outcomes, and retrieved page digests are in `source.earlyVersionAudit`. The check reviews early matches present in the input snapshot, so it does not recover terms that appeared in an original version and were later removed. [NeRF v1](https://arxiv.org/abs/2003.08934v1) · [3DGS, published July 26, 2023](https://doi.org/10.1145/3592433) · [4DGS v1](https://arxiv.org/abs/2310.08528v1) · [Deceptive-NeRF v1](https://arxiv.org/abs/2305.15171v1) · [NEAT v1](https://arxiv.org/abs/2307.10206v1)
+
+## Series
+
+The normalization converts Unicode compatibility characters, folds case, treats dashes as spaces, and collapses whitespace. Whole words and phrases count once per paper per term. **Depth** uses explicit depth-map, measurement, estimation, and RGB-D phrases to reduce matches about network depth. **SDF** excludes the `truncated signed distance` expansion, while a paper mentioning standalone SDF and TSDF can qualify for both. **3DGS** and **4DGS** use explicit dimensional names and acronyms. The labels and exact patterns are in [build_weeks.py](build_weeks.py).
+
+Every record in [weeks.json](weeks.json) pairs `date` (UTC Monday) with `n` (papers in the corpus that week) and `c` (counts in the same order as `terms`). The atlas normalizes term `j` as `c[j] / sum(c)`, its share of all tracked term matches that week. A paper that mentions several tracked terms contributes once to each of those terms. Weeks with `sum(c) = 0` have no share. For a different analysis, `c[j] / n` is the share of corpus papers mentioning that term when `n > 0`. The raw series uses integer counts. The early corpus is sparse, and the selected arXiv categories do not represent earlier work outside arXiv or fields outside the domain filter.
+
+## Sources and reproduction
+
+The historical input is Cornell's arXiv metadata snapshot, pinned to Hugging Face mirror revision `c428226b689a0e17db2cd55265133b9eca15d97f`. The snapshot contributes submissions before October 19, 2026. ArXiv's official Atom API supplies the six full weeks from October 19 to November 29. Checks cover snapshot shard count, snapshot row count, unique IDs, complete pagination, and per-record week bounds. The generated source metadata includes the Atom page digests and the partial overlap with the historical snapshot. [Cornell distribution](https://www.kaggle.com/datasets/Cornell-University/arxiv) · [Pinned mirror](https://huggingface.co/datasets/librarian-bots/arxiv-metadata-snapshot/tree/c428226b689a0e17db2cd55265133b9eca15d97f) · [arXiv Atom API](https://info.arxiv.org/help/api/user-manual.html)
+
+From the project root or the root of the downloaded site bundle, fetch the 11 Parquet shards (2.70 GB) outside the checkout and run the builder with Python 3.11+.
+
+```bash
+atlas_cache="$(mktemp -d "$PWD/../atlas-arxiv.XXXXXX")"
+atlas_revision=c428226b689a0e17db2cd55265133b9eca15d97f
+atlas_data=atlas-data
+if [ ! -f "$atlas_data/build_weeks.py" ]; then atlas_data=data; fi
+atlas_checksum="$PWD/$atlas_data/snapshot-sha256.txt"
+for i in $(seq 0 10); do
+  filename="$(printf 'train-%05d-of-00011.parquet' "$i")"
+  curl --fail --location --retry 2 \
+    "https://huggingface.co/datasets/librarian-bots/arxiv-metadata-snapshot/resolve/$atlas_revision/data/$filename" \
+    --output "$atlas_cache/$filename"
+done
+(cd "$atlas_cache" && sha256sum --check "$atlas_checksum")
+python -m pip install pyarrow==22.0.0
+python "$atlas_data/build_weeks.py" --snapshot-dir "$atlas_cache" \
+  --atom-cache "$atlas_cache/atom" --atom-start 2026-10-19 --as-of 2026-12-05
+```
+
+The builder caches fetched Atom pages outside the checkout. Keeping the cache preserves the inputs for an exact rerun. A later fresh query can return revised titles, abstracts, or categories. Only aggregate data and citations are part of the published atlas.
