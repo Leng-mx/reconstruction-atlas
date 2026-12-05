@@ -1,6 +1,6 @@
 .relation-sheet {
-  --method-width: clamp(165px, 24%, 320px);
-  --representation-width: clamp(155px, 21%, 285px);
+  --method-width: clamp(185px, 27%, 344px);
+  --representation-width: clamp(165px, 23%, 295px);
   --columns: var(--method-width) minmax(0, 1fr) var(--representation-width);
   --indent: clamp(12px, 3.3vw, 55px);
   margin: 16px auto 10px;
@@ -45,7 +45,7 @@
 #relation-graph {
   position: relative;
   grid-template-rows: minmax(0, 1fr);
-  height: clamp(475px, 62vh, 625px);
+  height: clamp(660px, 75vh, 790px);
   margin-inline: var(--indent);
 }
 .node-column {
@@ -184,8 +184,14 @@
 #relation-source { font-size: .83rem; color: #315943; }
 #relation-citation { display: block; margin-top: 2px; font-size: .72rem; color: var(--muted); }
 
+@media (min-width: 721px) and (max-width: 1024px) {
+  #relation-graph { min-height: 685px; }
+}
+@media (max-width: 1024px) {
+  .family-label { transform: translateY(calc(-100% - 22px)); }
+}
 @media (max-width: 720px) {
-  .relation-sheet { --method-width: 29%; --representation-width: 24%; --indent: 10px; margin-block-start: 8px; }
+  .relation-sheet { --method-width: 32%; --representation-width: 26%; --indent: 10px; margin-block-start: 8px; }
   .relation-head { grid-template-columns: 1fr 1fr; gap: 5px; padding-block: 10px 8px; }
   .axis-method { grid-area: 1 / 1; padding: 0; text-align: left; }
   .axis-representation { grid-area: 1 / 2; padding: 0; text-align: right; }
@@ -198,19 +204,14 @@
   #relation-intro { font-size: .72rem; }
 }
 @media (max-width: 470px) {
-  .relation-sheet { --method-width: 34%; --representation-width: 24.5%; --indent: 7px; }
-  #relation-graph { height: clamp(445px, 61vh, 535px); }
+  .relation-sheet { --method-width: 36%; --representation-width: 27%; --indent: 7px; }
+  #relation-graph { height: 775px; }
   .relation-node { font-size: clamp(.69rem, 3.15vw, .80rem); padding: 0 8px; }
   .method-column .relation-node { padding-left: 0; }
   .representation-column .relation-node { padding-right: 0; }
-  .family-label { display: none; }
-  .node-family + .node-family .relation-node:first-of-type::before {
-    content: "";
-    position: absolute;
-    inset: -8px 6px auto;
-    height: 1px;
-    background: #dce2d5;
-  }
+  .family-label { font-size: .61rem; }
+  .method-column .family-label { padding-left: 0; }
+  .representation-column .family-label { padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .relation-node, .wire { transition: none; }

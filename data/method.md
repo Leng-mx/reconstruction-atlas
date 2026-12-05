@@ -21,9 +21,24 @@ Through November 29, 2026, the series counts 31 studies, with 5 in 2024, 6 in 20
 
 Every record in [weeks.json](weeks.json) pairs a UTC Monday (`date`) with the corpus paper count (`n`) and a vector of integer term counts (`c`) in the order listed under `terms`. Each paper contributes at most once to each matching term and can contribute to several terms.
 
-The trend charts pool counts in non-overlapping periods aligned to Monday, January 4, 2016, including periods before that date. A point sits halfway through the included weeks. The default period is 13 weeks. The first and last periods include only the selected weeks. A band’s width at a point equals its term count divided by all term counts in the active page or category for that period. Periods with no matching mentions have no share. The tooltip reports the pooled paper count for that term. The early corpus is sparse, and the sample covers only the arXiv categories and terms described above.
+The trend charts pool counts in non-overlapping periods aligned to Monday, January 4, 2016, including periods before that date. A point sits halfway through the included weeks. The default period is 13 weeks. The first and last periods include only the selected weeks. With multiple terms in view, a band shows its share of all term mentions on that page or in that category. In a single-term category, the band shows the share of all corpus papers in that period mentioning the term. Periods with no matching mentions have no share. The tooltip reports the pooled paper count for that term. The early corpus is sparse, and the sample covers only the arXiv categories and terms described above.
 
-The method and representation families are editorial classifications. On the relationship map, each marked pair cites a study that uses or produces the representation. Weekly aggregate counts do not record which terms co-occur in a paper.
+### How the terms are classified
+
+| Role in the atlas | Weekly series |
+| --- | --- |
+| Research fields | Photogrammetry, dynamic scene reconstruction |
+| Inference tasks | Structure from motion, multi-view stereo, shape from shading, SLAM |
+| Method families | Agentic inverse graphics |
+| Cross-cutting topic | Depth & RGB-D, including observations, estimation and supervision |
+| Geometry and motion representations | Point clouds, meshes, voxel grids, SDF, TSDF, scene flow |
+| Appearance and dynamic scene representations | NeRF, 3DGS, 4DGS |
+
+The chart groups describe each term’s role. The archive’s older `family` field records broad subject tags such as capture or motion. SfM and MVS name estimation tasks here. A paper can tackle either task with a particular pipeline. The dynamic scene series also matches papers that mention dynamic objects or non-rigid motion in a reconstruction context. [ISPRS definition of photogrammetry](https://www.isprs.org/society/) · [Structure-from-Motion Revisited](https://openaccess.thecvf.com/content_cvpr_2016/html/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html) · [MVSNet](https://arxiv.org/abs/1804.02505)
+
+Scene flow describes the 3D motion of scene points. The representation chart groups NeRF and Gaussian splatting by the scene models they encode. The mesh and voxel series include meshing and voxelization vocabulary. [Three-Dimensional Scene Flow](https://publications.ri.cmu.edu/three-dimensional-scene-flow-2) · [NeRF](https://www.matthewtancik.com/nerf) · [3D Gaussian Splatting](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/)
+
+The relationship map links each representation to a method or system described in a particular paper. For example, DynamicFusion uses depth observations to update a canonical TSDF. A depth map is a specific data representation on the map. Its trend link opens the broader Depth & RGB-D series. Weekly aggregates count vocabulary mentions and do not establish method–representation relationships. [DynamicFusion](https://openaccess.thecvf.com/content_cvpr_2015/papers/Newcombe_DynamicFusion_Reconstruction_and_2015_CVPR_paper.pdf)
 
 ## Sources and reproduction
 

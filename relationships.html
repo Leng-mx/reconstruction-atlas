@@ -7,10 +7,10 @@
     <meta name="description" content="Explore paper-backed examples of the scene representations that reconstruction methods read and produce." />
     <title>Relationships · Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=views-1" />
-    <link rel="stylesheet" href="assets/relationships.css?v=connections-1" />
-    <script defer src="assets/taxonomy.js?v=views-1"></script>
-    <script defer src="assets/relationships.js?v=connections-1"></script>
+    <link rel="stylesheet" href="style.css?v=taxonomy-2" />
+    <link rel="stylesheet" href="assets/relationships.css?v=taxonomy-2" />
+    <script defer src="assets/taxonomy.js?v=taxonomy-2"></script>
+    <script defer src="assets/relationships.js?v=taxonomy-2"></script>
   </head>
   <body>
     <a class="skip" href="#relation-graph">Skip to relationships</a>
@@ -21,7 +21,7 @@
           <img class="terrain" src="assets/terrain.svg" alt="" width="960" height="400" />
         </div>
         <nav class="view-nav" aria-label="Atlas sections">
-          <a href="./">Methods</a><a href="representations.html">Representations</a><a href="relationships.html" aria-current="page">Relationships</a>
+          <a href="./">Research</a><a href="representations.html">Representations</a><a href="relationships.html" aria-current="page">Relationships</a>
         </nav>
       </header>
       <figure class="relation-sheet" aria-labelledby="relation-heading" aria-describedby="relation-intro">
@@ -36,111 +36,130 @@
         </header>
         <div id="relation-graph" tabindex="-1">
           <div class="node-column method-column" role="group" aria-label="Methods">
+            <div class="node-family" role="group" aria-label="Photogrammetry">
+              <span class="family-label" style="--row:6.200%" aria-hidden="true">Photogrammetry</span>
+              <a class="relation-node" data-side="method" data-node="sfm-photogrammetry" data-term="photogrammetry" href="https://doi.org/10.1016/j.geomorph.2012.08.021" target="_blank" rel="noopener" style="--row:6.200%"><span class="node-name">SfM photogrammetry</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="mesh-guided-matching" data-term="photogrammetry" href="https://arxiv.org/abs/2002.09085" target="_blank" rel="noopener" style="--row:11.543%"><span class="node-name">Mesh-guided image matching</span><i class="port" aria-hidden="true"></i></a>
+            </div>
             <div class="node-family" role="group" aria-label="Multi-view geometry">
-              <span class="family-label" style="--row:6.200%" aria-hidden="true">Multi-view geometry</span>
-              <a class="relation-node" data-side="method" data-node="photogrammetry" href="./#term-photogrammetry" style="--row:6.200%"><span class="node-name">Photogrammetry</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="method" data-node="sfm" href="./#term-sfm" style="--row:20.133%"><span class="node-name">Structure from motion</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="method" data-node="mvs" href="./#term-mvs" style="--row:34.067%"><span class="node-name">Multi-view stereo</span><i class="port" aria-hidden="true"></i></a>
+              <span class="family-label" style="--row:20.686%" aria-hidden="true">Multi-view geometry</span>
+              <a class="relation-node" data-side="method" data-node="incremental-sfm" data-term="sfm" href="https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf" target="_blank" rel="noopener" style="--row:20.686%"><span class="node-name">COLMAP incremental SfM</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="mvsnet" data-term="mvs" href="https://arxiv.org/abs/1804.02505" target="_blank" rel="noopener" style="--row:26.029%"><span class="node-name">MVSNet</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="surfacenet" data-term="mvs" href="https://arxiv.org/abs/1708.01749" target="_blank" rel="noopener" style="--row:31.371%"><span class="node-name">SurfaceNet</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="mvsdf" data-term="mvs" href="https://openaccess.thecvf.com/content/ICCV2021/html/Zhang_Learning_Signed_Distance_Field_for_Multi-View_Surface_Reconstruction_ICCV_2021_paper.html" target="_blank" rel="noopener" style="--row:36.714%"><span class="node-name">MVSDF</span><i class="port" aria-hidden="true"></i></a>
             </div>
             <div class="node-family" role="group" aria-label="Inverse graphics">
-              <span class="family-label" style="--row:51.200%" aria-hidden="true">Inverse graphics</span>
-              <a class="relation-node" data-side="method" data-node="shading" href="./#term-shading" style="--row:51.200%"><span class="node-name">Shape from shading</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="method" data-node="mllm-reconstruction" href="./#term-mllm-reconstruction" style="--row:65.133%"><span class="node-name">Agentic inverse graphics</span><i class="port" aria-hidden="true"></i></a>
+              <span class="family-label" style="--row:45.857%" aria-hidden="true">Inverse graphics</span>
+              <a class="relation-node" data-side="method" data-node="perspective-sfs" data-term="shading" href="https://www.cs.tau.ac.il/research/ariel.tankus/publications/iccv2003.pdf" target="_blank" rel="noopener" style="--row:45.857%"><span class="node-name">Perspective shape from shading</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="shading-refinement" data-term="shading" href="https://graphics.stanford.edu/projects/vsfs/index.html" target="_blank" rel="noopener" style="--row:51.200%"><span class="node-name">VSBR</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="seig" data-term="mllm-reconstruction" href="https://arxiv.org/abs/2606.02580" target="_blank" rel="noopener" style="--row:56.543%"><span class="node-name">Staged executable inverse graphics</span><i class="port" aria-hidden="true"></i></a>
             </div>
-            <div class="node-family" role="group" aria-label="Mapping &amp; motion">
-              <span class="family-label" style="--row:82.267%" aria-hidden="true">Mapping &amp; motion</span>
-              <a class="relation-node" data-side="method" data-node="slam" href="./#term-slam" style="--row:82.267%"><span class="node-name">SLAM</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="method" data-node="dynamic" href="./#term-dynamic" style="--row:96.200%"><span class="node-name">Dynamic reconstruction</span><i class="port" aria-hidden="true"></i></a>
+            <div class="node-family" role="group" aria-label="SLAM">
+              <span class="family-label" style="--row:65.686%" aria-hidden="true">SLAM</span>
+              <a class="relation-node" data-side="method" data-node="kinectfusion" data-term="slam" href="https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf" target="_blank" rel="noopener" style="--row:65.686%"><span class="node-name">KinectFusion</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="monogs" data-term="slam" href="https://arxiv.org/abs/2312.06741" target="_blank" rel="noopener" style="--row:71.029%"><span class="node-name">Gaussian Splatting SLAM</span><i class="port" aria-hidden="true"></i></a>
+            </div>
+            <div class="node-family" role="group" aria-label="Dynamic scene reconstruction">
+              <span class="family-label" style="--row:80.171%" aria-hidden="true">Dynamic scene reconstruction</span>
+              <a class="relation-node" data-side="method" data-node="dynamicfusion" data-term="dynamic" href="https://openaccess.thecvf.com/content_cvpr_2015/papers/Newcombe_DynamicFusion_Reconstruction_and_2015_CVPR_paper.pdf" target="_blank" rel="noopener" style="--row:80.171%"><span class="node-name">DynamicFusion</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="nsff" data-term="dynamic" href="https://www.cs.cornell.edu/~zl548/NSFF/" target="_blank" rel="noopener" style="--row:85.514%"><span class="node-name">Neural Scene Flow Fields</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="dnerf" data-term="dynamic" href="https://arxiv.org/abs/2011.13961" target="_blank" rel="noopener" style="--row:90.857%"><span class="node-name">D-NeRF</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="method" data-node="wu-4dgs" data-term="dynamic" href="https://arxiv.org/abs/2310.08528" target="_blank" rel="noopener" style="--row:96.200%"><span class="node-name">4D-GS (Wu et al.)</span><i class="port" aria-hidden="true"></i></a>
             </div>
           </div>
           <svg id="relation-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="group" aria-label="Relationships and their published sources">
-            <a class="relation-edge" data-method="photogrammetry" data-representation="pointcloud" data-role="output" data-paper="Structure-from-Motion Photogrammetry" data-citation="Westoby et al. · Geomorphology 2012" data-note="Overlapping photographs yield a point cloud of the surveyed terrain." href="https://doi.org/10.1016/j.geomorph.2012.08.021" target="_blank" rel="noopener" tabindex="0" aria-label="Photogrammetry reconstructs Point clouds. Structure-from-Motion Photogrammetry.">
-              <title>Photogrammetry reconstructs Point clouds. Structure-from-Motion Photogrammetry.</title>
+            <a class="relation-edge" data-method="sfm-photogrammetry" data-representation="pointcloud" data-role="output" data-note="Westoby and colleagues reconstruct terrain point clouds from overlapping photographs using a structure-from-motion workflow." data-paper="‘Structure-from-Motion’ photogrammetry: A low-cost, effective tool for geoscience applications" data-citation="Westoby et al. · Geomorphology 2012" href="https://doi.org/10.1016/j.geomorph.2012.08.021" target="_blank" rel="noopener" tabindex="0" aria-label="SfM photogrammetry reconstructs Point clouds. ‘Structure-from-Motion’ photogrammetry: A low-cost, effective tool for geoscience applications.">
+              <title>SfM photogrammetry reconstructs Point clouds. ‘Structure-from-Motion’ photogrammetry: A low-cost, effective tool for geoscience applications.</title>
               <path class="wire" d="M0 62.000 C410 62.000 590 62.000 1000 62.000" />
               <path class="wire-hit" d="M0 62.000 C410 62.000 590 62.000 1000 62.000" />
             </a>
-            <a class="relation-edge" data-method="photogrammetry" data-representation="mesh" data-role="input" data-paper="Leveraging Photogrammetric Mesh Models for Aerial-Ground Feature Point Matching" data-citation="Zhu et al. · ISPRS JPRS 2020" data-note="A textured mesh supplies viewpoints for matching features between aerial and ground photographs." href="https://arxiv.org/abs/2002.09085" target="_blank" rel="noopener" tabindex="0" aria-label="Photogrammetry uses Meshes. Leveraging Photogrammetric Mesh Models for Aerial-Ground Feature Point Matching.">
-              <title>Photogrammetry uses Meshes. Leveraging Photogrammetric Mesh Models for Aerial-Ground Feature Point Matching.</title>
-              <path class="wire" d="M0 62.000 C410 62.000 590 151.333 1000 151.333" />
-              <path class="wire-hit" d="M0 62.000 C410 62.000 590 151.333 1000 151.333" />
+            <a class="relation-edge" data-method="mesh-guided-matching" data-representation="mesh" data-role="input" data-note="The image-matching stage renders an existing aerial mesh from ground-camera viewpoints to match features across the photographs." data-paper="Leveraging Photogrammetric Mesh Models for Aerial-Ground Feature Point Matching Toward Integrated 3D Reconstruction" data-citation="Zhu et al. · ISPRS JPRS 2020" href="https://arxiv.org/abs/2002.09085" target="_blank" rel="noopener" tabindex="0" aria-label="Mesh-guided image matching uses Meshes. Leveraging Photogrammetric Mesh Models for Aerial-Ground Feature Point Matching Toward Integrated 3D Reconstruction.">
+              <title>Mesh-guided image matching uses Meshes. Leveraging Photogrammetric Mesh Models for Aerial-Ground Feature Point Matching Toward Integrated 3D Reconstruction.</title>
+              <path class="wire" d="M0 115.429 C410 115.429 590 149.333 1000 149.333" />
+              <path class="wire-hit" d="M0 115.429 C410 115.429 590 149.333 1000 149.333" />
             </a>
-            <a class="relation-edge" data-method="sfm" data-representation="pointcloud" data-role="output" data-paper="Structure-from-Motion Revisited" data-citation="Schönberger &amp; Frahm · CVPR 2016" data-note="Matched features are triangulated into sparse 3D points as new cameras enter the reconstruction." href="https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="Structure from motion reconstructs Point clouds. Structure-from-Motion Revisited.">
-              <title>Structure from motion reconstructs Point clouds. Structure-from-Motion Revisited.</title>
-              <path class="wire" d="M0 201.333 C410 201.333 590 62.000 1000 62.000" />
-              <path class="wire-hit" d="M0 201.333 C410 201.333 590 62.000 1000 62.000" />
+            <a class="relation-edge" data-method="incremental-sfm" data-representation="pointcloud" data-role="output" data-note="COLMAP triangulates matched image features into sparse 3D points as it registers new cameras." data-paper="Structure-from-Motion Revisited" data-citation="Schönberger &amp; Frahm · CVPR 2016" href="https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="COLMAP incremental SfM reconstructs Point clouds. Structure-from-Motion Revisited.">
+              <title>COLMAP incremental SfM reconstructs Point clouds. Structure-from-Motion Revisited.</title>
+              <path class="wire" d="M0 206.857 C410 206.857 590 62.000 1000 62.000" />
+              <path class="wire-hit" d="M0 206.857 C410 206.857 590 62.000 1000 62.000" />
             </a>
-            <a class="relation-edge" data-method="mvs" data-representation="depth" data-role="output" data-paper="MVSNet" data-citation="Yao et al. · ECCV 2018" data-note="Several calibrated views provide the matching evidence for a depth map in the reference camera." href="https://arxiv.org/abs/1804.02505" target="_blank" rel="noopener" tabindex="0" aria-label="Multi-view stereo reconstructs Depth maps. MVSNet.">
-              <title>Multi-view stereo reconstructs Depth maps. MVSNet.</title>
-              <path class="wire" d="M0 340.667 C410 340.667 590 572.667 1000 572.667" />
-              <path class="wire-hit" d="M0 340.667 C410 340.667 590 572.667 1000 572.667" />
+            <a class="relation-edge" data-method="mvsnet" data-representation="depth" data-role="output" data-note="Several calibrated views provide the matching evidence for a depth map in the reference camera." data-paper="MVSNet: Depth Inference for Unstructured Multi-view Stereo" data-citation="Yao et al. · ECCV 2018" href="https://arxiv.org/abs/1804.02505" target="_blank" rel="noopener" tabindex="0" aria-label="MVSNet reconstructs Depth maps. MVSNet: Depth Inference for Unstructured Multi-view Stereo.">
+              <title>MVSNet reconstructs Depth maps. MVSNet: Depth Inference for Unstructured Multi-view Stereo.</title>
+              <path class="wire" d="M0 260.286 C410 260.286 590 574.667 1000 574.667" />
+              <path class="wire-hit" d="M0 260.286 C410 260.286 590 574.667 1000 574.667" />
             </a>
-            <a class="relation-edge" data-method="mvs" data-representation="pointcloud" data-role="output" data-paper="MVSNet" data-citation="Yao et al. · ECCV 2018" data-note="Depth estimates that agree across views are back-projected and fused into a dense point cloud." href="https://arxiv.org/abs/1804.02505" target="_blank" rel="noopener" tabindex="0" aria-label="Multi-view stereo reconstructs Point clouds. MVSNet.">
-              <title>Multi-view stereo reconstructs Point clouds. MVSNet.</title>
-              <path class="wire" d="M0 340.667 C410 340.667 590 62.000 1000 62.000" />
-              <path class="wire-hit" d="M0 340.667 C410 340.667 590 62.000 1000 62.000" />
+            <a class="relation-edge" data-method="mvsnet" data-representation="pointcloud" data-role="output" data-note="Depth estimates that agree across views are back-projected and fused into a dense point cloud." data-paper="MVSNet: Depth Inference for Unstructured Multi-view Stereo" data-citation="Yao et al. · ECCV 2018" href="https://arxiv.org/abs/1804.02505" target="_blank" rel="noopener" tabindex="0" aria-label="MVSNet reconstructs Point clouds. MVSNet: Depth Inference for Unstructured Multi-view Stereo.">
+              <title>MVSNet reconstructs Point clouds. MVSNet: Depth Inference for Unstructured Multi-view Stereo.</title>
+              <path class="wire" d="M0 260.286 C410 260.286 590 62.000 1000 62.000" />
+              <path class="wire-hit" d="M0 260.286 C410 260.286 590 62.000 1000 62.000" />
             </a>
-            <a class="relation-edge" data-method="mvs" data-representation="voxel" data-role="output" data-paper="SurfaceNet" data-citation="Ji et al. · ICCV 2017" data-note="SurfaceNet estimates the probability that each voxel lies on the observed surface." href="https://arxiv.org/abs/1708.01749" target="_blank" rel="noopener" tabindex="0" aria-label="Multi-view stereo reconstructs Voxels. SurfaceNet.">
-              <title>Multi-view stereo reconstructs Voxels. SurfaceNet.</title>
-              <path class="wire" d="M0 340.667 C410 340.667 590 272.667 1000 272.667" />
-              <path class="wire-hit" d="M0 340.667 C410 340.667 590 272.667 1000 272.667" />
+            <a class="relation-edge" data-method="surfacenet" data-representation="voxel" data-role="output" data-note="SurfaceNet estimates the probability that each voxel lies on the observed surface." data-paper="SurfaceNet: An End-to-end 3D Neural Network for Multiview Stereopsis" data-citation="Ji et al. · ICCV 2017" href="https://arxiv.org/abs/1708.01749" target="_blank" rel="noopener" tabindex="0" aria-label="SurfaceNet reconstructs Voxel grids. SurfaceNet: An End-to-end 3D Neural Network for Multiview Stereopsis.">
+              <title>SurfaceNet reconstructs Voxel grids. SurfaceNet: An End-to-end 3D Neural Network for Multiview Stereopsis.</title>
+              <path class="wire" d="M0 313.714 C410 313.714 590 274.667 1000 274.667" />
+              <path class="wire-hit" d="M0 313.714 C410 313.714 590 274.667 1000 274.667" />
             </a>
-            <a class="relation-edge" data-method="shading" data-representation="depth" data-role="output" data-paper="A New Perspective [on] Shape-from-Shading" data-citation="Tankus et al. · ICCV 2003" data-note="The perspective shading equations recover surface depth from image brightness." href="https://www.cs.tau.ac.il/research/ariel.tankus/publications/iccv2003.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="Shape from shading reconstructs Depth maps. A New Perspective [on] Shape-from-Shading.">
-              <title>Shape from shading reconstructs Depth maps. A New Perspective [on] Shape-from-Shading.</title>
-              <path class="wire" d="M0 512.000 C410 512.000 590 572.667 1000 572.667" />
-              <path class="wire-hit" d="M0 512.000 C410 512.000 590 572.667 1000 572.667" />
+            <a class="relation-edge" data-method="mvsdf" data-representation="sdf" data-role="output" data-note="MVSDF learns a signed distance field from multi-view image features and stereo depth. Its zero level set defines the reconstructed surface." data-paper="Learning Signed Distance Field for Multi-View Surface Reconstruction" data-citation="Zhang, Yao &amp; Quan · ICCV 2021" href="https://openaccess.thecvf.com/content/ICCV2021/html/Zhang_Learning_Signed_Distance_Field_for_Multi-View_Surface_Reconstruction_ICCV_2021_paper.html" target="_blank" rel="noopener" tabindex="0" aria-label="MVSDF reconstructs Signed distance fields. Learning Signed Distance Field for Multi-View Surface Reconstruction.">
+              <title>MVSDF reconstructs Signed distance fields. Learning Signed Distance Field for Multi-View Surface Reconstruction.</title>
+              <path class="wire" d="M0 367.143 C410 367.143 590 362.000 1000 362.000" />
+              <path class="wire-hit" d="M0 367.143 C410 367.143 590 362.000 1000 362.000" />
             </a>
-            <a class="relation-edge" data-method="shading" data-representation="sdf" data-role="output" data-paper="Shading-based Refinement on Volumetric Signed Distance Functions" data-citation="Zollhöfer et al. · SIGGRAPH 2015" data-note="Image shading refines the distance values of a coarse surface model to recover fine detail." href="https://www.research-collection.ethz.ch/entities/publication/0a757e1a-df64-4b83-bd1e-b8af22333318" target="_blank" rel="noopener" tabindex="0" aria-label="Shape from shading reconstructs SDF. Shading-based Refinement on Volumetric Signed Distance Functions.">
-              <title>Shape from shading reconstructs SDF. Shading-based Refinement on Volumetric Signed Distance Functions.</title>
-              <path class="wire" d="M0 512.000 C410 512.000 590 362.000 1000 362.000" />
-              <path class="wire-hit" d="M0 512.000 C410 512.000 590 362.000 1000 362.000" />
+            <a class="relation-edge" data-method="perspective-sfs" data-representation="depth" data-role="output" data-note="The perspective shading equations recover surface depth from image brightness." data-paper="A New Perspective [on] Shape-from-Shading" data-citation="Tankus et al. · ICCV 2003" href="https://www.cs.tau.ac.il/research/ariel.tankus/publications/iccv2003.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="Perspective shape from shading reconstructs Depth maps. A New Perspective [on] Shape-from-Shading.">
+              <title>Perspective shape from shading reconstructs Depth maps. A New Perspective [on] Shape-from-Shading.</title>
+              <path class="wire" d="M0 458.571 C410 458.571 590 574.667 1000 574.667" />
+              <path class="wire-hit" d="M0 458.571 C410 458.571 590 574.667 1000 574.667" />
             </a>
-            <a class="relation-edge" data-method="mllm-reconstruction" data-representation="mesh" data-role="output" data-paper="Thinking in Blender" data-citation="He et al. · arXiv 2026" data-note="A vision-language agent writes and revises Blender geometry code. Executing the program produces an editable scene with mesh objects." href="https://arxiv.org/abs/2606.02580" target="_blank" rel="noopener" tabindex="0" aria-label="Agentic inverse graphics reconstructs Meshes. Thinking in Blender.">
-              <title>Agentic inverse graphics reconstructs Meshes. Thinking in Blender.</title>
-              <path class="wire" d="M0 651.333 C410 651.333 590 151.333 1000 151.333" />
-              <path class="wire-hit" d="M0 651.333 C410 651.333 590 151.333 1000 151.333" />
+            <a class="relation-edge" data-method="shading-refinement" data-representation="tsdf" data-role="output" data-note="Volumetric shading-based refinement updates a coarse truncated signed distance field using shading cues from aligned RGB-D views, recovering finer surface detail." data-paper="Shading-based Refinement on Volumetric Signed Distance Functions" data-citation="Zollhöfer et al. · SIGGRAPH 2015" href="https://graphics.stanford.edu/projects/vsfs/index.html" target="_blank" rel="noopener" tabindex="0" aria-label="VSBR reconstructs Truncated SDFs. Shading-based Refinement on Volumetric Signed Distance Functions.">
+              <title>VSBR reconstructs Truncated SDFs. Shading-based Refinement on Volumetric Signed Distance Functions.</title>
+              <path class="wire" d="M0 512.000 C410 512.000 590 449.333 1000 449.333" />
+              <path class="wire-hit" d="M0 512.000 C410 512.000 590 449.333 1000 449.333" />
             </a>
-            <a class="relation-edge" data-method="slam" data-representation="depth" data-role="input" data-paper="KinectFusion" data-citation="Newcombe et al. · ISMAR 2011" data-note="KinectFusion aligns each incoming depth frame to its growing map to estimate the camera pose." href="https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="SLAM uses Depth maps. KinectFusion.">
-              <title>SLAM uses Depth maps. KinectFusion.</title>
-              <path class="wire" d="M0 822.667 C410 822.667 590 572.667 1000 572.667" />
-              <path class="wire-hit" d="M0 822.667 C410 822.667 590 572.667 1000 572.667" />
+            <a class="relation-edge" data-method="seig" data-representation="mesh" data-role="output" data-note="A vision-language agent writes and revises an executable Blender program. Running it builds an editable scene with mesh objects." data-paper="Thinking in Blender: Staged Executable Inverse Graphics with Vision-Language Models" data-citation="He et al. · arXiv 2026" href="https://arxiv.org/abs/2606.02580" target="_blank" rel="noopener" tabindex="0" aria-label="Staged executable inverse graphics reconstructs Meshes. Thinking in Blender: Staged Executable Inverse Graphics with Vision-Language Models.">
+              <title>Staged executable inverse graphics reconstructs Meshes. Thinking in Blender: Staged Executable Inverse Graphics with Vision-Language Models.</title>
+              <path class="wire" d="M0 565.429 C410 565.429 590 149.333 1000 149.333" />
+              <path class="wire-hit" d="M0 565.429 C410 565.429 590 149.333 1000 149.333" />
             </a>
-            <a class="relation-edge" data-method="slam" data-representation="voxel" data-role="output" data-paper="KinectFusion" data-citation="Newcombe et al. · ISMAR 2011" data-note="KinectFusion stores and updates the scene’s distance and weight estimates on a voxel grid." href="https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="SLAM reconstructs Voxels. KinectFusion.">
-              <title>SLAM reconstructs Voxels. KinectFusion.</title>
-              <path class="wire" d="M0 822.667 C410 822.667 590 272.667 1000 272.667" />
-              <path class="wire-hit" d="M0 822.667 C410 822.667 590 272.667 1000 272.667" />
+            <a class="relation-edge" data-method="kinectfusion" data-representation="depth" data-role="input" data-note="KinectFusion aligns each incoming depth frame to its growing map to estimate the camera pose." data-paper="KinectFusion: Real-Time Dense Surface Mapping and Tracking" data-citation="Newcombe et al. · ISMAR 2011" href="https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="KinectFusion uses Depth maps. KinectFusion: Real-Time Dense Surface Mapping and Tracking.">
+              <title>KinectFusion uses Depth maps. KinectFusion: Real-Time Dense Surface Mapping and Tracking.</title>
+              <path class="wire" d="M0 656.857 C410 656.857 590 574.667 1000 574.667" />
+              <path class="wire-hit" d="M0 656.857 C410 656.857 590 574.667 1000 574.667" />
             </a>
-            <a class="relation-edge" data-method="slam" data-representation="tsdf" data-role="output" data-paper="KinectFusion" data-citation="Newcombe et al. · ISMAR 2011" data-note="Registered depth observations update a truncated signed distance volume of the scene." href="https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="SLAM reconstructs TSDF. KinectFusion.">
-              <title>SLAM reconstructs TSDF. KinectFusion.</title>
-              <path class="wire" d="M0 822.667 C410 822.667 590 451.333 1000 451.333" />
-              <path class="wire-hit" d="M0 822.667 C410 822.667 590 451.333 1000 451.333" />
+            <a class="relation-edge" data-method="kinectfusion" data-representation="voxel" data-role="output" data-note="KinectFusion stores and updates the scene’s distance and weight estimates on a voxel grid." data-paper="KinectFusion: Real-Time Dense Surface Mapping and Tracking" data-citation="Newcombe et al. · ISMAR 2011" href="https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="KinectFusion reconstructs Voxel grids. KinectFusion: Real-Time Dense Surface Mapping and Tracking.">
+              <title>KinectFusion reconstructs Voxel grids. KinectFusion: Real-Time Dense Surface Mapping and Tracking.</title>
+              <path class="wire" d="M0 656.857 C410 656.857 590 274.667 1000 274.667" />
+              <path class="wire-hit" d="M0 656.857 C410 656.857 590 274.667 1000 274.667" />
             </a>
-            <a class="relation-edge" data-method="slam" data-representation="3dgs" data-role="output" data-paper="Gaussian Splatting SLAM" data-citation="Matsuki et al. · CVPR 2024" data-note="The SLAM system jointly tracks camera motion and builds a map of 3D Gaussians." href="https://arxiv.org/abs/2312.06741" target="_blank" rel="noopener" tabindex="0" aria-label="SLAM reconstructs 3DGS. Gaussian Splatting SLAM.">
-              <title>SLAM reconstructs 3DGS. Gaussian Splatting SLAM.</title>
-              <path class="wire" d="M0 822.667 C410 822.667 590 783.333 1000 783.333" />
-              <path class="wire-hit" d="M0 822.667 C410 822.667 590 783.333 1000 783.333" />
+            <a class="relation-edge" data-method="kinectfusion" data-representation="tsdf" data-role="output" data-note="Registered depth observations update a truncated signed distance volume of the scene." data-paper="KinectFusion: Real-Time Dense Surface Mapping and Tracking" data-citation="Newcombe et al. · ISMAR 2011" href="https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="KinectFusion reconstructs Truncated SDFs. KinectFusion: Real-Time Dense Surface Mapping and Tracking.">
+              <title>KinectFusion reconstructs Truncated SDFs. KinectFusion: Real-Time Dense Surface Mapping and Tracking.</title>
+              <path class="wire" d="M0 656.857 C410 656.857 590 449.333 1000 449.333" />
+              <path class="wire-hit" d="M0 656.857 C410 656.857 590 449.333 1000 449.333" />
             </a>
-            <a class="relation-edge" data-method="dynamic" data-representation="depth" data-role="input" data-paper="DynamicFusion" data-citation="Newcombe et al. · CVPR 2015" data-note="DynamicFusion uses depth frames of a moving subject to update its geometry and motion." href="https://openaccess.thecvf.com/content_cvpr_2015/papers/Newcombe_DynamicFusion_Reconstruction_and_2015_CVPR_paper.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="Dynamic reconstruction uses Depth maps. DynamicFusion.">
-              <title>Dynamic reconstruction uses Depth maps. DynamicFusion.</title>
-              <path class="wire" d="M0 962.000 C410 962.000 590 572.667 1000 572.667" />
-              <path class="wire-hit" d="M0 962.000 C410 962.000 590 572.667 1000 572.667" />
+            <a class="relation-edge" data-method="monogs" data-representation="3dgs" data-role="output" data-note="The system jointly tracks the camera and builds a map of 3D Gaussians whose projected splats render the scene." data-paper="Gaussian Splatting SLAM" data-citation="Matsuki et al. · CVPR 2024" href="https://arxiv.org/abs/2312.06741" target="_blank" rel="noopener" tabindex="0" aria-label="Gaussian Splatting SLAM reconstructs 3D Gaussian splats. Gaussian Splatting SLAM.">
+              <title>Gaussian Splatting SLAM reconstructs 3D Gaussian splats. Gaussian Splatting SLAM.</title>
+              <path class="wire" d="M0 710.286 C410 710.286 590 787.333 1000 787.333" />
+              <path class="wire-hit" d="M0 710.286 C410 710.286 590 787.333 1000 787.333" />
             </a>
-            <a class="relation-edge" data-method="dynamic" data-representation="sceneflow" data-role="output" data-paper="Neural Scene Flow Fields" data-citation="Li et al. · CVPR 2021" data-note="A network estimates 3D scene flow between frames to link moving points through time." href="https://www.cs.cornell.edu/~zl548/NSFF/" target="_blank" rel="noopener" tabindex="0" aria-label="Dynamic reconstruction reconstructs Scene flow. Neural Scene Flow Fields.">
-              <title>Dynamic reconstruction reconstructs Scene flow. Neural Scene Flow Fields.</title>
-              <path class="wire" d="M0 962.000 C410 962.000 590 662.000 1000 662.000" />
-              <path class="wire-hit" d="M0 962.000 C410 962.000 590 662.000 1000 662.000" />
+            <a class="relation-edge" data-method="dynamicfusion" data-representation="depth" data-role="input" data-note="DynamicFusion uses depth frames of a moving subject to update its geometry and motion." data-paper="DynamicFusion: Reconstruction and Tracking of Non-Rigid Scenes in Real-Time" data-citation="Newcombe et al. · CVPR 2015" href="https://openaccess.thecvf.com/content_cvpr_2015/papers/Newcombe_DynamicFusion_Reconstruction_and_2015_CVPR_paper.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="DynamicFusion uses Depth maps. DynamicFusion: Reconstruction and Tracking of Non-Rigid Scenes in Real-Time.">
+              <title>DynamicFusion uses Depth maps. DynamicFusion: Reconstruction and Tracking of Non-Rigid Scenes in Real-Time.</title>
+              <path class="wire" d="M0 801.714 C410 801.714 590 574.667 1000 574.667" />
+              <path class="wire-hit" d="M0 801.714 C410 801.714 590 574.667 1000 574.667" />
             </a>
-            <a class="relation-edge" data-method="dynamic" data-representation="tsdf" data-role="output" data-paper="DynamicFusion" data-citation="Newcombe et al. · CVPR 2015" data-note="Depth observations are fused in canonical coordinates, building a distance volume as the subject deforms." href="https://openaccess.thecvf.com/content_cvpr_2015/papers/Newcombe_DynamicFusion_Reconstruction_and_2015_CVPR_paper.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="Dynamic reconstruction reconstructs TSDF. DynamicFusion.">
-              <title>Dynamic reconstruction reconstructs TSDF. DynamicFusion.</title>
-              <path class="wire" d="M0 962.000 C410 962.000 590 451.333 1000 451.333" />
-              <path class="wire-hit" d="M0 962.000 C410 962.000 590 451.333 1000 451.333" />
+            <a class="relation-edge" data-method="nsff" data-representation="sceneflow" data-role="output" data-note="The model estimates forward and backward 3D scene flow to link moving points across neighboring frames." data-paper="Neural Scene Flow Fields for Space-Time View Synthesis of Dynamic Scenes" data-citation="Li et al. · CVPR 2021" href="https://www.cs.cornell.edu/~zl548/NSFF/" target="_blank" rel="noopener" tabindex="0" aria-label="Neural Scene Flow Fields reconstructs 3D scene flow. Neural Scene Flow Fields for Space-Time View Synthesis of Dynamic Scenes.">
+              <title>Neural Scene Flow Fields reconstructs 3D scene flow. Neural Scene Flow Fields for Space-Time View Synthesis of Dynamic Scenes.</title>
+              <path class="wire" d="M0 855.143 C410 855.143 590 662.000 1000 662.000" />
+              <path class="wire-hit" d="M0 855.143 C410 855.143 590 662.000 1000 662.000" />
             </a>
-            <a class="relation-edge" data-method="dynamic" data-representation="nerf" data-role="output" data-paper="D-NeRF" data-citation="Pumarola et al. · CVPR 2021" data-note="A learned deformation maps each time step into a canonical radiance field for rendering." href="https://arxiv.org/abs/2011.13961" target="_blank" rel="noopener" tabindex="0" aria-label="Dynamic reconstruction reconstructs NeRF. D-NeRF.">
-              <title>Dynamic reconstruction reconstructs NeRF. D-NeRF.</title>
-              <path class="wire" d="M0 962.000 C410 962.000 590 872.667 1000 872.667" />
-              <path class="wire-hit" d="M0 962.000 C410 962.000 590 872.667 1000 872.667" />
+            <a class="relation-edge" data-method="dynamicfusion" data-representation="tsdf" data-role="output" data-note="Depth observations are fused in canonical coordinates, building a distance volume as the subject deforms." data-paper="DynamicFusion: Reconstruction and Tracking of Non-Rigid Scenes in Real-Time" data-citation="Newcombe et al. · CVPR 2015" href="https://openaccess.thecvf.com/content_cvpr_2015/papers/Newcombe_DynamicFusion_Reconstruction_and_2015_CVPR_paper.pdf" target="_blank" rel="noopener" tabindex="0" aria-label="DynamicFusion reconstructs Truncated SDFs. DynamicFusion: Reconstruction and Tracking of Non-Rigid Scenes in Real-Time.">
+              <title>DynamicFusion reconstructs Truncated SDFs. DynamicFusion: Reconstruction and Tracking of Non-Rigid Scenes in Real-Time.</title>
+              <path class="wire" d="M0 801.714 C410 801.714 590 449.333 1000 449.333" />
+              <path class="wire-hit" d="M0 801.714 C410 801.714 590 449.333 1000 449.333" />
             </a>
-            <a class="relation-edge" data-method="dynamic" data-representation="4dgs" data-role="output" data-paper="4D Gaussian Splatting for Real-Time Dynamic Scene Rendering" data-citation="Wu et al. · CVPR 2024" data-note="A deformation model changes a set of 3D Gaussians over time to render a dynamic scene." href="https://arxiv.org/abs/2310.08528" target="_blank" rel="noopener" tabindex="0" aria-label="Dynamic reconstruction reconstructs 4DGS. 4D Gaussian Splatting for Real-Time Dynamic Scene Rendering.">
-              <title>Dynamic reconstruction reconstructs 4DGS. 4D Gaussian Splatting for Real-Time Dynamic Scene Rendering.</title>
+            <a class="relation-edge" data-method="dnerf" data-representation="nerf" data-role="output" data-note="D-NeRF learns a deformation field and a canonical radiance field from images taken at different times." data-paper="D-NeRF: Neural Radiance Fields for Dynamic Scenes" data-citation="Pumarola et al. · CVPR 2021" href="https://arxiv.org/abs/2011.13961" target="_blank" rel="noopener" tabindex="0" aria-label="D-NeRF reconstructs Neural radiance fields. D-NeRF: Neural Radiance Fields for Dynamic Scenes.">
+              <title>D-NeRF reconstructs Neural radiance fields. D-NeRF: Neural Radiance Fields for Dynamic Scenes.</title>
+              <path class="wire" d="M0 908.571 C410 908.571 590 874.667 1000 874.667" />
+              <path class="wire-hit" d="M0 908.571 C410 908.571 590 874.667 1000 874.667" />
+            </a>
+            <a class="relation-edge" data-method="wu-4dgs" data-representation="4dgs" data-role="output" data-note="Wu and colleagues learn a canonical set of 3D Gaussians and a time-dependent deformation model for rendering moving scenes." data-paper="4D Gaussian Splatting for Real-Time Dynamic Scene Rendering" data-citation="Wu et al. · CVPR 2024" href="https://arxiv.org/abs/2310.08528" target="_blank" rel="noopener" tabindex="0" aria-label="4D-GS (Wu et al.) reconstructs Time-varying Gaussians. 4D Gaussian Splatting for Real-Time Dynamic Scene Rendering.">
+              <title>4D-GS (Wu et al.) reconstructs Time-varying Gaussians. 4D Gaussian Splatting for Real-Time Dynamic Scene Rendering.</title>
               <path class="wire" d="M0 962.000 C410 962.000 590 962.000 1000 962.000" />
               <path class="wire-hit" d="M0 962.000 C410 962.000 590 962.000 1000 962.000" />
             </a>
@@ -148,34 +167,33 @@
           <div class="node-column representation-column" role="group" aria-label="Representations">
             <div class="node-family" role="group" aria-label="Points &amp; surfaces">
               <span class="family-label" style="--row:6.200%" aria-hidden="true">Points &amp; surfaces</span>
-              <a class="relation-node" data-side="representation" data-node="pointcloud" href="representations.html#term-pointcloud" style="--row:6.200%"><span class="node-name">Point clouds</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="representation" data-node="mesh" href="representations.html#term-mesh" style="--row:15.133%"><span class="node-name">Meshes</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="representation" data-node="pointcloud" data-term="pointcloud" href="representations.html#term-pointcloud" style="--row:6.200%"><span class="node-name">Point clouds</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="representation" data-node="mesh" data-term="mesh" href="representations.html#term-mesh" style="--row:14.933%"><span class="node-name">Meshes</span><i class="port" aria-hidden="true"></i></a>
             </div>
             <div class="node-family" role="group" aria-label="Grids &amp; distance fields">
-              <span class="family-label" style="--row:27.267%" aria-hidden="true">Grids &amp; distance fields</span>
-              <a class="relation-node" data-side="representation" data-node="voxel" href="representations.html#term-voxel" style="--row:27.267%"><span class="node-name">Voxels</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="representation" data-node="sdf" href="representations.html#term-sdf" style="--row:36.200%"><span class="node-name">SDF</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="representation" data-node="tsdf" href="representations.html#term-tsdf" style="--row:45.133%"><span class="node-name">TSDF</span><i class="port" aria-hidden="true"></i></a>
+              <span class="family-label" style="--row:27.467%" aria-hidden="true">Grids &amp; distance fields</span>
+              <a class="relation-node" data-side="representation" data-node="voxel" data-term="voxel" href="representations.html#term-voxel" style="--row:27.467%"><span class="node-name">Voxel grids</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="representation" data-node="sdf" data-term="sdf" href="representations.html#term-sdf" style="--row:36.200%"><span class="node-name">Signed distance fields</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="representation" data-node="tsdf" data-term="tsdf" href="representations.html#term-tsdf" style="--row:44.933%"><span class="node-name">Truncated SDFs</span><i class="port" aria-hidden="true"></i></a>
             </div>
             <div class="node-family" role="group" aria-label="Depth &amp; motion">
-              <span class="family-label" style="--row:57.267%" aria-hidden="true">Depth &amp; motion</span>
-              <a class="relation-node" data-side="representation" data-node="depth" href="representations.html#term-depth" style="--row:57.267%"><span class="node-name">Depth maps</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="representation" data-node="sceneflow" href="representations.html#term-sceneflow" style="--row:66.200%"><span class="node-name">Scene flow</span><i class="port" aria-hidden="true"></i></a>
+              <span class="family-label" style="--row:57.467%" aria-hidden="true">Depth &amp; motion</span>
+              <a class="relation-node" data-side="representation" data-node="depth" data-term="depth" href="./#term-depth" style="--row:57.467%"><span class="node-name">Depth maps</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="representation" data-node="sceneflow" data-term="sceneflow" href="representations.html#term-sceneflow" style="--row:66.200%"><span class="node-name">3D scene flow</span><i class="port" aria-hidden="true"></i></a>
             </div>
             <div class="node-family" role="group" aria-label="Radiance fields &amp; splats">
-              <span class="family-label" style="--row:78.333%" aria-hidden="true">Radiance fields &amp; splats</span>
-              <a class="relation-node" data-side="representation" data-node="3dgs" href="representations.html#term-3dgs" style="--row:78.333%"><span class="node-name">3DGS</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="representation" data-node="nerf" href="representations.html#term-nerf" style="--row:87.267%"><span class="node-name">NeRF</span><i class="port" aria-hidden="true"></i></a>
-              <a class="relation-node" data-side="representation" data-node="4dgs" href="representations.html#term-4dgs" style="--row:96.200%"><span class="node-name">4DGS</span><i class="port" aria-hidden="true"></i></a>
+              <span class="family-label" style="--row:78.733%" aria-hidden="true">Radiance fields &amp; splats</span>
+              <a class="relation-node" data-side="representation" data-node="3dgs" data-term="3dgs" href="representations.html#term-3dgs" style="--row:78.733%"><span class="node-name">3D Gaussian splats</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="representation" data-node="nerf" data-term="nerf" href="representations.html#term-nerf" style="--row:87.467%"><span class="node-name">Neural radiance fields</span><i class="port" aria-hidden="true"></i></a>
+              <a class="relation-node" data-side="representation" data-node="4dgs" data-term="4dgs" href="representations.html#term-4dgs" style="--row:96.200%"><span class="node-name">Time-varying Gaussians</span><i class="port" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
-        <figcaption id="relation-intro">Hover or tap a term to trace its connections. Choose a line for the paper.</figcaption>
+        <figcaption id="relation-intro">Hover or tap to trace connections. Select a method or line for its paper.</figcaption>
       </figure>
       <details class="relation-notes">
-        <summary>How the terms are grouped</summary>
-        <p>Methods name reconstruction approaches, including the broader family of dynamic reconstruction. Representations describe geometry, appearance, motion or an observation. NeRF, 3DGS and 4DGS are grouped by the scene model they encode. The depth series covers both estimated and observed depth.</p>
-        <p>Each line documents one published example. A solid line shows a representation the method reconstructs. A dashed line shows one it uses as input.</p>
+        <summary>About these examples</summary>
+        <p>Methods are grouped by research area or task. Each line records a specific use in the linked paper. Select a representation to see its trend. Depth maps link to the broader depth series.</p>
       </details>
       <aside id="relation-card" aria-label="Evidence for this relationship" hidden>
         <div class="relation-card-head"><strong id="relation-pair"></strong><button type="button" id="dismiss-relation" aria-label="Close source preview">×</button></div>

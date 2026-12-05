@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#eeeee6" />
     <meta
       name="description"
-      content="Trends in methods for 3D and 4D reconstruction, sampled from the arXiv literature."
+      content="Research fields, inference tasks and approaches in the 3D and 4D reconstruction literature."
     />
-    <title>Methods · Reconstruction Atlas</title>
+    <title>Research · Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=views-1" />
-    <script defer src="assets/term-sources.js?v=mllm-1"></script>
-    <script defer src="assets/taxonomy.js?v=views-1"></script>
-    <script defer src="atlas.js?v=views-1"></script>
+    <link rel="stylesheet" href="style.css?v=taxonomy-2" />
+    <script defer src="assets/term-sources.js?v=taxonomy-2"></script>
+    <script defer src="assets/taxonomy.js?v=taxonomy-2"></script>
+    <script defer src="atlas.js?v=taxonomy-2"></script>
   </head>
   <body data-view="methods">
     <a class="skip" href="#chart-sheet">Skip to chart</a>
@@ -31,7 +31,7 @@
             <img class="terrain" src="assets/terrain.svg" alt="" width="960" height="400" />
           </div>
           <nav class="view-nav" aria-label="Atlas sections">
-            <a href="./" aria-current="page">Methods</a>
+            <a href="./" aria-current="page">Research</a>
             <a href="representations.html">Representations</a>
             <a href="relationships.html">Relationships</a>
           </nav>
@@ -74,19 +74,19 @@
             <button id="early-weeks" type="button" aria-controls="plot" hidden>Early arXiv records <span aria-hidden="true">↗</span></button>
           </div>
         </nav>
-        <section class="sheet" id="chart-sheet" tabindex="-1" aria-label="Methods trend">
+        <section class="sheet" id="chart-sheet" tabindex="-1" aria-label="Research trend">
           <div class="chart-column">
             <div class="figure-strip">
-              <h2 class="measure-title">Share of method mentions</h2>
+              <h2 class="measure-title">Share of term mentions</h2>
               <label id="family-control" hidden>
-                <span class="sr">Filter methods by category</span>
-                <select id="family-filter"><option value="all">All categories</option></select>
+                <span class="sr">Filter Research by category</span>
+                <select id="family-filter"><option value="">All categories</option></select>
               </label>
             </div>
             <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/atlas-bands.png?v=views-1" aria-label="Open the full-size methods chart">
-                <img src="assets/atlas-bands.png?v=views-1" alt="Methods since 2016, with one sample per 13 weeks" width="1000" height="656" />
+              <a href="assets/atlas-bands.png?v=taxonomy-2" aria-label="Open the full-size Research chart">
+                <img src="assets/atlas-bands.png?v=taxonomy-2" alt="Research since 2016, with one sample per 13 weeks" width="1000" height="731" />
               </a>
               <a class="fallback-papers" href="3dgs.html">3DGS paper timeline ↗</a>
             </div>
@@ -95,7 +95,7 @@
               class="plot"
               id="plot"
               role="region"
-              aria-label="Methods trend"
+              aria-label="Research trend"
               aria-busy="true"
               tabindex="-1"
               hidden
@@ -111,11 +111,11 @@
                   <svg
                     id="chart"
                     role="img"
-                    aria-label="Methods over time"
+                    aria-label="Research over time"
                     aria-describedby="figure-desc"
                   >
                     <desc id="figure-desc">
-                      Time increases downward. Each band is a share of the method mentions in a period.
+                      Time increases downward. Each band is a share of the term mentions in a period.
                       Focus a term below the chart and use the arrow keys to explore the periods.
                     </desc>
                   </svg>
@@ -129,10 +129,10 @@
               <a id="tip-source" target="_blank" rel="noopener noreferrer"></a>
             </aside>
             <div class="chart-footer" id="chart-footer" hidden>
-              <span><i class="gap-key"></i> No matching mentions in period</span>
+              <span><i class="gap-key"></i><span id="gap-label">No matching mentions in period</span></span>
             </div>
           </div>
-          <div id="key-panel" class="chart-key" role="group" aria-label="Methods colour key" hidden>
+          <div id="key-panel" class="chart-key" role="group" aria-label="Research colour key" hidden>
             <div class="terms" id="terms"></div>
           </div>
         </section>
@@ -155,10 +155,11 @@
               <p id="sample">Papers are grouped by the UTC week of their first arXiv submission.</p>
               <p>
                 Each node pools consecutive UTC weeks. The first and last periods are clipped to the selected dates.
-                Band widths show the share of mentions among the terms in view. A paper can match several terms.
+                Each paper can match several terms. With multiple terms in view, widths show their shares of mentions.
+                A single-term category shows the share of corpus papers mentioning that term.
               </p>
               <p>
-                Method families include dynamic scene reconstruction and agentic inverse graphics. The latter includes experiments verified in the full text.
+                Dynamic scene reconstruction and photogrammetry are research fields. SLAM names an estimation task. KinectFusion is one system that addresses it. Depth &amp; RGB-D tracks a mix of observations and tasks.
               </p>
               <div class="method-links">
                 <a

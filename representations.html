@@ -10,10 +10,10 @@
     />
     <title>Representations · Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=views-1" />
-    <script defer src="assets/term-sources.js?v=mllm-1"></script>
-    <script defer src="assets/taxonomy.js?v=views-1"></script>
-    <script defer src="atlas.js?v=views-1"></script>
+    <link rel="stylesheet" href="style.css?v=taxonomy-2" />
+    <script defer src="assets/term-sources.js?v=taxonomy-2"></script>
+    <script defer src="assets/taxonomy.js?v=taxonomy-2"></script>
+    <script defer src="atlas.js?v=taxonomy-2"></script>
   </head>
   <body data-view="representations">
     <a class="skip" href="#chart-sheet">Skip to chart</a>
@@ -31,7 +31,7 @@
             <img class="terrain" src="assets/terrain.svg" alt="" width="960" height="400" />
           </div>
           <nav class="view-nav" aria-label="Atlas sections">
-            <a href="./">Methods</a>
+            <a href="./">Research</a>
             <a href="representations.html" aria-current="page">Representations</a>
             <a href="relationships.html">Relationships</a>
           </nav>
@@ -79,14 +79,14 @@
             <div class="figure-strip">
               <h2 class="measure-title">Share of representation mentions</h2>
               <label id="family-control" hidden>
-                <span class="sr">Filter representations by category</span>
-                <select id="family-filter"><option value="all">All categories</option></select>
+                <span class="sr">Filter Representations by category</span>
+                <select id="family-filter"><option value="">All categories</option></select>
               </label>
             </div>
             <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/representation-bands.png?v=views-1" aria-label="Open the full-size representations chart">
-                <img src="assets/representation-bands.png?v=views-1" alt="Representations since 2016, with one sample per 13 weeks" width="1000" height="656" />
+              <a href="assets/representation-bands.png?v=taxonomy-2" aria-label="Open the full-size Representations chart">
+                <img src="assets/representation-bands.png?v=taxonomy-2" alt="Representations since 2016, with one sample per 13 weeks" width="1000" height="676" />
               </a>
               <a class="fallback-papers" href="3dgs.html">3DGS paper timeline ↗</a>
             </div>
@@ -129,7 +129,7 @@
               <a id="tip-source" target="_blank" rel="noopener noreferrer"></a>
             </aside>
             <div class="chart-footer" id="chart-footer" hidden>
-              <span><i class="gap-key"></i> No matching mentions in period</span>
+              <span><i class="gap-key"></i><span id="gap-label">No matching mentions in period</span></span>
             </div>
           </div>
           <div id="key-panel" class="chart-key" role="group" aria-label="Representations colour key" hidden>
@@ -155,10 +155,11 @@
               <p id="sample">Papers are grouped by the UTC week of their first arXiv submission.</p>
               <p>
                 Each node pools consecutive UTC weeks. The first and last periods are clipped to the selected dates.
-                Band widths show the share of mentions among the terms in view. A paper can match several terms.
+                Each paper can match several terms. With multiple terms in view, widths show their shares of mentions.
+                A single-term category shows the share of corpus papers mentioning that term.
               </p>
               <p>
-                NeRF, 3DGS and 4DGS are grouped by the scenes they encode. Depth includes references to maps, measurements, supervision and estimation.
+                Scene flow describes 3D motion. NeRF, 3DGS and 4DGS are grouped by the scene models they encode. The Research page carries the broader Depth &amp; RGB-D series.
               </p>
               <div class="method-links">
                 <a

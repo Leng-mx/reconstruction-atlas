@@ -18,7 +18,7 @@ for (const edge of edges) {
 
 if (typeof atlasTaxonomy !== "undefined") {
   for (const item of neighbors.keys()) {
-    const color = atlasTaxonomy.colors[item.dataset.node || item.dataset.representation];
+    const color = atlasTaxonomy.colors[item.dataset.term || item.dataset.representation];
     if (color) item.style.setProperty("--term-color", color);
   }
 }

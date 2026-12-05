@@ -20,6 +20,9 @@ function mondayOf(iso) {
 const sum = (items) => items.reduce((a, b) => a + b, 0);
 const percent = (count, total) =>
   total ? ((100 * count) / total).toFixed(1) + "%" : "—";
+const percentFormat = new Intl.NumberFormat("en-GB", {
+  style: "percent", maximumSignificantDigits: 3,
+});
 const countLabel = (n, word) =>
   n.toLocaleString("en-US") + " " + word + (n === 1 ? "" : "s");
 
@@ -32,7 +35,8 @@ function element(tag, attrs = {}, text) {
   return node;
 }
 function displayName(term) {
-  if (term.id === "dynamic") return "Dynamic reconstruction";
+  if (term.id === "dynamic") return "Dynamic scene reconstruction";
+  if (term.id === "depth") return "Depth & RGB-D";
   return term.short || term.name;
 }
 
@@ -155,14 +159,25 @@ function samplePeriods(weeks, columns, start, end, size) {
   while (first <= end) {
     const last = Math.min(end, boundary - 1);
     const counts = columns.map(() => 0);
+    let papers = 0;
     for (let i = first; i <= last; i++) {
+      papers += weeks[i].n;
       columns.forEach((column, j) => { counts[j] += weeks[i].c[column]; });
     }
-    result.push({first, last, counts, total: sum(counts)});
+    result.push({first, last, counts, mentions: sum(counts), papers});
     first = last + 1;
     boundary += size;
   }
   return result;
+}
+
+// Choose four equal, readable intervals above the largest observed share.
+function shareScale(peak) {
+  if (!peak) return 1;
+  const quarter = peak / 4;
+  const unit = 10 ** Math.floor(Math.log10(quarter));
+  const step = [1, 2, 2.5, 5, 10].find(value => value * unit >= quarter);
+  return Math.min(1, 4 * step * unit);
 }
 
 function setChartMode(interactive) {
@@ -183,7 +198,7 @@ function setChartMode(interactive) {
 
 async function loadArchive() {
   const timeout = 8000;
-  const dataUrl = "data/weeks.json?v=mllm-1";
+  const dataUrl = "data/weeks.json?v=taxonomy-2";
   let timer;
   const abort = typeof AbortController === "function" ? new AbortController() : null;
   const archive = typeof fetch === "function"
@@ -219,7 +234,7 @@ async function loadArchive() {
 async function init() {
   const { terms: vocabulary, weeks } = await loadArchive();
   const view = document.body.dataset.view || (location.pathname.endsWith("/representations.html") ? "representations" : "methods");
-  const group = view === "methods" ? "method" : "representation";
+  const group = view === "methods" ? "term" : "representation";
   const families = atlasTaxonomy.families[view];
   const allIds = atlasTaxonomy[view];
   const sourceIndex = new Map(vocabulary.map((term, index) => [term.id, index]));
@@ -240,7 +255,7 @@ async function init() {
   const familyFilter = get("family-filter");
   familyFilter.replaceChildren(new Option("All categories", ""),
     ...families.map(family => new Option(family.label, family.id)));
-  let family, columns, terms, palette;
+  let family, columns, terms, palette, corpusShare, scaleMax;
   const lastWeek = weeks.length - 1;
   const overview = weeks.findIndex((w) => w.date >= "2016-01-01");
   const defaultStart = Math.max(0, overview);
@@ -271,11 +286,13 @@ async function init() {
     family = families.find(item => item.id === id);
     familyFilter.value = family?.id || "";
     const ids = family?.terms || allIds;
+    corpusShare = Boolean(family && ids.length === 1);
     columns = ids.map(termId => sourceIndex.get(termId));
     terms = columns.map(column => vocabulary[column]);
     palette = ids.map(termId => atlasTaxonomy.colors[termId]);
-    document.querySelector(".measure-title").textContent = family
-      ? "Share within category" : "Share of " + group + " mentions";
+    document.querySelector(".measure-title").textContent = corpusShare ? "Share of corpus papers"
+      : family ? "Share within category" : "Share of " + group + " mentions";
+    get("gap-label").textContent = corpusShare ? "No corpus papers in period" : "No matching mentions in period";
     hideTip();
     plot.after(tip);
     get("terms").replaceChildren();
@@ -288,6 +305,10 @@ async function init() {
 
   function calculate() {
     rows = samplePeriods(weeks, columns, start, end, windowSize);
+    scaleMax = corpusShare ? shareScale(Math.max(...rows.map(row => row.papers ? row.counts[0] / row.papers : 0))) : 1;
+    document.querySelectorAll(".ruler .ticks span").forEach((tick, i) => {
+      tick.textContent = percentFormat.format(scaleMax * i / 4);
+    });
     sample = rows.length - 1;
   }
 
@@ -306,6 +327,22 @@ async function init() {
   }
 
   function buildKeys() {
+    const groups = new Map();
+    for (const category of family ? [family] : families) {
+      const section = document.createElement("div");
+      section.className = "term-family";
+      section.setAttribute("role", "group");
+      const label = document.createElement("h3");
+      label.id = "key-" + category.id;
+      label.className = "family-name";
+      label.textContent = category.label;
+      section.setAttribute("aria-labelledby", label.id);
+      const items = document.createElement("div");
+      items.className = "family-terms";
+      section.append(label, items);
+      get("terms").append(section);
+      category.terms.forEach(id => groups.set(id, items));
+    }
     terms.forEach((term, j) => {
       const goesToPapers = term.id === "3dgs";
       const item = document.createElement(goesToPapers ? "a" : "button");
@@ -357,9 +394,9 @@ async function init() {
         info.addEventListener("click", (event) => toggleTerm(j, info, event));
         listenToKey(info, j);
         group.append(item, info);
-        get("terms").append(group);
+        groups.get(term.id).append(group);
       } else {
-        get("terms").append(item);
+        groups.get(term.id).append(item);
       }
       listenToKey(item, j);
       keys.push(item);
@@ -590,7 +627,13 @@ async function init() {
     });
     geometry = { axis, height, width, rowH, positions };
     chart.dataset.nodeCount = String(rows.length);
-    chart.setAttribute("aria-label", `${family?.label || group} term shares, ${rows.length} periods of up to ${windowSize} weeks`);
+    const scope = family?.label || (view === "methods" ? "Research" : "Representations");
+    const metric = corpusShare ? "share of corpus papers" : "share of mentions";
+    chart.setAttribute("aria-label", `${scope}, ${metric} across ${rows.length} periods of up to ${windowSize} weeks`);
+    get("figure-desc").textContent = (corpusShare
+      ? `Time increases downward. Band width shows the share of all corpus papers in each period mentioning this term, on a scale from zero to ${percentFormat.format(scaleMax)}.`
+      : "Time increases downward. Each band shows a share of the term mentions in view.") +
+      " Focus a term below the chart and use the arrow keys to explore the periods.";
     chart.setAttribute("viewBox", "0 0 " + width + " " + height);
     chart.style.height = height + "px";
     Array.from(chart.children).forEach((node) => {
@@ -620,16 +663,17 @@ async function init() {
     back.append(
       element("rect", { x: axis, y: 0, width: w, height, fill: "#f6f7f1" }),
     );
-    back.append(
-      element("rect", { x: axis, y: 0, width: w, height, fill: "url(#hatch)" }),
-    );
-
-    const slices = rows.map((row) => {
-      if (!row.total) return null;
+    const slices = rows.map((row, i) => {
+      const total = corpusShare ? row.papers : row.mentions;
+      if (!total) {
+        const {top, bottom} = positions[i];
+        back.append(element("rect", {x: axis, y: top, width: w, height: bottom - top, fill: "url(#hatch)"}));
+        return null;
+      }
       let x = axis;
       return row.counts.map((count) => {
         const left = x;
-        x += (w * count) / row.total;
+        x += w * count / total / scaleMax;
         return { left, right: x };
       });
     });
@@ -827,11 +871,15 @@ async function init() {
       locate();
       const bin = rows[sample];
       const lastDay = dayISO(dayTime(weeks[bin.last].date) + 6 * utcDay);
-      const denominator = family ? "category" : group;
+      const total = corpusShare ? bin.papers : bin.mentions;
+      const denominator = corpusShare ? "corpus papers" : (family ? "category" : group) + " mentions";
       get("tip-period").textContent = formatDate(weeks[bin.first].date) + " – " + formatDate(lastDay);
-      get("tip-metric").textContent = bin.total
-        ? countLabel(bin.counts[id], "paper") + " · " + percent(bin.counts[id], bin.total) + " of " + denominator + " mentions"
-        : "No " + denominator + " mentions";
+      if (total) {
+        const share = corpusShare ? percentFormat.format(bin.counts[id] / total) : percent(bin.counts[id], total);
+        get("tip-metric").textContent = countLabel(bin.counts[id], "paper") + " · " + share + " of " + denominator;
+      } else {
+        get("tip-metric").textContent = "No " + denominator;
+      }
       tipSample = sample;
     }
     if (sameTerm) {
@@ -854,7 +902,7 @@ async function init() {
     const term = terms[id];
     const ref = typeof termReferences === "undefined" ? null : termReferences[term.id];
     tip.style.setProperty("--color", palette[id]);
-    get("tip-name").textContent = term.name;
+    get("tip-name").textContent = term.id === "depth" ? displayName(term) : term.name;
     get("tip-definition").textContent = ref ? ref.definition : term.description;
     const source = get("tip-source");
     const url = ref ? ref.url : term.firstObserved?.arxiv;
@@ -915,8 +963,8 @@ async function init() {
       return;
     }
     const path = event.target.closest(".band");
-    if (path)
-      showTerm(Number(path.dataset.term), path, {
+    if (path || corpusShare)
+      showTerm(path ? Number(path.dataset.term) : 0, path || chart, {
         left: event.clientX,
         top: event.clientY,
       });
@@ -948,7 +996,7 @@ async function init() {
     downPointer = null;
     const path = event.target.closest(".band");
     if (path?.dataset.link || !pointSample(event)) return;
-    if (!path) {
+    if (!path && !corpusShare) {
       over = null;
       pinned = null;
       hideTip();
@@ -956,9 +1004,9 @@ async function init() {
       locate();
       return;
     }
-    const id = Number(path.dataset.term);
+    const id = path ? Number(path.dataset.term) : 0;
     pinned = id;
-    showTerm(id, path, { left: event.clientX, top: event.clientY }, fromTouch);
+    showTerm(id, path || chart, { left: event.clientX, top: event.clientY }, fromTouch);
   });
 
   document.addEventListener("pointerdown", (event) => {

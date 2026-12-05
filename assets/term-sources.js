@@ -1,32 +1,32 @@
 // Primary references illustrate each concept independently of its first match in the arXiv corpus.
 const termReferences = {
   photogrammetry: {
-    definition: "Measuring an object or terrain from photographs, often by triangulating features visible in several images.",
-    citation: "Laussedat · La métrophotographie, 1899",
-    url: "https://cnum.cnam.fr/pgi/redir.php?ident=8TU65.P1&onglet=c",
+    definition: "The field of measuring and describing objects or terrain from images and range data. Its techniques include triangulating features seen in several photographs.",
+    citation: "International Society for Photogrammetry and Remote Sensing",
+    url: "https://www.isprs.org/society/",
   },
   shading: {
-    definition: "Inferring surface shape from changes in image brightness using assumptions about lighting and reflectance.",
+    definition: "The task of recovering surface shape from image brightness under assumptions about lighting and reflectance.",
     citation: "Horn · MIT, 1970",
     url: "https://dspace.mit.edu/entities/publication/28c38023-493f-409e-863b-79ed797cc356",
   },
   sfm: {
-    definition: "Recovering 3D structure and relative camera motion by following corresponding image points across views.",
+    definition: "The task of estimating 3D structure and camera poses from corresponding features across views.",
     citation: "Ullman · Proc. Royal Society B, 1979",
     url: "https://weizmann.elsevierpure.com/en/publications/the-interpretation-of-structure-from-motion/",
   },
   mvs: {
-    definition: "Reconstructing dense surface geometry by matching image evidence across views with known camera poses.",
-    citation: "Furukawa & Ponce · TPAMI 2010",
-    url: "https://www.di.ens.fr/pmvs/",
+    definition: "The task of recovering dense geometry from overlapping views with known camera poses. MVSNet estimates reference-view depth as one way to solve it.",
+    citation: "Yao et al. · MVSNet, ECCV 2018",
+    url: "https://arxiv.org/abs/1804.02505",
   },
   slam: {
-    definition: "Estimating a moving sensor’s trajectory while building a map of its surroundings from the same observations.",
+    definition: "The joint estimation problem of locating a moving sensor while mapping its surroundings. ORB-SLAM is one system that solves it.",
     citation: "Mur-Artal et al. · IEEE T-RO 2015",
     url: "https://webdiis.unizar.es/~raulmur/orbslam/",
   },
   depth: {
-    definition: "A depth map gives the depth of the visible scene at each image pixel. Depth can be measured by a sensor or estimated from images.",
+    definition: "This series counts depth estimation, depth maps, measurements, supervision and RGB-D imagery. A depth map records a depth for each observed pixel.",
     citation: "Eigen et al. · NeurIPS 2014",
     url: "https://papers.nips.cc/paper_files/paper/2014/hash/91c56ce4a249fae5419b90cba831e303-Abstract.html",
   },
@@ -36,7 +36,7 @@ const termReferences = {
     url: "https://hhoppe.com/proj/recon/",
   },
   mesh: {
-    definition: "A surface represented by vertices joined into faces, usually triangles. The connections specify which parts of the surface are neighbors.",
+    definition: "A surface described by vertices joined into faces, usually triangles. The series includes meshing, the process of constructing that surface.",
     citation: "Hoppe · SIGGRAPH 1996",
     url: "https://hhoppe.com/proj/pm/",
   },
@@ -56,7 +56,7 @@ const termReferences = {
     url: "https://publications.ri.cmu.edu/three-dimensional-scene-flow-2",
   },
   dynamic: {
-    definition: "Recovering how a scene’s 3D shape and arrangement change over time from a sequence of observations.",
+    definition: "A research field concerned with recovering geometry and motion over time. The series includes dynamic-scene and non-rigid reconstruction terms. DynamicFusion is one example.",
     citation: "Newcombe et al. · CVPR 2015",
     url: "https://openaccess.thecvf.com/content_cvpr_2015/html/Newcombe_DynamicFusion_Reconstruction_and_2015_CVPR_paper.html",
   },
@@ -76,7 +76,7 @@ const termReferences = {
     url: "https://openaccess.thecvf.com/content/CVPR2024/html/Wu_4D_Gaussian_Splatting_for_Real-Time_Dynamic_Scene_Rendering_CVPR_2024_paper.html",
   },
   voxel: {
-    definition: "A voxel is a cell in a 3D grid. Its value can represent occupancy, color, density or another scene property.",
+    definition: "A voxel is a cell in a 3D grid that can store occupancy, color or density. The series also counts voxelization, the conversion of geometry into grid cells.",
     citation: "Seitz & Dyer · CVPR 1997",
     url: "https://www.cs.cmu.edu/~seitz/vcolor.html",
   },

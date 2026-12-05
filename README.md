@@ -1,10 +1,10 @@
 # Reconstruction Atlas
 
-The atlas tracks reconstruction methods and scene representations in the arXiv literature. Explore how their vocabulary changes over time, or open the relationship map to see which representations a published method reads or produces. [Methods](https://leng-mx.github.io/reconstruction-atlas/) · [Representations](https://leng-mx.github.io/reconstruction-atlas/representations.html) · [Relationships](https://leng-mx.github.io/reconstruction-atlas/relationships.html)
+The atlas tracks eight research terms and nine scene representation terms in the arXiv literature. The research chart groups fields such as dynamic scene reconstruction, tasks such as SLAM, method families and the broader depth vocabulary. The relationship map shows what individual published methods read or produce. [Research](https://leng-mx.github.io/reconstruction-atlas/) · [Representations](https://leng-mx.github.io/reconstruction-atlas/representations.html) · [Relationships](https://leng-mx.github.io/reconstruction-atlas/relationships.html)
 
 The two trend pages open in 2016. Each point pools **13 consecutive weeks**, giving about four or five points per year. Set **Weeks** to 1 for weekly observations. **All categories** filters within the current page. Hover or tap a band for its period, paper count, share and source. With a term focused in the colour key, use the arrow keys to move between periods. [Corpus and counting rules](data/method.md) · [Weekly observations](data/weeks.json)
 
-[![Method mentions since 2016. Colour bands show method families and the key runs below the chart.](assets/atlas-preview.png)](https://leng-mx.github.io/reconstruction-atlas/)
+[![Mentions of reconstruction research terms since 2016, with the terms grouped by their role in the colour key.](assets/atlas-preview.png)](https://leng-mx.github.io/reconstruction-atlas/)
 
 A scheduled GitHub Actions run refreshes the archive on Mondays at 10:23 UTC (18:23 in Shanghai) and publishes it to Pages. [Weekly run history](https://github.com/Leng-mx/reconstruction-atlas/actions/workflows/weekly.yml)
 

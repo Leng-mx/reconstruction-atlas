@@ -2,14 +2,15 @@
 const atlasTaxonomy = {
   families: {
     methods: [
-      { id: "multi-view", label: "Multi-view geometry", terms: ["photogrammetry", "sfm", "mvs"] },
-      { id: "inverse", label: "Inverse graphics", terms: ["shading", "mllm-reconstruction"] },
-      { id: "mapping", label: "Mapping & motion", terms: ["slam", "dynamic"] },
+      { id: "fields", label: "Fields", terms: ["photogrammetry", "dynamic"] },
+      { id: "tasks", label: "Tasks", terms: ["sfm", "mvs", "shading", "slam"] },
+      { id: "approaches", label: "Method families", terms: ["mllm-reconstruction"] },
+      { id: "depth-topic", label: "Cross-cutting topics", terms: ["depth"] },
     ],
     representations: [
-      { id: "observations", label: "Depth & motion", terms: ["depth", "sceneflow"] },
       { id: "surfaces", label: "Points & surfaces", terms: ["pointcloud", "mesh"] },
       { id: "volumes", label: "Grids & distance fields", terms: ["voxel", "sdf", "tsdf"] },
+      { id: "motion", label: "Motion fields", terms: ["sceneflow"] },
       { id: "rendering", label: "Radiance fields & splats", terms: ["nerf", "3dgs", "4dgs"] },
     ],
   },
