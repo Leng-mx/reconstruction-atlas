@@ -56,6 +56,77 @@ CONTEXT = re.compile(
 )
 
 
+# The experiments in these papers run a general-purpose multimodal model on a
+# visual reference. Some are baselines described only in the full paper.
+# Match the base arXiv ID so a citation or a second method with the same name
+# cannot inherit the original study's result. All records still pass the same
+# subject, submission-date and deduplication checks as the other series.
+REVIEWED_PROGRAM_STUDIES = {
+    "2406.09913": "OpenECAD",
+    "2408.01437": "Img2CAD (VLM-assisted conditional factorization)",
+    "2410.13882": "Articulate-Anything",
+    "2412.13810": "CAD-Assistant",
+    "2412.19663": "CAD-GPT",
+    "2504.01786": "BlenderGym",
+    "2505.14646": "CAD-Coder (image-to-CAD evaluation)",
+    "2505.24838": "VideoCAD",
+    "2506.23329": "IR3D-Bench",
+    "2512.01629": "SPARK",
+    "2512.06328": "ReCAD",
+    "2601.11109": "Vision-as-Inverse-Graphics Agent",
+    "2604.24479": "Zero-to-CAD",
+    "2605.10873": "CADBench",
+    "2605.18451": "Code-as-Room",
+    "2606.01057": "3DCodeBench",
+    "2606.02580": "Thinking in Blender",
+    "2606.10478": "3D-CoS",
+    "2608.05539": "OmniMech",
+    "2608.24212": "NeoWorld-Pro",
+    "2609.06535": "3DHarnessBench",
+    "2609.26793": "HARMONY",
+    "2609.36380": "LEGO-Anything",
+    "2610.03715": "4DCodeBench",
+    "2610.11215": "GATOR",
+    "2610.23986": "BlenderWorld",
+    "2610.28585": "SceneRig",
+    "2610.37046": "Learning to Code the World",
+    "2611.02659": "Parametric CAD Bench v3",
+    "2611.09017": "Frontier3DBench",
+    "2611.24565": "LightHarness",
+    "2611.40692": "SceneWright",
+}
+VISUAL_INPUT = (
+    r"\b(?:(?:input|reference|single|monocular|source|real|rgb|multi ?view|target|raster) "
+    r"(?:(?:rgb|view|reference|world|target|raster) )?(?:images?|videos?|views?|renders?|photographs?)|"
+    r"(?:images?|videos?) to (?:3d|code|cad)|from (?:a |an )?(?:image|video|photo)s?|"
+    r"(?:orthographic|engineering|cad) drawings?)\b"
+)
+GENERALIST_MODEL = (
+    r"\b(?:gpt ?[4-9](?:\.[0-9]+)?[ov]?(?: (?:astra|sol|terra|mini))?|"
+    r"claude(?: (?:code|opus|sonnet|haiku))?(?: [0-9]+(?:\.[0-9]+)?)?|"
+    r"gemini(?: [0-9]+(?:\.[0-9]+)?)?(?: (?:pro|flash))?|"
+    r"(?:general purpose|off the shelf|frontier) (?:multimodal (?:large )?language models?|"
+    r"vision language models?|vlms?|mllms?|multimodal coding agents?))\b"
+)
+# Bind the generalist to the action. Merely using GPT to score a dedicated
+# geometry model, or training a geometry head on VLM features, is insufficient.
+AUTHOR_ACTION = (
+    r" (?:(?:directly|iteratively|then|to|that|which|can|is prompted to) ){0,3}"
+    r"(?:generat(?:e|es)|writ(?:e|es)|produc(?:e|es)|synthesi[sz](?:e|es)|"
+    r"predicts?|reconstructs?|authors?|edits?) "
+)
+GEOMETRY_OUTPUT = (
+    r"(?:an? |the )?(?:(?:executable|editable|parametric|metric|3d|python) ){0,3}"
+    r"(?:blender|cadquery|openscad|freecad|graphics|urdf|cad|3d scene|scene) "
+    r"(?:code|programs?|scripts?|commands?|layouts?)\b"
+)
+MODEL_WRITES_GEOMETRY = rf"{GENERALIST_MODEL}{AUTHOR_ACTION}{GEOMETRY_OUTPUT}"
+PROGRAM_PATTERN = re.compile(
+    rf"(?:{VISUAL_INPUT}[^.!?]{{0,180}}{MODEL_WRITES_GEOMETRY}|"
+    rf"{MODEL_WRITES_GEOMETRY}[^.!?]{{0,100}}{VISUAL_INPUT})"
+)
+
+
 def make_term(identifier, name, short, family, description, aliases, pattern):
     return (
         dict(id=identifier, name=name, short=short, description=description,
@@ -133,6 +204,11 @@ TERMS = (
               "Volumetric cells mentioned in geometry, modeling, or rendering.",
               ["voxel", "voxels", "voxel grid", "voxelization"],
               r"\b(?:voxels?|voxeli[sz]\w*)\b"),
+    make_term("mllm-reconstruction", "Agentic Inverse Graphics", "Agentic inverse graphics",
+              "reconstruction", "A general-purpose multimodal language model turns an image or video into an editable "
+              "3D scene through geometry commands, scene code, or graphics tools.",
+              ["agentic inverse graphics", "agentic inverse rendering", "VLM code synthesis", "image-to-CAD",
+               "Thinking in Blender", "LEGO-Anything", "IR3D-Bench", "4DCodeBench"], PROGRAM_PATTERN),
 )
 
 
@@ -313,14 +389,22 @@ def snapshot_rows(directory: Path):
         raise ValueError(f"Snapshot has {total:,} rows, expected {SNAPSHOT_ROWS:,}")
 
 
+def rule_fingerprint() -> str:
+    rules = [list(CATEGORIES), CONTEXT.pattern, sorted(REVIEWED_PROGRAM_STUDIES),
+             [[term["id"], pattern.pattern] for term, pattern in TERMS]]
+    return sha256(json.dumps(rules, separators=(",", ":")).encode()).hexdigest()
+
+
 def assess_row(row):
     identifier, published, title, abstract = row
     value = normalized_text(title, abstract)
-    if CONTEXT.search(value) is None:
+    program_match = identifier in REVIEWED_PROGRAM_STUDIES or PROGRAM_PATTERN.search(value)
+    if not program_match and CONTEXT.search(value) is None:
         return None
     bitset = 0
     for index, (_, pattern) in enumerate(TERMS):
-        if pattern.search(value):
+        match = program_match if pattern is PROGRAM_PATTERN else pattern.search(value)
+        if match:
             bitset |= 1 << index
     return identifier, published, bitset
 
@@ -399,14 +483,16 @@ def build(snapshot_dir: Path, atom_cache: Path, atom_start: date, as_of: date):
         weeks=time_series,
         source={
             "name": "arXiv metadata",
-            "label": "arXiv weekly title and abstract matches",
+            "label": "Weekly arXiv reconstruction studies",
             "url": "https://info.arxiv.org/help/bulk_data.html",
             "description": "One record per arXiv paper, grouped by its first submission date in UTC. "
                            "Terms are matched against the title and abstract available at retrieval, "
                            "which can reflect later versions. Early NeRF, 3DGS, and 4DGS matches "
-                           "are checked against their records' original text. Counts measure mentions in the selected corpus.",
+                           "are checked against their records' original text. The generalist image-to-3D series also "
+                           "includes reviewed studies that demonstrate the task in the full paper.",
             "corpus": "Cross-listed or primary cs.CV, cs.GR, cs.RO, or eess.IV papers matched "
-                      "by the published reconstruction and novel-view-synthesis context rule.",
+                      "by the reconstruction context rule, including image-conditioned language-model scene programs.",
+            "rulesSha256": rule_fingerprint(),
             "categories": list(CATEGORIES),
             "asOf": as_of.isoformat(),
             "unit": "documents per UTC week",

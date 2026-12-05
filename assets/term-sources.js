@@ -80,4 +80,9 @@ const termReferences = {
     citation: "Seitz & Dyer · CVPR 1997",
     url: "https://www.cs.cmu.edu/~seitz/vcolor.html",
   },
+  "mllm-reconstruction": {
+    definition: "A multimodal language model reads images or video and builds a 3D scene by writing code or operating a modeling tool. It can render a new view or compare a rendering with the input and revise the scene.",
+    citation: "Li et al. · LEGO-Anything, 2026",
+    url: "https://arxiv.org/abs/2609.36380",
+  },
 };

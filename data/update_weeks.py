@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, timedelta, timezone
-from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -14,7 +13,7 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 from xml.etree.ElementTree import ParseError
 
 from build_weeks import (
-    ATOM_API, ATOM_BATCH, CATEGORIES, CONTEXT, TERMS, WEEK, assess_row, atom_week, monday, weeks,
+    ATOM_API, ATOM_BATCH, CATEGORIES, TERMS, WEEK, assess_row, atom_week, monday, rule_fingerprint, weeks,
 )
 
 
@@ -30,11 +29,6 @@ def keyed_by_week(rows):
     if len(indexed) != len(rows):
         raise ValueError("The dataset contains duplicate week dates")
     return indexed
-
-
-def rule_fingerprint() -> str:
-    rules = [list(CATEGORIES), CONTEXT.pattern, [[term["id"], pattern.pattern] for term, pattern in TERMS]]
-    return sha256(json.dumps(rules, separators=(",", ":")).encode()).hexdigest()
 
 
 def validate_series(data, end: date):

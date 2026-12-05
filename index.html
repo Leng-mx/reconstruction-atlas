@@ -10,9 +10,9 @@
     />
     <title>Reconstruction Atlas — Term lifecycles</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=refs-1" />
-    <script defer src="assets/term-sources.js?v=refs-1"></script>
-    <script defer src="atlas.js?v=refs-1"></script>
+    <link rel="stylesheet" href="style.css?v=mllm-1" />
+    <script defer src="assets/term-sources.js?v=mllm-1"></script>
+    <script defer src="atlas.js?v=mllm-1"></script>
   </head>
   <body>
     <a class="skip" href="#atlas">Skip to chart</a>
@@ -114,9 +114,9 @@
             </div>
             <p id="load-error" role="alert" hidden>Live data could not be loaded. The static view is still available.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/atlas-bands.png">
+              <a href="assets/atlas-bands.png?v=mllm-1">
                 <span>Static preview · Open full size ↗</span>
-                <img src="assets/atlas-bands.png" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="770" height="1081" />
+                <img src="assets/atlas-bands.png?v=mllm-1" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="770" height="1099" />
               </a>
             </div>
             <p id="scroll-hint" hidden>Scroll across to see the full chart.</p>
@@ -190,11 +190,11 @@
         <details id="method-notes">
           <summary id="method-title">Method and sources</summary>
           <div class="method-body">
-            <p id="sample">First arXiv submissions grouped by UTC week and matched by title and abstract.</p>
+            <p id="sample">Papers are grouped by the UTC week of their first arXiv submission.</p>
             <p>
-              Shares count one mention per term per paper. A trailing window
-              includes the selected week and can extend before the visible
-              range.
+              Each paper counts once per matching term. Agentic inverse graphics
+              also includes experiments verified in the full text. The smoothing
+              window ends at the selected week.
             </p>
             <div class="method-links">
               <a

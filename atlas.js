@@ -19,6 +19,7 @@ const ink = {
   "3dgs": "#347364",
   "4dgs": "#816a88",
   voxel: "#a2ad81",
+  "mllm-reconstruction": "#5c6489",
 };
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
@@ -180,16 +181,17 @@ function setChartMode(interactive) {
 
 async function loadArchive() {
   const timeout = 8000;
+  const dataUrl = "data/weeks.json?v=mllm-1";
   let timer;
   const abort = typeof AbortController === "function" ? new AbortController() : null;
   const archive = typeof fetch === "function"
-    ? fetch("data/weeks.json", abort ? { signal: abort.signal } : undefined).then((response) => {
+    ? fetch(dataUrl, abort ? { signal: abort.signal } : undefined).then((response) => {
         if (!response.ok) throw new Error("Could not load weekly records");
         return response.json();
       })
     : new Promise((resolve, reject) => {
         const request = new XMLHttpRequest();
-        request.open("GET", "data/weeks.json");
+        request.open("GET", dataUrl);
         request.timeout = timeout;
         const fail = () => reject(new Error("Could not load weekly records"));
         request.onerror = request.ontimeout = fail;
@@ -328,6 +330,7 @@ async function init() {
       const goesToPapers = term.id === "3dgs";
       const item = document.createElement(goesToPapers ? "a" : "button");
       item.className = "term";
+      item.id = "term-" + term.id;
       item.style.setProperty("--color", palette[j]);
       if (goesToPapers) {
         item.href = "3dgs.html";
@@ -934,20 +937,43 @@ async function init() {
   get("paper-count").textContent = n + " arXiv papers";
   get("term-total").textContent = countLabel(terms.length, "term");
   get("sample").textContent =
-    `First arXiv submissions from ${formatDate(firstDate)} to ${formatDate(lastDate)}, matched by title and abstract.`;
+    `First arXiv submissions from ${formatDate(firstDate)} to ${formatDate(lastDate)}, grouped by UTC week.`;
   const methodNotes = get("method-notes");
-  if (location.hash === "#method") methodNotes.open = true;
   document
     .querySelector('.mast nav a[href="#method"]')
     .addEventListener("click", () => {
       methodNotes.open = true;
     });
-  window.addEventListener("hashchange", () => {
+  function followAtlasLink() {
     if (location.hash === "#method") methodNotes.open = true;
-  });
+    if (!location.hash.startsWith("#term-")) return;
+    const index = keys.findIndex(key => "#" + key.id === location.hash);
+    if (index < 0) return;
+    // A link to a sparse series opens its latest observed week in the current range.
+    for (let i = end; i >= start; i--) {
+      if (weeks[i].c[index] > 0) {
+        week = i;
+        break;
+      }
+    }
+    pinned = index;
+    keys[index].scrollIntoView({block: "center", inline: "nearest"});
+    // In a side-by-side layout, bring the actual observation into view with its key.
+    if (get("key-panel").getBoundingClientRect().left >= plot.getBoundingClientRect().right) {
+      locate();
+      const row = get("week-line").getBoundingClientRect().top;
+      const inset = 12;
+      if (row < inset) window.scrollBy(0, row - inset);
+      else if (row > innerHeight - inset) window.scrollBy(0, row - innerHeight + inset);
+    }
+    keys[index].focus({preventScroll: true});
+    showTerm(index, keys[index]);
+  }
+  window.addEventListener("hashchange", followAtlasLink);
   setChartMode(true);
   draw();
   plot.setAttribute("aria-busy", "false");
+  followAtlasLink();
   let measured = [plot.clientWidth, canvas.clientWidth];
   const redraw = () => {
     const next = [plot.clientWidth, canvas.clientWidth];

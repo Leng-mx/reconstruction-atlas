@@ -1,11 +1,11 @@
 # arXiv weekly term data
 
-The atlas counts **papers that mention a term** in a defined subset of arXiv. A rise in a series means that more papers in this subset used the term. One paper can count toward several series even if it only mentions a method as a comparison.
+The atlas counts **papers per UTC week** in a defined subset of arXiv. Sixteen series track terms in titles and abstracts. **Agentic inverse graphics** tracks studies that use or evaluate a general-purpose multimodal language model for image-conditioned reconstruction. A paper can contribute to several series.
 
 ## Corpus and dates
 
 - Start with arXiv papers primarily or secondarily classified as `cs.CV`, `cs.GR`, `cs.RO`, or `eess.IV`.
-- Keep papers with a reconstruction context in the title or abstract. The rule covers photogrammetry, structure from motion, multi-view stereo, SLAM, visual odometry, depth estimation, novel-view synthesis, radiance fields, and reconstruction of geometry, scenes, or surfaces. The exact regular expression is `CONTEXT` in [build_weeks.py](build_weeks.py). A count depends on this rule, so it should be read relative to this corpus.
+- Keep papers with a reconstruction context in the title or abstract. The rule covers photogrammetry, structure from motion, multi-view stereo, SLAM, visual odometry, depth estimation, novel-view synthesis, radiance fields, and reconstruction of geometry, scenes, or surfaces. A qualifying agentic inverse graphics study also establishes reconstruction context, including engineering-drawing papers that call the task CAD program generation. Both rules appear in [build_weeks.py](build_weeks.py).
 - Use one record per base arXiv ID. Assign a paper to the UTC week of its initial submission, from `versions[v1].created` in the snapshot and `published` in the arXiv Atom records. Weeks start on Monday and end on Sunday. The initial dataset ends **November 29, 2026**. The current data file records its last covered day in `source.lastWeekEnd`.
 - Match terms against the title and abstract available in the snapshot or API response. These texts may include changes after the initial submission, so an early match can reflect a later revision. `firstObserved` means the earliest matching record in this corpus. Use separate sources to establish the historical origin of a method.
 
@@ -14,6 +14,10 @@ For NeRF, 3DGS, and 4DGS, matches earlier than the corresponding reference paper
 ## Series
 
 The normalization converts Unicode compatibility characters, folds case, treats dashes as spaces, and collapses whitespace. Whole words and phrases count once per paper per term. **Depth** uses explicit depth-map, measurement, estimation, and RGB-D phrases to reduce matches about network depth. **SDF** excludes the `truncated signed distance` expansion, while a paper mentioning standalone SDF and TSDF can qualify for both. **3DGS** and **4DGS** use explicit dimensional names and acronyms. The labels and exact patterns are in [build_weeks.py](build_weeks.py).
+
+**Agentic inverse graphics.** A general-purpose multimodal language model receives a reference image, video or engineering drawing and produces or edits the spatial layout, geometry commands or executable 3D/4D program. A benchmark counts when it runs that experiment, including an evaluated generalist baseline in a paper about a specialized model. The builder records full-paper checks by base arXiv ID in `REVIEWED_PROGRAM_STUDIES`. Its conservative text rule also recognizes previously unseen papers that explicitly link a visual input, a generalist model acting as the author, and a geometry program in a short passage in the title or abstract. This scope leaves out text-only synthesis, visual judging and specialist geometry predictors. The first matching submission in the four selected categories is OpenECAD, whose first version tested GPT-4o with CAD reference views. A 2023 engineering study evaluated GPT-4V on this task in `cs.AI` and `cs.CE`, outside the sampled categories. [OpenECAD experiments](https://arxiv.org/html/2406.09913v1) · [2023 engineering study](https://arxiv.org/abs/2311.12668) · [Thinking in Blender](https://arxiv.org/abs/2606.02580) · [LEGO-Anything](https://arxiv.org/abs/2609.36380) · [4DCodeBench](https://arxiv.org/abs/2610.03715)
+
+Through November 29, 2026, the series counts 31 studies, with 5 in 2024, 6 in 2025 and 20 in 2026. Sixteen of these also expanded the reconstruction corpus, from 20,776 to 20,792 papers. Those additions contribute two mesh matches and one point-cloud match across the historical series.
 
 Every record in [weeks.json](weeks.json) pairs `date` (UTC Monday) with `n` (papers in the corpus that week) and `c` (counts in the same order as `terms`). The atlas normalizes term `j` as `c[j] / sum(c)`, its share of all tracked term matches that week. A paper that mentions several tracked terms contributes once to each of those terms. Weeks with `sum(c) = 0` have no share. For a different analysis, `c[j] / n` is the share of corpus papers mentioning that term when `n > 0`. The raw series uses integer counts. The early corpus is sparse, and the selected arXiv categories do not represent earlier work outside arXiv or fields outside the domain filter.
 
@@ -57,4 +61,4 @@ python "$atlas_data/build_weeks.py" --snapshot-dir "$atlas_cache" \
   --atom-cache "$atlas_cache/atom" --atom-start 2026-10-19 --as-of 2026-12-05
 ```
 
-The builder caches fetched Atom pages outside the checkout. Keeping the cache preserves the inputs for an exact rerun. A later fresh query can return revised titles, abstracts, or categories. Only aggregate data and citations are part of the published atlas.
+The builder caches fetched Atom pages outside the checkout. Keeping the cache preserves the inputs for an exact rerun. A later fresh query can return revised titles, abstracts, or categories. The published atlas includes the weekly aggregates, the matching rules and citations. The reviewed arXiv IDs in the builder identify the full-paper evidence for the generalist series.
