@@ -10,9 +10,9 @@
     />
     <title>3D &amp; 4D Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=plate-1" />
+    <link rel="stylesheet" href="style.css?v=scale-1" />
     <script defer src="assets/term-sources.js?v=mllm-1"></script>
-    <script defer src="atlas.js?v=plate-1"></script>
+    <script defer src="atlas.js?v=scale-1"></script>
   </head>
   <body>
     <a class="skip" href="#atlas">Skip to chart</a>
@@ -87,8 +87,8 @@
             </div>
             <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/atlas-bands.png?v=plate-1" aria-label="Open the full-size chart of weekly term shares">
-                <img src="assets/atlas-bands.png?v=plate-1" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="1000" height="626" />
+              <a href="assets/atlas-bands.png?v=scale-1" aria-label="Open the full-size chart of weekly term shares">
+                <img src="assets/atlas-bands.png?v=scale-1" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="1000" height="631" />
               </a>
               <a class="fallback-papers" href="3dgs.html">3DGS paper timeline ↗</a>
             </div>
@@ -155,8 +155,17 @@
       </section>
       <section class="method" id="method" aria-labelledby="method-title">
         <details id="method-notes">
-          <summary id="method-title">Method and sources</summary>
+          <summary id="method-title">Chart scale &amp; sources</summary>
           <div class="method-body">
+            <form id="scale-form" novalidate hidden>
+              <label for="fixed-years">Expand after
+                <input id="fixed-years" type="number" min="1" max="100" step="1" value="11"
+                  inputmode="numeric" required aria-describedby="scale-hint size-error" />
+                years
+              </label>
+              <p id="scale-hint">Longer ranges keep the year spacing reached at this threshold.</p>
+              <p id="size-error" class="settings-error" role="alert" hidden></p>
+            </form>
             <p id="paper-count"></p>
             <p id="sample">Papers are grouped by the UTC week of their first arXiv submission.</p>
             <p>

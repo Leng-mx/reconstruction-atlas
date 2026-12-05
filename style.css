@@ -533,6 +533,38 @@ summary:focus-visible,
   font-size: 0.9rem;
   color: #526358;
 }
+#scale-form {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+#scale-form label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+}
+#fixed-years {
+  width: 4.1rem;
+  min-height: 34px;
+  padding: 3px 7px;
+  border: 1px solid #c4d0c5;
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+}
+#fixed-years[aria-invalid="true"] {
+  border-color: #a14739;
+}
+#scale-hint,
+#size-error {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+}
+#size-error {
+  color: #8e392e;
+}
 .method-links {
   display: flex;
   gap: 14px;

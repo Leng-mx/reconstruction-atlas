@@ -165,7 +165,7 @@ function labelPosition(slices, term, rowH, halfWidth, halfHeight, occupied) {
 function setChartMode(interactive) {
   const sheet = get("chart-sheet");
   if (sheet) sheet.classList.toggle("static-sheet", !interactive);
-  ["filter-toggle", "chart-form", "plot", "key-panel"].forEach((id) => {
+  ["filter-toggle", "chart-form", "scale-form", "plot", "key-panel"].forEach((id) => {
     const node = get(id);
     if (node) node.hidden = !interactive;
   });
@@ -227,6 +227,8 @@ async function init() {
     endInput = get("end-date");
   const windowInput = get("smoothing");
   const errorMessage = get("settings-error");
+  const fixedYearsInput = get("fixed-years");
+  const sizeError = get("size-error");
   const palette = terms.map((t) => ink[t.id] || "#838d82");
   const lastWeek = weeks.length - 1;
   const overview = weeks.findIndex((w) => w.date >= "2016-01-01");
@@ -236,6 +238,7 @@ async function init() {
   const lastDate = dayISO(dayTime(weeks[lastWeek].date) + 6 * utcDay);
   const indices = new Map(weeks.map((w, i) => [w.date, i]));
   let windowSize = defaultWindow;
+  let fixedYears = Number(fixedYearsInput.defaultValue);
   let start = defaultStart,
     end = lastWeek;
   let week = end;
@@ -462,6 +465,24 @@ async function init() {
     return true;
   }
 
+  function applyScale() {
+    const years = fixedYearsInput.valueAsNumber;
+    if (!fixedYearsInput.validity.valid || !Number.isInteger(years)) {
+      fixedYearsInput.setAttribute("aria-invalid", "true");
+      sizeError.textContent = `Enter a whole number from ${fixedYearsInput.min} to ${fixedYearsInput.max}.`;
+      sizeError.hidden = false;
+      return;
+    }
+    fixedYearsInput.removeAttribute("aria-invalid");
+    sizeError.hidden = true;
+    fixedYearsInput.value = String(years);
+    if (years === fixedYears) return;
+    fixedYears = years;
+    over = undefined;
+    hideTip();
+    draw();
+  }
+
   function drawBandLabels(marks, slices, rowH) {
     labels.length = 0;
     const occupied = [];
@@ -519,9 +540,10 @@ async function init() {
     if (overflow) plot.setAttribute("aria-describedby", "scroll-hint");
     else plot.removeAttribute("aria-describedby");
     const length = end - start + 1;
-    // One CSS pixel per week keeps every observation selectable in a long range.
-    // Shorter ranges expand so their month labels and ribbons stay readable.
-    const height = Math.max(length, Math.min(320, 112 + 24 * length));
+    // Quantize the mean Gregorian year to whole plotted weeks. Beyond the
+    // threshold, preserve the pixels per week reached at that span.
+    const fixedWeeks = Math.round(fixedYears * 365.2425 / 7);
+    const height = Math.round(574 * Math.max(1, length / fixedWeeks));
     const w = width - axis;
     const rowH = height / length;
     geometry = { axis, height, width, rowH };
@@ -924,6 +946,16 @@ async function init() {
   form.addEventListener("focusout", (event) => {
     if (event.target.matches("input") && applySettings()) syncSettings();
   });
+  get("scale-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyScale();
+  });
+  fixedYearsInput.addEventListener("change", applyScale);
+  fixedYearsInput.addEventListener("blur", applyScale);
+  fixedYearsInput.addEventListener("input", () => {
+    fixedYearsInput.removeAttribute("aria-invalid");
+    sizeError.hidden = true;
+  });
   windowInput.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
     event.preventDefault();
@@ -943,6 +975,7 @@ async function init() {
     input.max = lastDate;
   });
   syncSettings();
+  fixedYearsInput.value = String(fixedYears);
   const n = sum(weeks.map((w) => w.n)).toLocaleString("en-US");
   get("paper-count").textContent = n + " arXiv papers";
   get("sample").textContent =
