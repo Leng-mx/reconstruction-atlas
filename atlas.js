@@ -165,12 +165,12 @@ function labelPosition(slices, term, rowH, halfWidth, halfHeight, occupied) {
 function setChartMode(interactive) {
   const sheet = get("chart-sheet");
   if (sheet) sheet.classList.toggle("static-sheet", !interactive);
-  ["chart-form", "interaction-hint", "plot", "chart-footer", "key-panel"].forEach((id) => {
+  ["filter-toggle", "chart-form", "plot", "key-panel"].forEach((id) => {
     const node = get(id);
     if (node) node.hidden = !interactive;
   });
   if (!interactive) {
-    ["early-records", "scroll-hint"].forEach((id) => {
+    ["early-records", "scroll-hint", "chart-footer"].forEach((id) => {
       const node = get(id);
       if (node) node.hidden = true;
     });
@@ -222,6 +222,7 @@ async function init() {
   const canvas = get("plot-canvas");
   const slider = get("week");
   const form = get("chart-form");
+  const filterToggle = get("filter-toggle");
   const startInput = get("start-date"),
     endInput = get("end-date");
   const windowInput = get("smoothing");
@@ -379,7 +380,21 @@ async function init() {
     startInput.value = weeks[start].date;
     endInput.value = weeks[end].date;
     windowInput.value = windowSize;
+    const summary = windowSize + (windowSize === "1" ? " week" : " weeks");
+    get("filter-summary").textContent = summary;
+    filterToggle.setAttribute("aria-label", `Edit date range and smoothing, ${startInput.value} to ${endInput.value}, ${summary}`);
   }
+
+  filterToggle.addEventListener("click", () => {
+    const open = filterToggle.getAttribute("aria-expanded") === "true";
+    filterToggle.setAttribute("aria-expanded", String(!open));
+  });
+  form.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && filterToggle.offsetWidth) {
+      filterToggle.setAttribute("aria-expanded", "false");
+      filterToggle.focus();
+    }
+  });
 
   function clearError() {
     errorMessage.hidden = true;
@@ -504,10 +519,9 @@ async function init() {
     if (overflow) plot.setAttribute("aria-describedby", "scroll-hint");
     else plot.removeAttribute("aria-describedby");
     const length = end - start + 1;
-    const height = Math.max(
-      Math.min(520, 112 + 24 * length),
-      Math.min(1150, length * 1.85),
-    );
+    // One CSS pixel per week keeps every observation selectable in a long range.
+    // Shorter ranges expand so their month labels and ribbons stay readable.
+    const height = Math.max(length, Math.min(320, 112 + 24 * length));
     const w = width - axis;
     const rowH = height / length;
     geometry = { axis, height, width, rowH };
@@ -553,6 +567,7 @@ async function init() {
         return { left, right: x };
       });
     });
+    get("chart-footer").hidden = !slices.includes(null);
     paths.length = 0;
     for (let j = 0; j < terms.length; j++) {
       const path = element("path", {
@@ -587,16 +602,17 @@ async function init() {
         }),
       );
     }
-    let lastTick = -50;
+    const short = length < 105;
+    const tickSpacing = short ? 29 : 14;
+    let lastTick = -tickSpacing;
     for (let i = 0; i < length; i++) {
       const date = weeks[start + i].date;
       const previous = i ? weeks[start + i - 1].date : "";
-      const short = length < 105;
       const boundary = short
         ? date.slice(0, 7) !== previous.slice(0, 7)
         : date.slice(0, 4) !== previous.slice(0, 4);
       const y = i * rowH;
-      if (boundary && y - lastTick >= 29 && height - y > 16) {
+      if (boundary && y - lastTick >= tickSpacing && height - y > 16) {
         const label = short
           ? new Date(date + "T00:00:00Z").toLocaleDateString("en-GB", {
               month: "short",
@@ -634,12 +650,6 @@ async function init() {
         visibility: "hidden",
       }),
     );
-    const span =
-      start === end
-        ? weeks[start].date
-        : `${weeks[start].date} – ${weeks[end].date}`;
-    if (get("span-label").textContent !== span)
-      get("span-label").textContent = span;
     highlight();
   }
 
@@ -935,15 +945,9 @@ async function init() {
   syncSettings();
   const n = sum(weeks.map((w) => w.n)).toLocaleString("en-US");
   get("paper-count").textContent = n + " arXiv papers";
-  get("term-total").textContent = countLabel(terms.length, "term");
   get("sample").textContent =
     `First arXiv submissions from ${formatDate(firstDate)} to ${formatDate(lastDate)}, grouped by UTC week.`;
   const methodNotes = get("method-notes");
-  document
-    .querySelector('.mast nav a[href="#method"]')
-    .addEventListener("click", () => {
-      methodNotes.open = true;
-    });
   function followAtlasLink() {
     if (location.hash === "#method") methodNotes.open = true;
     if (!location.hash.startsWith("#term-")) return;

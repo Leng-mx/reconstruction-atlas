@@ -2,7 +2,7 @@
 
 A weekly history of 3D and 4D reconstruction terminology in the arXiv research literature. [Open the atlas](https://leng-mx.github.io/reconstruction-atlas/)
 
-The default view starts in 2016 and pools mentions over 13 weeks. Use From and To for the date range and Weeks for the smoothing window. Hover or tap a term for its definition and source. The week panel shows paper counts, weekly share and the selected window’s share. [Corpus and matching rules](data/method.md) · [Weekly observations](data/weeks.json)
+The default view starts in 2016 and pools mentions over 13 weeks. Use From, To and Weeks to adjust the chart. On phones, tap the calendar beside the logo. Hover or tap a term for its definition and source. The week panel shows paper counts, weekly share and the selected window’s share. [Corpus and matching rules](data/method.md) · [Weekly observations](data/weeks.json)
 
 [![Reconstruction terms by week, with term references on hover and weekly figures in the side panel.](assets/atlas-preview.png)](https://leng-mx.github.io/reconstruction-atlas/)
 
