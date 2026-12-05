@@ -61,7 +61,9 @@ select {
 a:focus-visible,
 button:focus-visible,
 select:focus-visible,
-input:focus-visible {
+input:focus-visible,
+summary:focus-visible,
+.plot:focus-visible {
   outline: 2px solid #507c67;
   outline-offset: 4px;
 }
@@ -150,7 +152,6 @@ input:focus-visible {
 }
 .intro h1,
 .section-head h2,
-.method h2,
 .key-title h3 {
   font-family: var(--serif);
   font-weight: 400;
@@ -211,8 +212,7 @@ input:focus-visible {
   border-top: 1px solid #aebcae;
   padding-top: 29px;
 }
-.section-head h2,
-.method h2 {
+.section-head h2 {
   font-size: clamp(2.15rem, 3.35vw, 3.1rem);
   letter-spacing: -0.048em;
   line-height: 1.15;
@@ -223,54 +223,146 @@ input:focus-visible {
   color: var(--muted);
   font-size: 0.95rem;
 }
-.chart-controls {
+.chart-settings {
+  position: relative;
+  margin-left: auto;
+  max-width: 100%;
+}
+.chart-settings summary {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-bottom: 3px;
-}
-.segmented {
-  display: flex;
-  gap: 2px;
-  background: #e9ede4;
-  border: 1px solid #d9dfd4;
+  list-style: none;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #cbd5c9;
   border-radius: 6px;
-  padding: 3px;
-}
-.segmented button,
-.period select {
-  border: 0;
-  font-size: 0.84rem;
-  background: transparent;
-  padding: 7px 12px;
-  border-radius: 4px;
-  line-height: 1.2;
-}
-.segmented button[aria-pressed="true"] {
-  color: #1e4538;
   background: var(--white);
-  box-shadow: 0 1px 3px #1c3c3024;
+  color: var(--ink);
+  font-size: 0.91rem;
+  font-weight: 570;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.period {
-  position: relative;
+.chart-settings summary::-webkit-details-marker {
+  display: none;
 }
-.period select {
-  background: var(--white);
-  border: 1px solid #d2d9cd;
-  appearance: none;
-  padding: 10px 29px 10px 12px;
+.chart-settings summary:hover,
+.chart-settings[open] summary {
+  background: var(--soft);
 }
-.period:after {
+.chart-settings summary::after {
   content: "";
-  pointer-events: none;
-  position: absolute;
-  right: 11px;
-  top: 44%;
-  width: 5px;
-  height: 5px;
-  transform: rotate(45deg);
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0 0;
+  flex: none;
   border: solid var(--muted);
   border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.chart-settings[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+#active-window {
+  overflow: hidden;
+  max-width: 11ch;
+  padding-left: 9px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font: 0.79rem var(--mono);
+  text-overflow: ellipsis;
+}
+.settings-form {
+  position: absolute;
+  z-index: 8;
+  inset: calc(100% + 7px) 0 auto auto;
+  display: grid;
+  gap: 12px;
+  width: min(26rem, calc(100vw - 38px));
+  max-height: min(70vh, 32rem);
+  max-height: min(70dvh, 32rem);
+  overflow-y: auto;
+  padding: 17px;
+  border: 1px solid #cbd5c9;
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 7px 24px #233e3022;
+}
+.settings-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+.settings-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font-size: 0.86rem;
+  font-weight: 570;
+}
+.settings-fields label[hidden] {
+  display: none;
+}
+.settings-fields input,
+.settings-fields select {
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  padding: 5px 7px;
+  border: 1px solid #adbdb0;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.settings-fields input[aria-invalid="true"] {
+  border-color: #a14739;
+}
+.settings-hint,
+.settings-error {
+  margin: 0;
+  color: #546861;
+  font-size: 0.81rem;
+}
+.settings-error {
+  color: #8e392e;
+}
+.quick-ranges,
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.quick-ranges button,
+.settings-actions button {
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 1px solid #cbd5c9;
+  border-radius: 4px;
+  background: #f1f4ed;
+  font-size: 0.85rem;
+}
+.quick-ranges button:hover,
+.settings-actions button:hover {
+  background: #e6eee5;
+}
+.settings-actions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.settings-actions button[type="submit"] {
+  min-width: 75px;
+  border-color: #3d6452;
+  background: #426b58;
+  color: white;
+  font-weight: 570;
+}
+.settings-actions button[type="submit"]:hover {
+  background: #355a49;
 }
 .sheet {
   display: grid;
@@ -341,6 +433,15 @@ input:focus-visible {
 }
 .plot {
   position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+#scroll-hint {
+  margin: 10px 0 0;
+  color: #546861;
+  font-size: 0.79rem;
+  text-align: right;
 }
 .plot svg {
   display: block;
@@ -370,6 +471,9 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+#span-label {
+  margin-left: auto;
 }
 .gap-key {
   height: 10px;
@@ -404,14 +508,10 @@ input:focus-visible {
   font: 0.76rem var(--mono);
   color: #69796b;
 }
-.key-hint {
-  font-size: 0.8rem;
-  color: #68786c;
-  margin: 8px 0 12px;
-}
 .terms {
   display: grid;
   gap: 0;
+  margin-top: 10px;
 }
 .term {
   display: flex;
@@ -510,6 +610,7 @@ input:focus-visible {
   box-shadow: 0 4px 18px #304c3926;
   color: var(--text);
   font-size: 0.83rem;
+  overflow-wrap: anywhere;
 }
 #tip b {
   display: flex;
@@ -523,18 +624,21 @@ input:focus-visible {
   margin-top: 3px;
 }
 .method {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 6%;
-  padding-block: 56px;
+  padding-block: 27px;
 }
-.method h2 {
-  font-size: 2.2rem;
+.method summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--ink);
+  font: 1.35rem var(--serif);
+}
+.method-body {
+  max-width: 76ch;
+  margin-top: 10px;
 }
 .method-body p {
-  margin: 0 0 12px;
-  font-size: 0.95rem;
-  line-height: 1.7;
+  margin: 0 0 6px;
+  font-size: 0.9rem;
   color: #526358;
 }
 .method-links {
@@ -580,9 +684,6 @@ input:focus-visible {
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 12px;
-  }
-  .chart-controls {
-    padding: 0;
   }
   .intro h1 {
     font-size: clamp(48px, 7.4vw, 65px);
@@ -660,9 +761,6 @@ input:focus-visible {
     font-size: 0.87rem;
     margin: 7px 0 14px;
   }
-  .chart-controls {
-    gap: 8px;
-  }
   .sheet {
     display: flex;
     flex-direction: column;
@@ -680,16 +778,6 @@ input:focus-visible {
   }
   .key-stick {
     position: static;
-  }
-  .method {
-    display: block;
-    padding-block: 32px;
-  }
-  .method h2 {
-    margin-bottom: 15px;
-  }
-  .key-hint {
-    margin-bottom: 8px;
   }
   .chart-footer {
     font-size: 0.67rem;
@@ -726,8 +814,7 @@ input:focus-visible {
 .intro h1 {
   letter-spacing: -0.028em;
 }
-.section-head h2,
-.method h2 {
+.section-head h2 {
   letter-spacing: -0.02em;
 }
 .foundations button {
@@ -837,16 +924,5 @@ input:focus-visible {
   }
   .section-head {
     padding-top: 16px;
-  }
-  .chart-controls {
-    flex-wrap: wrap;
-  }
-}
-@media (max-width: 650px) {
-  .period select {
-    max-width: 147px;
-  }
-  .segmented button {
-    padding-inline: 9px;
   }
 }

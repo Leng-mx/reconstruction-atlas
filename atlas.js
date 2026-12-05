@@ -27,6 +27,14 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 const formatDate = (iso) => dateFormat.format(new Date(iso + "T00:00:00Z"));
+const utcDay = 86400000;
+const dayTime = (iso) => Date.parse(iso + "T00:00:00Z");
+const dayISO = (timestamp) => new Date(timestamp).toISOString().slice(0, 10);
+function mondayOf(iso) {
+  const timestamp = dayTime(iso);
+  const weekday = new Date(timestamp).getUTCDay();
+  return dayISO(timestamp - ((weekday + 6) % 7) * utcDay);
+}
 const sum = (items) => items.reduce((a, b) => a + b, 0);
 const percent = (count, total) =>
   total ? ((100 * count) / total).toFixed(1) + "%" : "—";
@@ -96,12 +104,31 @@ function labelTone(color) {
 
 function labelPosition(slices, term, rowH, halfWidth, halfHeight, occupied) {
   let best = null;
-  const radius = Math.ceil(halfHeight / rowH);
-  // A label must fit inside every span it crosses, not just its center slice.
-  for (let i = radius; i < slices.length - radius; i++) {
-    let left = -Infinity,
-      right = Infinity;
-    for (let k = i - radius; k <= i + radius; k++) {
+  const radius = halfHeight / rowH;
+  const spanAt = (y) => {
+    const i = Math.floor(y - 0.5);
+    const a = slices[i]?.[term],
+      b = slices[i + 1]?.[term];
+    if (!a) return y >= i + 1 ? b : null;
+    if (!b) return y <= i + 1 ? a : null;
+    const t = y - i - 0.5;
+    return {
+      left: a.left + t * (b.left - a.left),
+      right: a.right + t * (b.right - a.right),
+    };
+  };
+  // Check the edges of the label and each slice between them against the actual
+  // ribbon. The half-week caps also let short single-week views show labels.
+  for (let i = 0; i < slices.length; i++) {
+    const top = i + 0.5 - radius,
+      bottom = i + 0.5 + radius;
+    if (top < 0 || bottom > slices.length) continue;
+    const a = spanAt(top),
+      b = spanAt(bottom);
+    if (!a || !b) continue;
+    let left = Math.max(a.left, b.left),
+      right = Math.min(a.right, b.right);
+    for (let k = Math.ceil(top - 0.5); k + 0.5 < bottom; k++) {
       const span = slices[k]?.[term];
       if (!span) {
         right = -Infinity;
@@ -141,11 +168,30 @@ async function init() {
   if (!weeks.length || !terms.length) throw new Error("Empty archive");
   const chart = get("chart");
   const plot = get("plot");
+  const canvas = get("plot-canvas");
   const slider = get("week");
+  const settings = get("settings");
+  const form = get("chart-form");
+  const startInput = get("start-date"),
+    endInput = get("end-date");
+  const windowInput = get("smoothing"),
+    widthMode = get("width-mode"),
+    widthInput = get("pixel-width");
+  const errorMessage = get("settings-error");
   const palette = terms.map((t) => ink[t.id] || "#838d82");
-  let windowSize = 13;
-  let start = 0;
-  let week = weeks.length - 1;
+  const lastWeek = weeks.length - 1;
+  const overview = weeks.findIndex((w) => w.date >= "2016-01-01");
+  const defaultStart = Math.max(0, overview);
+  const defaultWindow = "13";
+  const defaultWidth = widthInput.value;
+  const firstDate = weeks[0].date;
+  const lastDate = dayISO(dayTime(weeks[lastWeek].date) + 6 * utcDay);
+  const indices = new Map(weeks.map((w, i) => [w.date, i]));
+  let windowSize = defaultWindow;
+  let fixedWidth = null;
+  let start = defaultStart,
+    end = lastWeek;
+  let week = end;
   let pinned = null;
   let over = null;
   let touchTip = false;
@@ -157,11 +203,12 @@ async function init() {
   const keys = [];
 
   function calculate() {
+    const trailing = Math.min(Number(windowSize), weeks.length);
     const totals = terms.map(() => 0);
     rows = weeks.map((entry, i) => {
       entry.c.forEach((value, j) => {
         totals[j] += value;
-        if (i >= windowSize) totals[j] -= weeks[i - windowSize].c[j];
+        if (i >= trailing) totals[j] -= weeks[i - trailing].c[j];
       });
       return { counts: [...totals], total: sum(totals) };
     });
@@ -187,16 +234,12 @@ async function init() {
       row = rows[i];
     const raw = countLabel(record.c[j], "paper") + " this week";
     const share = percent(record.c[j], sum(record.c));
-    if (windowSize === 1)
+    if (windowSize === "1")
       return raw + " · " + share + " of weekly term mentions";
-    return (
-      raw +
-      " · " +
-      share +
-      " weekly · " +
-      percent(row.counts[j], row.total) +
-      " over 13 weeks"
-    );
+    const smoothed = percent(row.counts[j], row.total);
+    const available =
+      i + 1 < Number(windowSize) ? ` (${i + 1} in archive)` : "";
+    return `${raw} · ${share} weekly · ${smoothed} over ${windowSize} weeks${available}`;
   }
 
   function inspect() {
@@ -274,13 +317,106 @@ async function init() {
       keys.push(item);
     });
   }
-  function intervalStart() {
-    const choice = get("range").value;
-    if (choice === "last") return Math.max(0, weeks.length - 52);
-    if (choice === "all") return 0;
-    const firstDate = (choice === "overview" ? "2016" : choice) + "-01-01";
-    const index = weeks.findIndex((w) => w.date >= firstDate);
-    return index < 0 ? weeks.length - 1 : index;
+  function syncSettings() {
+    startInput.value = weeks[start].date;
+    endInput.value = weeks[end].date;
+    windowInput.value = windowSize;
+    widthMode.value = fixedWidth === null ? "auto" : "fixed";
+    widthInput.value = fixedWidth ?? defaultWidth;
+    get("pixel-field").hidden = fixedWidth === null;
+    get("active-window").textContent =
+      windowSize === "1" ? "Weekly" : `${windowSize} weeks`;
+  }
+
+  function clearError() {
+    errorMessage.hidden = true;
+    [startInput, endInput, windowInput, widthInput].forEach((input) =>
+      input.removeAttribute("aria-invalid"),
+    );
+  }
+
+  function invalid(input, message) {
+    input.setAttribute("aria-invalid", "true");
+    errorMessage.textContent = message;
+    errorMessage.hidden = false;
+    input.focus();
+  }
+
+  function commit(a, b, smoothing, width, focus = true) {
+    const refresh = windowSize !== smoothing;
+    start = a;
+    end = b;
+    windowSize = smoothing;
+    fixedWidth = width;
+    over = null;
+    if (refresh) calculate();
+    hideTip();
+    draw();
+    plot.scrollLeft = 0;
+    syncSettings();
+    settings.open = false;
+    if (focus) get("settings-summary").focus({ preventScroll: true });
+  }
+
+  function applySettings(range = null) {
+    clearError();
+    if (range) {
+      const first =
+        range === "overview"
+          ? defaultStart
+          : range === "last"
+            ? Math.max(0, lastWeek - 51)
+            : 0;
+      startInput.value = weeks[first].date;
+      endInput.value = weeks[lastWeek].date;
+    }
+    for (const [input, name] of [
+      [startInput, "a start"],
+      [endInput, "an end"],
+    ]) {
+      if (
+        !input.value ||
+        input.validity.rangeUnderflow ||
+        input.validity.rangeOverflow
+      ) {
+        invalid(
+          input,
+          `Choose ${name} date from ${firstDate} through ${lastDate}.`,
+        );
+        return;
+      }
+    }
+    if (startInput.valueAsNumber > endInput.valueAsNumber) {
+      invalid(endInput, "The end date must be on or after the start date.");
+      return;
+    }
+    const a = indices.get(mondayOf(startInput.value)),
+      b = indices.get(mondayOf(endInput.value));
+    if (a === undefined || b === undefined) {
+      invalid(
+        a === undefined ? startInput : endInput,
+        "Choose a date within the archived weeks.",
+      );
+      return;
+    }
+    const rawWindow = windowInput.value.trim();
+    const smoothing = rawWindow.replace(/^0+/, "");
+    if (!smoothing || !/^[0-9]+$/.test(rawWindow)) {
+      invalid(windowInput, "Enter a positive whole number of weeks.");
+      return;
+    }
+    const width = widthMode.value === "fixed" ? widthInput.valueAsNumber : null;
+    if (
+      width !== null &&
+      (!Number.isInteger(width) || !widthInput.validity.valid)
+    ) {
+      invalid(
+        widthInput,
+        `Enter a whole width from ${widthInput.min} to ${widthInput.max} pixels.`,
+      );
+      return;
+    }
+    commit(a, b, smoothing, width);
   }
 
   function drawBandLabels(marks, slices, rowH) {
@@ -326,19 +462,25 @@ async function init() {
   }
 
   function draw() {
-    start = intervalStart();
-    week = Math.max(start, week);
+    week = Math.min(end, Math.max(start, week));
     slider.min = start;
-    slider.max = weeks.length - 1;
-    const range = get("range").value;
-    get("foundations").hidden = range !== "all" && range !== "overview";
-    get("early-records").hidden = range !== "overview";
-    const width = Math.max(240, plot.clientWidth);
-    const axis = parseFloat(
-      getComputedStyle(get("plot").parentElement).getPropertyValue("--axis"),
+    slider.max = end;
+    slider.disabled = start === end;
+    get("foundations").hidden = start !== 0 && start !== defaultStart;
+    get("early-records").hidden = start !== defaultStart || defaultStart === 0;
+    const axis = parseFloat(getComputedStyle(plot).getPropertyValue("--axis"));
+    const width = fixedWidth ?? Math.max(axis + 1, plot.clientWidth);
+    const overflow = fixedWidth !== null && width > plot.clientWidth;
+    canvas.style.width = fixedWidth === null ? "100%" : `${width}px`;
+    plot.tabIndex = overflow ? 0 : -1;
+    get("scroll-hint").hidden = !overflow;
+    if (overflow) plot.setAttribute("aria-describedby", "scroll-hint");
+    else plot.removeAttribute("aria-describedby");
+    const length = end - start + 1;
+    const height = Math.max(
+      Math.min(520, 112 + 24 * length),
+      Math.min(1150, length * 1.85),
     );
-    const length = weeks.length - start;
-    const height = Math.max(520, Math.min(1150, length * 1.85));
     const w = width - axis;
     const rowH = height / length;
     geometry = { axis, height, width, rowH };
@@ -375,7 +517,7 @@ async function init() {
       element("rect", { x: axis, y: 0, width: w, height, fill: "url(#hatch)" }),
     );
 
-    const slices = rows.slice(start).map((row, i) => {
+    const slices = rows.slice(start, end + 1).map((row, i) => {
       if (!row.total || !weeks[start + i].n) return null;
       let x = axis;
       return row.counts.map((count) => {
@@ -465,8 +607,12 @@ async function init() {
         visibility: "hidden",
       }),
     );
-    get("span-label").textContent =
-      weeks[start].date + " – " + weeks.at(-1).date;
+    const span =
+      start === end
+        ? weeks[start].date
+        : `${weeks[start].date} – ${weeks[end].date}`;
+    if (get("span-label").textContent !== span)
+      get("span-label").textContent = span;
     highlight();
   }
 
@@ -483,7 +629,7 @@ async function init() {
       0,
       ((event.clientY - box.top) * geometry.height) / box.height,
     );
-    week = Math.min(weeks.length - 1, start + Math.floor(y / geometry.rowH));
+    week = Math.min(end, start + Math.floor(y / geometry.rowH));
     return true;
   }
   function locate() {
@@ -584,44 +730,76 @@ async function init() {
     },
     { capture: true, passive: true },
   );
+  plot.addEventListener(
+    "scroll",
+    () => {
+      hideTip();
+      if (over !== null) {
+        over = null;
+        highlight();
+      }
+    },
+    { passive: true },
+  );
   slider.addEventListener("input", () => {
     week = Number(slider.value);
     inspect();
     locate();
   });
-  get("range").addEventListener("change", () => {
-    hideTip();
-    draw();
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applySettings();
+  });
+  form.addEventListener("input", clearError);
+  widthMode.addEventListener("change", () => {
+    get("pixel-field").hidden = widthMode.value !== "fixed";
+  });
+  form.querySelectorAll("[data-range]").forEach((button) => {
+    button.addEventListener("click", () => applySettings(button.dataset.range));
+  });
+  get("reset-settings").addEventListener("click", () => {
+    clearError();
+    week = lastWeek;
+    commit(defaultStart, lastWeek, defaultWindow, null);
+  });
+  settings.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !settings.open || event.defaultPrevented)
+      return;
+    event.preventDefault();
+    settings.open = false;
+    get("settings-summary").focus();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (settings.open && !settings.contains(event.target))
+      settings.open = false;
   });
   get("early-weeks").addEventListener("click", () => {
-    get("range").value = "all";
-    hideTip();
-    draw();
+    commit(0, lastWeek, windowSize, fixedWidth, false);
+    plot.focus({ preventScroll: true });
   });
-  document.querySelectorAll("[data-window]").forEach((button) =>
-    button.addEventListener("click", () => {
-      windowSize = Number(button.dataset.window);
-      document
-        .querySelectorAll("[data-window]")
-        .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-      calculate();
-      hideTip();
-      draw();
-    }),
-  );
 
   calculate();
   buildKeys();
+  [startInput, endInput].forEach((input) => {
+    input.min = firstDate;
+    input.max = lastDate;
+  });
+  syncSettings();
   const n = sum(weeks.map((w) => w.n)).toLocaleString("en-US");
-  get("paper-count").textContent = n + " reconstruction papers";
+  get("paper-count").textContent = n + " arXiv papers";
   get("term-total").textContent = countLabel(terms.length, "term");
   get("sample").textContent =
-    n +
-    " reconstruction-related arXiv papers form this sample. First submissions are grouped into UTC weeks beginning on Monday, from " +
-    formatDate(weeks[0].date) +
-    " through the week of " +
-    formatDate(weeks.at(-1).date) +
-    ". Term matches use the captured titles and abstracts.";
+    `First arXiv submissions from ${formatDate(firstDate)} to ${formatDate(lastDate)}, matched by title and abstract.`;
+  const methodNotes = get("method-notes");
+  if (location.hash === "#method") methodNotes.open = true;
+  document
+    .querySelector('.mast nav a[href="#method"]')
+    .addEventListener("click", () => {
+      methodNotes.open = true;
+    });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#method") methodNotes.open = true;
+  });
   draw();
   plot.setAttribute("aria-busy", "false");
   let measured = plot.clientWidth;

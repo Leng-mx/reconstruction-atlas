@@ -6,7 +6,7 @@ The atlas counts **papers that mention a term** in a defined subset of arXiv. A 
 
 - Start with arXiv papers primarily or secondarily classified as `cs.CV`, `cs.GR`, `cs.RO`, or `eess.IV`.
 - Keep papers with a reconstruction context in the title or abstract. The rule covers photogrammetry, structure from motion, multi-view stereo, SLAM, visual odometry, depth estimation, novel-view synthesis, radiance fields, and reconstruction of geometry, scenes, or surfaces. The exact regular expression is `CONTEXT` in [build_weeks.py](build_weeks.py). A count depends on this rule, so it should be read relative to this corpus.
-- Use one record per base arXiv ID. Assign a paper to the UTC week of its initial submission, from `versions[v1].created` in the snapshot and `published` in the arXiv Atom records. Weeks start on Monday. The final week in this release ends **November 29, 2026**.
+- Use one record per base arXiv ID. Assign a paper to the UTC week of its initial submission, from `versions[v1].created` in the snapshot and `published` in the arXiv Atom records. Weeks start on Monday and end on Sunday. The initial dataset ends **November 29, 2026**. The current data file records its last covered day in `source.lastWeekEnd`.
 - Match terms against the title and abstract available in the snapshot or API response. These texts may include changes after the initial submission, so an early match can reflect a later revision. `firstObserved` means the earliest matching record in this corpus. Use separate sources to establish the historical origin of a method.
 
 For NeRF, 3DGS, and 4DGS, matches earlier than the corresponding reference paper receive an additional original-version check. The builder fetches the matched paper's `v1` from the official Atom API. It keeps a match if the original title or abstract uses the same term and otherwise removes only that term's count. This check leaves the corpus denominator and the other term counts unchanged. The May 2023 Deceptive-NeRF and July 2023 NEAT records both gained 3DGS in later revisions. The audited IDs, outcomes, and retrieved page digests are in `source.earlyVersionAudit`. The check reviews early matches present in the input snapshot, so it does not recover terms that appeared in an original version and were later removed. [NeRF v1](https://arxiv.org/abs/2003.08934v1) · [3DGS, published July 26, 2023](https://doi.org/10.1145/3592433) · [4DGS v1](https://arxiv.org/abs/2310.08528v1) · [Deceptive-NeRF v1](https://arxiv.org/abs/2305.15171v1) · [NEAT v1](https://arxiv.org/abs/2307.10206v1)
@@ -19,7 +19,23 @@ Every record in [weeks.json](weeks.json) pairs `date` (UTC Monday) with `n` (pap
 
 ## Sources and reproduction
 
-The historical input is Cornell's arXiv metadata snapshot, pinned to Hugging Face mirror revision `c428226b689a0e17db2cd55265133b9eca15d97f`. The snapshot contributes submissions before October 19, 2026. ArXiv's official Atom API supplies the six full weeks from October 19 to November 29. Checks cover snapshot shard count, snapshot row count, unique IDs, complete pagination, and per-record week bounds. The generated source metadata includes the Atom page digests and the partial overlap with the historical snapshot. [Cornell distribution](https://www.kaggle.com/datasets/Cornell-University/arxiv) · [Pinned mirror](https://huggingface.co/datasets/librarian-bots/arxiv-metadata-snapshot/tree/c428226b689a0e17db2cd55265133b9eca15d97f) · [arXiv Atom API](https://info.arxiv.org/help/api/user-manual.html)
+The historical input is Cornell's arXiv metadata snapshot, pinned to Hugging Face mirror revision `c428226b689a0e17db2cd55265133b9eca15d97f`. The snapshot contributes submissions before October 19, 2026. ArXiv's official Atom API supplies the six initial complete weeks from October 19 to November 29, as well as subsequent updates. Checks cover snapshot shard count, snapshot row count, unique IDs, complete pagination, and per-record week bounds. The generated source metadata includes the Atom page digests and the partial overlap with the historical snapshot. [Cornell distribution](https://www.kaggle.com/datasets/Cornell-University/arxiv) · [Pinned mirror](https://huggingface.co/datasets/librarian-bots/arxiv-metadata-snapshot/tree/c428226b689a0e17db2cd55265133b9eca15d97f) · [arXiv Atom API](https://info.arxiv.org/help/api/user-manual.html)
+
+### Weekly updates
+
+Run [update_weeks.py](update_weeks.py) next to [build_weeks.py](build_weeks.py) and the existing aggregate. It needs Python 3.11+ and the standard library. The same commands work in the project checkout or the downloaded site bundle.
+
+```bash
+atlas_data=atlas-data
+if [ ! -f "$atlas_data/update_weeks.py" ]; then atlas_data=data; fi
+python -B "$atlas_data/update_weeks.py" --input "$atlas_data/weeks.json"
+```
+
+The updater queries each missing Atom-era week and refreshes the three most recent complete UTC weeks. A Monday night schedule in `Asia/Shanghai` allows the preceding UTC week to finish. ArXiv indexing can lag, so the following runs recheck the same recent weeks and incorporate late records. Use `--refresh-weeks N` to widen the backfill window. A fresh temporary cache is the default. For an exact test, pass `--as-of YYYY-MM-DD` and `--atom-cache /path/to/cached/responses`.
+
+An update retains the pinned snapshot, the early-version audit, and the provenance of unchanged weeks. It recomputes counts and provenance for changed weeks, and writes the aggregate atomically after all requested queries pass validation. A failed or unexpectedly empty feed leaves the existing JSON intact. An identical result leaves the file unchanged. Rebuild the full snapshot if the term-matching rules change, so all weeks use the same rules.
+
+### Full historical rebuild
 
 From the project root or the root of the downloaded site bundle, fetch the 11 Parquet shards (2.70 GB) outside the checkout and run the builder with Python 3.11+.
 

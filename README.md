@@ -1,10 +1,12 @@
 # Reconstruction Atlas
 
-An interactive history of terminology in 3D and 4D reconstruction. Read down through the years and across each week to see how researchers described the geometry, motion, and appearance of scenes. [Open the atlas](https://leng-mx.github.io/reconstruction-atlas/)
+A weekly history of 3D and 4D reconstruction terminology, drawn from arXiv titles and abstracts. [Open the atlas](https://leng-mx.github.io/reconstruction-atlas/)
 
-The atlas counts 16 terms in the titles and abstracts of reconstruction-related arXiv submissions. Each paper contributes at most once per term. Band width is the term’s share of all tracked mentions in a UTC week. Hover over a band to inspect a week, or use the term index and week slider. [Corpus and matching rules](data/method.md) · [Weekly observations](data/weeks.json)
+The default view starts in 2016 and pools mentions over 13 weeks. Set your own dates, window in weeks, and chart width using the controls above the plot. Hover or tap to see the raw weekly count and share. [Corpus and matching rules](data/method.md) · [Weekly observations](data/weeks.json)
 
 [![Relative frequency of reconstruction terms by week, with years increasing downward.](assets/atlas-preview.png)](https://leng-mx.github.io/reconstruction-atlas/)
+
+A scheduled GitHub Actions run refreshes the archive on Mondays at 10:23 UTC (18:23 in Shanghai) and publishes it to Pages. [Weekly run history](https://github.com/Leng-mx/reconstruction-atlas/actions/workflows/weekly.yml)
 
 Select **3DGS** to open the linked conference timeline. It indexes 1,459 papers and accepted presentations across 19 venues in 2023–2026. Select a paper title to visit its source. [Open the paper timeline](https://leng-mx.github.io/reconstruction-atlas/3dgs.html)
 

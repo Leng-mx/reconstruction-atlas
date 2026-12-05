@@ -11,10 +11,11 @@ from pathlib import Path
 import stat
 import sys
 from tempfile import NamedTemporaryFile, TemporaryDirectory
-from urllib.error import URLError
 from xml.etree.ElementTree import ParseError
 
-from build_weeks import ATOM_API, ATOM_BATCH, CATEGORIES, CONTEXT, TERMS, WEEK, assess_row, atom_week, monday, weeks
+from build_weeks import (
+    ATOM_API, ATOM_BATCH, CATEGORIES, CONTEXT, TERMS, WEEK, assess_row, atom_week, monday, weeks,
+)
 
 
 def week_date(value: str) -> date:
@@ -45,7 +46,8 @@ def validate_series(data, end: date):
     atom = source["atom"]
     if source["categories"] != list(CATEGORIES) or atom["api"] != ATOM_API or atom["requestLimit"] != ATOM_BATCH:
         raise ValueError("The dataset and builder use different arXiv query settings")
-    if source.get("rulesSha256", rule_fingerprint()) != rule_fingerprint():
+    fingerprint = rule_fingerprint()
+    if source.get("rulesSha256", fingerprint) != fingerprint:
         raise ValueError("The matching rules changed. Rebuild the historical dataset first.")
 
     first = week_date(source["firstWeekStart"])
@@ -120,7 +122,8 @@ def refresh(data, as_of: date, recent_weeks: int, cache: Path) -> list[str]:
         row, first_hits, subject_count, hashes = fetch_week(day, cache)
         previous = metadata.get(day, {})
         fetched[day] = first_hits
-        if current.get(day) == row and previous.get("subjectRecords") == subject_count and previous.get("contextRecords") == row["n"] and previous.get("pageSha256"):
+        if (current.get(day) == row and previous.get("subjectRecords") == subject_count
+                and previous.get("contextRecords") == row["n"] and previous.get("pageSha256")):
             print(f"{day}: unchanged ({row['n']} corpus papers of {subject_count} arXiv records)")
             continue
 
@@ -193,7 +196,7 @@ def main():
             serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
             write_atomically(args.input, original, serialized.encode("utf-8"))
             print(f"Updated {args.input}: {len(changed)} week(s) changed, through {data['source']['lastWeekEnd']}")
-    except (KeyError, OSError, ParseError, TypeError, URLError, ValueError) as exc:
+    except (KeyError, OSError, ParseError, TypeError, ValueError) as exc:
         parser.exit(1, f"Weekly arXiv update failed: {exc}\n")
 
 
