@@ -237,8 +237,12 @@ async function init() {
     end = lastWeek;
   let week = end;
   let pinned = null;
-  let over = null;
-  let touchTip = false;
+  // Undefined means no hover; null marks an inspected week without a term.
+  let over;
+  let lastInspected = null;
+  let touchReference = false;
+  const tip = get("tip");
+  let tipOwner = null, tipTerm = null, closeTimer;
   let downPointer = null;
   let rows = [];
   let geometry;
@@ -259,7 +263,7 @@ async function init() {
   }
 
   function highlight() {
-    const active = over === null ? pinned : over;
+    const active = over === undefined ? pinned : over;
     paths.forEach((path, j) => {
       const opacity = active === null || j === active ? "1" : ".45";
       path.style.opacity = opacity;
@@ -273,39 +277,50 @@ async function init() {
     inspect();
   }
 
-  function termStats(i, j) {
-    const record = weeks[i],
-      row = rows[i];
-    const raw = countLabel(record.c[j], "paper") + " this week";
-    const share = percent(record.c[j], sum(record.c));
-    if (windowSize === "1")
-      return raw + " · " + share + " of weekly term mentions";
-    const smoothed = percent(row.counts[j], row.total);
-    const available =
-      i + 1 < Number(windowSize) ? ` (${i + 1} in archive)` : "";
-    return `${raw} · ${share} weekly · ${smoothed} over ${windowSize} weeks${available}`;
-  }
-
+  let previousReading = "";
   function inspect() {
-    const active = over === null ? pinned : over;
+    // Leave the last reading available when the pointer moves into the sidebar.
+    const active = over === undefined ? (pinned ?? lastInspected) : over;
+    const reading = [week, active, windowSize].join("/");
+    if (reading === previousReading) return;
+    previousReading = reading;
+
     const record = weeks[week];
-    get("inspect-date").textContent = formatDate(record.date);
+    const date = formatDate(record.date);
+    get("inspect-date").textContent = date;
     slider.value = week;
-    slider.setAttribute("aria-valuetext", formatDate(record.date));
-    if (active === null) {
-      get("inspect-name").textContent = "Weekly record";
-      get("inspect-value").textContent =
-        countLabel(record.n, "paper") +
-        " in the corpus · " +
-        countLabel(sum(record.c), "term mention") +
-        ".";
-      get("definition").textContent = "";
-    } else {
-      const term = terms[active];
-      get("inspect-name").textContent = term.name;
-      get("inspect-value").textContent = termStats(week, active) + ".";
-      get("definition").textContent = term.description || "";
+    slider.setAttribute("aria-valuetext", date);
+    get("inspect-name").textContent =
+      active === null ? "Weekly record" : terms[active].name;
+    const total = sum(record.c);
+    const metrics =
+      active === null
+        ? [
+            ["Corpus", countLabel(record.n, "paper")],
+            ["Term mentions", total.toLocaleString("en-US")],
+          ]
+        : [
+            ["This week", countLabel(record.c[active], "paper")],
+            ["Weekly share", percent(record.c[active], total)],
+          ];
+    if (active !== null && windowSize !== "1") {
+      const available = week + 1 < Number(windowSize) ? ` (${week + 1} observed)` : "";
+      metrics.push([
+        windowSize + "-week share" + available,
+        percent(rows[week].counts[active], rows[week].total),
+      ]);
     }
+    get("inspect-value").replaceChildren(
+      ...metrics.map(([label, value]) => {
+        const row = document.createElement("div");
+        const dt = document.createElement("dt"),
+          dd = document.createElement("dd");
+        dt.textContent = label;
+        dd.textContent = value;
+        row.append(dt, dd);
+        return row;
+      }),
+    );
   }
 
   function buildKeys() {
@@ -316,16 +331,10 @@ async function init() {
       item.style.setProperty("--color", palette[j]);
       if (goesToPapers) {
         item.href = "3dgs.html";
-        item.setAttribute(
-          "aria-label",
-          term.name + ", open conference paper timeline",
-        );
+        item.setAttribute("aria-label", term.name + ", open conference paper timeline");
       } else {
         item.type = "button";
-        item.addEventListener("click", () => {
-          pinned = pinned === j ? null : j;
-          highlight();
-        });
+        item.addEventListener("click", (event) => toggleTerm(j, item, event));
       }
       const chip = document.createElement("span");
       chip.className = "swatch";
@@ -344,23 +353,25 @@ async function init() {
           }),
         );
         item.append(icon);
+        const group = document.createElement("div");
+        group.className = "term-tools";
+        const info = document.createElement("button");
+        info.type = "button";
+        info.className = "term-info";
+        info.textContent = "ⓘ";
+        info.setAttribute("aria-label", "About " + term.name);
+        info.addEventListener("click", (event) => toggleTerm(j, info, event));
+        listenToKey(info, j);
+        group.append(item, info);
+        get("terms").append(group);
+      } else {
+        get("terms").append(item);
       }
-      const on = () => {
-        over = j;
-        highlight();
-      };
-      const off = () => {
-        over = null;
-        highlight();
-      };
-      item.addEventListener("pointerenter", on);
-      item.addEventListener("pointerleave", off);
-      item.addEventListener("focus", on);
-      item.addEventListener("blur", off);
-      get("terms").append(item);
+      listenToKey(item, j);
       keys.push(item);
     });
   }
+
   function syncSettings() {
     startInput.value = weeks[start].date;
     endInput.value = weeks[end].date;
@@ -386,7 +397,7 @@ async function init() {
     start = a;
     end = b;
     windowSize = smoothing;
-    over = null;
+    over = undefined;
     if (refresh) calculate();
     hideTip();
     draw();
@@ -630,22 +641,39 @@ async function init() {
   }
 
   function hideTip() {
-    touchTip = false;
-    get("tip").hidden = true;
+    clearTimeout(closeTimer);
+    tip.hidden = true;
+    touchReference = false;
+    if (tipOwner) tipOwner.removeAttribute("aria-details");
+    tipOwner = null;
+    tipTerm = null;
     const line = get("week-line");
     if (line) line.setAttribute("visibility", "hidden");
   }
+
+  function endHover() {
+    over = undefined;
+    hideTip();
+    highlight();
+  }
+
+  function leaveTrigger(event) {
+    if (tip.contains(event.relatedTarget)) return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (!tip.contains(document.activeElement) && !tip.matches(":hover")) endHover();
+    }, 180);
+  }
+
   function pointWeek(event) {
     const box = chart.getBoundingClientRect();
     const x = ((event.clientX - box.left) * geometry.width) / box.width;
     if (x < geometry.axis) return false;
-    const y = Math.max(
-      0,
-      ((event.clientY - box.top) * geometry.height) / box.height,
-    );
+    const y = Math.max(0, ((event.clientY - box.top) * geometry.height) / box.height);
     week = Math.min(end, start + Math.floor(y / geometry.rowH));
     return true;
   }
+
   function locate() {
     const y = (week - start + 0.5) * geometry.rowH;
     const line = get("week-line");
@@ -654,108 +682,221 @@ async function init() {
     line.setAttribute("visibility", "visible");
   }
 
-  function showTip(event, term, fromTouch = false) {
-    touchTip = fromTouch;
-    locate();
-    const tip = get("tip");
-    const heading = document.createElement("b");
-    if (term !== null) {
-      const color = document.createElement("i");
-      color.style.setProperty("--color", palette[term]);
-      heading.append(color, document.createTextNode(displayName(terms[term])));
-    } else
-      heading.textContent = weeks[week].n
-        ? "No tracked mentions"
-        : "No papers in corpus this week";
-    const detail = document.createElement("span");
-    detail.textContent =
-      formatDate(weeks[week].date) +
-      (term === null ? "" : " · " + termStats(week, term));
-    tip.textContent = "";
-    tip.append(heading, detail);
-    tip.hidden = false;
-    const tipBox = tip.getBoundingClientRect();
-    const viewport = window.visualViewport;
-    const left = viewport ? viewport.offsetLeft : 0,
-      top = viewport ? viewport.offsetTop : 0;
-    const width = viewport ? viewport.width : innerWidth,
-      height = viewport ? viewport.height : innerHeight;
-    tip.style.left =
-      Math.max(
-        left + 4,
-        Math.min(left + width - tipBox.width - 6, event.clientX + 14),
-      ) + "px";
-    tip.style.top =
-      Math.max(
-        top + 4,
-        Math.min(top + height - tipBox.height - 6, event.clientY + 16),
-      ) + "px";
+  function placeTip(owner, point) {
+    const view = window.visualViewport;
+    const left = view ? view.offsetLeft : 0,
+      top = view ? view.offsetTop : 0;
+    const right = left + (view ? view.width : innerWidth),
+      bottom = top + (view ? view.height : innerHeight);
+    const box = tip.getBoundingClientRect();
+    const anchor = point || owner.getBoundingClientRect();
+    let x, y;
+    const pane = get("key-panel").getBoundingClientRect();
+    // On wide layouts the note should never obscure the readings beside the chart.
+    const chartRight =
+      pane.width &&
+      pane.left >= plot.getBoundingClientRect().right &&
+      chart.contains(owner)
+        ? Math.min(right, pane.left)
+        : right;
+    const panel = get("inspect-name").closest(".inspector");
+    const panelBounds = panel.getBoundingClientRect();
+    const noteTop =
+      getComputedStyle(panel).position === "sticky" &&
+      panelBounds.top <= top + 1 &&
+      bottom - panelBounds.bottom >= box.height + 12
+        ? Math.max(top, panelBounds.bottom)
+        : top;
+    if (point) {
+      x = anchor.left + 8;
+      if (x + box.width > chartRight - 5) x = anchor.left - box.width - 8;
+      y = anchor.top + 5;
+      if (y + box.height > bottom - 5) y = anchor.top - box.height - 5;
+    } else if (anchor.left - box.width - 6 >= left) {
+      // Place a legend note beside its row so the neighboring terms remain accessible.
+      x = anchor.left - box.width - 6;
+      y = anchor.top + (anchor.height - box.height) / 2;
+    } else {
+      x = anchor.left;
+      y = anchor.bottom + 6;
+      if (y + box.height > bottom - 5) y = anchor.top - box.height - 6;
+    }
+    tip.style.left = Math.max(left + 5, Math.min(chartRight - box.width - 5, x)) + "px";
+    tip.style.top = Math.max(noteTop + 5, Math.min(bottom - box.height - 5, y)) + "px";
   }
+
+  function showTerm(id, owner, point, fromTouch = false) {
+    clearTimeout(closeTimer);
+    touchReference = fromTouch;
+    over = id;
+    lastInspected = id;
+    highlight();
+    locate();
+    if (tipOwner === owner && tipTerm === id && !tip.hidden) {
+      // Keep a still target for the source link while the pointer inspects nearby weeks.
+      if (point) {
+        const rect = tip.getBoundingClientRect();
+        if (
+          point.left < rect.left - 150 ||
+          point.left > rect.right + 150 ||
+          point.top < rect.top - 110 ||
+          point.top > rect.bottom + 110
+        )
+          placeTip(owner, point);
+      }
+      return;
+    }
+    if (tipOwner) tipOwner.removeAttribute("aria-details");
+    tipOwner = owner;
+    tipTerm = id;
+    const term = terms[id];
+    const ref = typeof termReferences === "undefined" ? null : termReferences[term.id];
+    tip.style.setProperty("--color", palette[id]);
+    get("tip-name").textContent = term.name;
+    get("tip-definition").textContent = ref ? ref.definition : term.description;
+    const source = get("tip-source");
+    const url = ref ? ref.url : term.firstObserved?.arxiv;
+    source.hidden = !url;
+    if (url) {
+      source.href = url;
+      source.textContent = ref ? ref.citation : "First mention in this archive";
+    } else source.removeAttribute("href");
+    // Keep the citation next in keyboard order after its trigger.
+    (chart.contains(owner) ? plot : owner).after(tip);
+    owner.setAttribute("aria-details", "tip");
+    tip.hidden = false;
+    placeTip(owner, point);
+  }
+
+  function toggleTerm(id, owner, event) {
+    pinned = pinned === id ? null : id;
+    const fromTouch =
+      event.pointerType === "touch" || (event.detail > 0 && downPointer === "touch");
+    downPointer = null;
+    if (pinned === null && fromTouch) {
+      lastInspected = null;
+      endHover();
+    } else showTerm(id, owner, null, fromTouch);
+  }
+
+  function listenToKey(owner, id) {
+    owner.addEventListener("pointerdown", (event) => {
+      downPointer = event.pointerType;
+    });
+    owner.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") showTerm(id, owner);
+    });
+    owner.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "touch") leaveTrigger(event);
+    });
+    owner.addEventListener("focus", () => showTerm(id, owner));
+    owner.addEventListener("blur", leaveTrigger);
+  }
+
+  tip.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+  tip.addEventListener("focusin", () => clearTimeout(closeTimer));
+  tip.addEventListener("pointerleave", leaveTrigger);
+  tip.addEventListener("focusout", leaveTrigger);
 
   chart.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     if (!pointWeek(event)) {
-      over = null;
-      hideTip();
-      highlight();
+      endHover();
       return;
     }
-    const path = event.target.closest("[data-term]");
-    over = path ? Number(path.dataset.term) : null;
-    highlight();
-    showTip(event, over);
+    const path = event.target.closest(".band");
+    if (path)
+      showTerm(Number(path.dataset.term), path, {
+        left: event.clientX,
+        top: event.clientY,
+      });
+    else {
+      over = null;
+      lastInspected = null;
+      hideTip();
+      highlight();
+      locate();
+    }
   });
   chart.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "touch") return;
-    over = null;
-    hideTip();
-    highlight();
+    if (event.pointerType !== "touch") leaveTrigger(event);
   });
+  chart.addEventListener("focusin", (event) => {
+    const path = event.target.querySelector("path[data-link]");
+    if (path) showTerm(Number(path.dataset.term), event.target);
+  });
+  chart.addEventListener("focusout", leaveTrigger);
   chart.addEventListener("pointerdown", (event) => {
     downPointer = event.pointerType;
   });
   chart.addEventListener("pointercancel", () => {
-    if (touchTip) hideTip();
+    downPointer = null;
+    endHover();
   });
   chart.addEventListener("click", (event) => {
     const fromTouch =
-      event.pointerType === "touch" ||
-      (downPointer === "touch" && event.detail > 0);
+      event.pointerType === "touch" || (downPointer === "touch" && event.detail > 0);
     downPointer = null;
-    const path = event.target.closest("[data-term]");
-    if (!path || path.dataset.link) return;
-    if (!pointWeek(event)) return;
+    const path = event.target.closest(".band");
+    if (path?.dataset.link || !pointWeek(event)) return;
+    if (!path) {
+      over = null;
+      pinned = null;
+      lastInspected = null;
+      hideTip();
+      highlight();
+      locate();
+      return;
+    }
     const id = Number(path.dataset.term);
-    if (fromTouch) over = null;
     pinned = pinned === id ? null : id;
-    highlight();
-    if (fromTouch) showTip(event, id, true);
+    if (fromTouch && pinned === null) {
+      lastInspected = null;
+      endHover();
+    } else showTerm(id, path, { left: event.clientX, top: event.clientY }, fromTouch);
   });
+
   document.addEventListener("pointerdown", (event) => {
     if (
-      touchTip &&
-      (!chart.contains(event.target) || !event.target.closest("[data-term]"))
+      !tip.hidden &&
+      !tip.contains(event.target) &&
+      !event.target.closest(".band,.term,.term-info")
     )
-      hideTip();
+      endHover();
   });
-  window.addEventListener(
-    "scroll",
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || tip.hidden) return;
+    if (tip.contains(document.activeElement)) {
+      const trigger = chart.contains(tipOwner) ? tipOwner.closest("a") || plot : tipOwner;
+      trigger.focus({ preventScroll: true });
+    }
+    endHover();
+  });
+  // A sticky inspector can change height after a tap and trigger scroll anchoring.
+  // Dismiss a touch note on a real swipe, not that synthetic scroll event.
+  document.addEventListener(
+    "touchmove",
     () => {
-      if (touchTip) hideTip();
-    },
-    { capture: true, passive: true },
-  );
-  plot.addEventListener(
-    "scroll",
-    () => {
-      hideTip();
-      if (over !== null) {
-        over = null;
-        highlight();
-      }
+      if (touchReference) endHover();
     },
     { passive: true },
   );
+  window.addEventListener(
+    "scroll",
+    (event) => {
+      if (
+        tip.hidden ||
+        touchReference ||
+        (event.target instanceof Node && tip.contains(event.target))
+      )
+        return;
+      if (tipOwner === document.activeElement || tip.contains(document.activeElement))
+        placeTip(tipOwner);
+      else endHover();
+    },
+    { capture: true, passive: true },
+  );
+
   slider.addEventListener("input", () => {
     week = Number(slider.value);
     inspect();
@@ -812,6 +953,7 @@ async function init() {
     const next = [plot.clientWidth, canvas.clientWidth];
     if (next.every((width, i) => width === measured[i])) return;
     measured = next;
+    over = undefined;
     hideTip();
     draw();
   };

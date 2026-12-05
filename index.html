@@ -10,8 +10,9 @@
     />
     <title>Reconstruction Atlas — Term lifecycles</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=filters-1" />
-    <script defer src="atlas.js?v=filters-1"></script>
+    <link rel="stylesheet" href="style.css?v=refs-1" />
+    <script defer src="assets/term-sources.js?v=refs-1"></script>
+    <script defer src="atlas.js?v=refs-1"></script>
   </head>
   <body>
     <a class="skip" href="#atlas">Skip to chart</a>
@@ -66,10 +67,7 @@
             <p id="settings-error" class="settings-error" role="alert" hidden></p>
           </form>
         </header>
-        <p class="chart-intro">
-          Wider bands show a larger share of mentions.
-          <span id="interaction-hint" hidden>Hover or tap to inspect a week.</span>
-        </p>
+        <p id="interaction-hint" class="chart-intro" hidden>Hover or tap a term to explore.</p>
         <div class="sheet static-sheet" id="chart-sheet">
           <div class="chart-column">
             <div class="plot-heading">
@@ -118,7 +116,7 @@
             <div class="chart-fallback" id="chart-fallback">
               <a href="assets/atlas-bands.png">
                 <span>Static preview · Open full size ↗</span>
-                <img src="assets/atlas-bands.png" alt="13-week trends in relative frequency of reconstruction terms since 2016" width="770" height="1081" />
+                <img src="assets/atlas-bands.png" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="770" height="1081" />
               </a>
             </div>
             <p id="scroll-hint" hidden>Scroll across to see the full chart.</p>
@@ -142,11 +140,9 @@
                 <svg
                   id="chart"
                   role="img"
-                  aria-labelledby="figure-title figure-desc"
+                  aria-label="Reconstruction terminology by week"
+                  aria-describedby="figure-desc"
                 >
-                  <title id="figure-title">
-                    Relative frequency of reconstruction terms by week
-                  </title>
                   <desc id="figure-desc">
                     Time increases downward. The term index and week control
                     expose the chart values.
@@ -154,7 +150,11 @@
                 </svg>
               </div>
             </div>
-            <div id="tip" role="tooltip" hidden></div>
+            <aside id="tip" aria-label="Term reference" hidden>
+              <b id="tip-name"></b>
+              <p id="tip-definition"></p>
+              <a id="tip-source" target="_blank" rel="noopener noreferrer"></a>
+            </aside>
             <div class="chart-footer" id="chart-footer" hidden>
               <span><i class="gap-key"></i> No plotted mentions</span>
               <span id="span-label" role="status"></span>
@@ -162,28 +162,26 @@
           </div>
           <aside class="key-panel" id="key-panel" aria-labelledby="key-title" hidden>
             <div class="key-stick">
-              <div class="key-title">
-                <h3 id="key-title">Term index</h3>
-                <span id="term-total"></span>
-              </div>
-              <div class="terms" id="terms"></div>
-              <div class="inspector">
-                <div class="eyebrow">
-                  Week of <span id="inspect-date">…</span>
+              <section class="inspector" aria-labelledby="inspect-name">
+                <div class="inspector-head">
+                  <div class="eyebrow">Week of <span id="inspect-date">…</span></div>
+                  <h3 id="inspect-name">Weekly record</h3>
                 </div>
-                <div id="inspect-name">Weekly record</div>
-                <p id="inspect-value">Loading the archive…</p>
-                <p id="definition"></p>
-                <label class="sr" for="week">Inspect a week</label
-                ><input type="range" id="week" min="0" max="0" value="0" />
+                <dl id="inspect-value"></dl>
+                <label class="sr" for="week">Inspect a week</label>
+                <input type="range" id="week" min="0" max="0" value="0" />
+              </section>
+              <div class="term-directory">
+                <div class="key-title">
+                  <h3 id="key-title">Term index</h3>
+                  <span id="term-total"></span>
+                </div>
+                <div class="terms" id="terms"></div>
+                <a class="paper-link" href="3dgs.html"
+                  ><span class="paper-icon" aria-hidden="true">▤</span
+                  ><span><b>3DGS paper timeline</b><small>Explore the conference index</small></span></a
+                >
               </div>
-              <a class="paper-link" href="3dgs.html"
-                ><span class="paper-icon" aria-hidden="true">▤</span
-                ><span
-                  ><b>3DGS paper timeline</b
-                  ><small>Explore the conference index</small></span
-                ></a
-              >
             </div>
           </aside>
         </div>
