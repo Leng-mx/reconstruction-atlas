@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f8f9f4" />
+    <meta name="theme-color" content="#faf9f5" />
     <meta
       name="description"
       content="An interactive weekly atlas of research terminology in 3D and 4D reconstruction."
     />
     <title>3D &amp; 4D Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=type-1" />
+    <link rel="stylesheet" href="style.css?v=landmarks-1" />
     <script defer src="assets/term-sources.js?v=mllm-1"></script>
-    <script defer src="atlas.js?v=type-1"></script>
+    <script defer src="atlas.js?v=landmarks-1"></script>
   </head>
   <body>
     <a class="skip" href="#atlas">Skip to chart</a>
@@ -21,7 +21,7 @@
         <header class="mast">
           <h1 id="atlas-title">
             <a class="brand" href="#top">
-              <img src="assets/mark.svg" alt="" width="44" height="44" />
+              <img src="assets/mark.svg" alt="" width="25" height="25" />
               <span>Reconstruction <em>Atlas</em></span>
               <span class="sr">of 3D and 4D research terminology</span>
             </a>
@@ -44,51 +44,34 @@
             <p id="settings-error" class="settings-error" role="alert" hidden></p>
           </form>
         </header>
+        <nav class="foundations" id="foundations" aria-label="Historical landmarks and early archive">
+          <div>
+            <time datetime="1861">1861</time>
+            <a href="https://doi.org/10.5194/isprs-archives-XLIII-B2-2020-893-2020" target="_blank" rel="noopener">Photographic surveying</a>
+            <span>Laussedat</span>
+          </div>
+          <div>
+            <time datetime="1970">1970</time>
+            <a href="https://dspace.mit.edu/entities/publication/28c38023-493f-409e-863b-79ed797cc356" target="_blank" rel="noopener">Shape from shading</a>
+            <span>Horn</span>
+          </div>
+          <div>
+            <time datetime="1979">1979</time>
+            <a href="https://doi.org/10.1098/rspb.1979.0006" target="_blank" rel="noopener">Structure from motion</a>
+            <span>Ullman</span>
+          </div>
+          <div id="early-records">
+            <span class="archive-period"><time datetime="1999">1999</time>–2015</span>
+            <a id="early-source" href="data/weeks.json">Early arXiv records <span aria-hidden="true">↗</span></a>
+            <button id="early-weeks" type="button" aria-controls="plot" hidden>Early arXiv records <span aria-hidden="true">↗</span></button>
+          </div>
+        </nav>
         <div class="sheet static-sheet" id="chart-sheet">
           <div class="chart-column">
-            <div
-              id="foundations"
-              class="foundations"
-              aria-label="Selected historical landmarks before the weekly record"
-            >
-              <div>
-                <time>1861</time
-                ><a
-                  href="https://doi.org/10.5194/isprs-archives-XLIII-B2-2020-893-2020"
-                  target="_blank"
-                  rel="noopener"
-                  >Photographic surveying</a
-                ><span>Laussedat</span>
-              </div>
-              <div>
-                <time>1970</time
-                ><a
-                  href="https://dspace.mit.edu/entities/publication/28c38023-493f-409e-863b-79ed797cc356"
-                  target="_blank"
-                  rel="noopener"
-                  >Shape from shading</a
-                ><span>Horn</span>
-              </div>
-              <div>
-                <time>1979</time
-                ><a
-                  href="https://doi.org/10.1098/rspb.1979.0006"
-                  target="_blank"
-                  rel="noopener"
-                  >Structure from motion</a
-                ><span>Ullman</span>
-              </div>
-              <div id="early-records" hidden>
-                <time>1999</time
-                ><button id="early-weeks" type="button">
-                  Early arXiv records <span aria-hidden="true">↗</span></button
-                ><span>1999–2015</span>
-              </div>
-            </div>
             <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/atlas-bands.png?v=type-1" aria-label="Open the full-size chart of weekly term shares">
-                <img src="assets/atlas-bands.png?v=type-1" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="1000" height="626" />
+              <a href="assets/atlas-bands.png?v=landmarks-1" aria-label="Open the full-size chart of weekly term shares">
+                <img src="assets/atlas-bands.png?v=landmarks-1" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="1000" height="626" />
               </a>
               <a class="fallback-papers" href="3dgs.html">3DGS paper timeline ↗</a>
             </div>

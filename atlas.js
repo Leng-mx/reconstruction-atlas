@@ -165,12 +165,13 @@ function labelPosition(slices, term, rowH, halfWidth, halfHeight, occupied) {
 function setChartMode(interactive) {
   const sheet = get("chart-sheet");
   if (sheet) sheet.classList.toggle("static-sheet", !interactive);
-  ["filter-toggle", "chart-form", "scale-form", "plot", "key-panel"].forEach((id) => {
+  ["filter-toggle", "chart-form", "scale-form", "plot", "key-panel", "early-weeks"].forEach((id) => {
     const node = get(id);
     if (node) node.hidden = !interactive;
   });
+  get("early-source").hidden = interactive;
   if (!interactive) {
-    ["early-records", "scroll-hint", "chart-footer"].forEach((id) => {
+    ["scroll-hint", "chart-footer"].forEach((id) => {
       const node = get(id);
       if (node) node.hidden = true;
     });
@@ -567,8 +568,6 @@ async function init() {
     slider.min = start;
     slider.max = end;
     slider.disabled = start === end;
-    get("foundations").hidden = start !== 0 && start !== defaultStart;
-    get("early-records").hidden = start !== defaultStart || defaultStart === 0;
     const axis = parseFloat(getComputedStyle(plot).getPropertyValue("--axis"));
     const width = Math.max(axis + 1, canvas.clientWidth);
     const overflow = width > plot.clientWidth;
@@ -1081,6 +1080,7 @@ async function init() {
 init().catch((error) => {
   console.error(error);
   setChartMode(false);
+  get("early-source").href = "https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/weeks.json";
   get("plot").setAttribute("aria-busy", "false");
   get("load-error").hidden = false;
 });
