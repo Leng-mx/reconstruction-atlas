@@ -19,7 +19,11 @@ The normalization converts Unicode compatibility characters, folds case, treats 
 
 Through November 29, 2026, the series counts 31 studies, with 5 in 2024, 6 in 2025 and 20 in 2026. Sixteen of these also expanded the reconstruction corpus, from 20,776 to 20,792 papers. Those additions contribute two mesh matches and one point-cloud match across the historical series.
 
-Every record in [weeks.json](weeks.json) pairs `date` (UTC Monday) with `n` (papers in the corpus that week) and `c` (counts in the same order as `terms`). The atlas normalizes term `j` as `c[j] / sum(c)`, its share of all tracked term matches that week. A paper that mentions several tracked terms contributes once to each of those terms. Weeks with `sum(c) = 0` have no share. For a different analysis, `c[j] / n` is the share of corpus papers mentioning that term when `n > 0`. The raw series uses integer counts. The early corpus is sparse, and the selected arXiv categories do not represent earlier work outside arXiv or fields outside the domain filter.
+Every record in [weeks.json](weeks.json) pairs a UTC Monday (`date`) with the corpus paper count (`n`) and a vector of integer term counts (`c`) in the order listed under `terms`. Each paper contributes at most once to each matching term and can contribute to several terms.
+
+The trend charts pool counts in non-overlapping periods aligned to Monday, January 4, 2016, including periods before that date. A point sits halfway through the included weeks. The default period is 13 weeks. The first and last periods include only the selected weeks. A band’s width at a point equals its term count divided by all term counts in the active page or category for that period. Periods with no matching mentions have no share. The tooltip reports the pooled paper count for that term. The early corpus is sparse, and the sample covers only the arXiv categories and terms described above.
+
+The method and representation families are editorial classifications. On the relationship map, each marked pair cites a study that uses or produces the representation. Weekly aggregate counts do not record which terms co-occur in a paper.
 
 ## Sources and reproduction
 

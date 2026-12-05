@@ -6,41 +6,49 @@
     <meta name="theme-color" content="#eeeee6" />
     <meta
       name="description"
-      content="An interactive weekly atlas of research terminology in 3D and 4D reconstruction."
+      content="Trends in methods for 3D and 4D reconstruction, sampled from the arXiv literature."
     />
-    <title>3D &amp; 4D Reconstruction Atlas</title>
+    <title>Methods · Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=relief-1" />
+    <link rel="stylesheet" href="style.css?v=views-1" />
     <script defer src="assets/term-sources.js?v=mllm-1"></script>
-    <script defer src="atlas.js?v=relief-1"></script>
+    <script defer src="assets/taxonomy.js?v=views-1"></script>
+    <script defer src="atlas.js?v=views-1"></script>
   </head>
-  <body>
-    <a class="skip" href="#atlas">Skip to chart</a>
+  <body data-view="methods">
+    <a class="skip" href="#chart-sheet">Skip to chart</a>
     <main class="wrap" id="top">
       <section id="atlas" class="atlas" aria-labelledby="atlas-title">
         <header class="mast">
-          <h1 id="atlas-title">
-            <a class="brand" href="#top">
-              <img src="assets/mark.svg" alt="" width="25" height="25" />
-              <span>Reconstruction <em>Atlas</em></span>
-              <span class="sr">of 3D and 4D research terminology</span>
-            </a>
-          </h1>
-          <img class="terrain" src="assets/terrain.svg" alt="" width="960" height="400" />
+          <div class="identity">
+            <h1 id="atlas-title">
+              <a class="brand" href="./">
+                <img src="assets/mark.svg" alt="" width="25" height="25" />
+                <span>Reconstruction <em>Atlas</em></span>
+                <span class="sr">of 3D and 4D research terminology</span>
+              </a>
+            </h1>
+            <img class="terrain" src="assets/terrain.svg" alt="" width="960" height="400" />
+          </div>
+          <nav class="view-nav" aria-label="Atlas sections">
+            <a href="./" aria-current="page">Methods</a>
+            <a href="representations.html">Representations</a>
+            <a href="relationships.html">Relationships</a>
+          </nav>
           <button id="filter-toggle" type="button" aria-controls="chart-form" aria-expanded="false" hidden>
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
               <rect x="2.5" y="4.5" width="15" height="13" rx="2"/><path d="M6 2v5m8-5v5M3 9h14"/>
             </svg>
             <span id="filter-summary">13 weeks</span>
           </button>
-          <form id="chart-form" class="chart-filters" aria-label="Chart range and smoothing" novalidate hidden>
+          <form id="chart-form" class="chart-filters" aria-label="Chart dates and weeks per node" novalidate hidden>
             <div class="filter-fields">
               <label>From<input id="start-date" type="date" required aria-describedby="date-hint" /></label>
               <label>To<input id="end-date" type="date" required aria-describedby="date-hint" /></label>
-              <label>Weeks<input id="smoothing" type="text" inputmode="numeric" pattern="[0-9]+" value="13" required aria-describedby="window-hint" /></label>
+              <label title="Weeks per node">Weeks<input id="smoothing" type="text" inputmode="numeric" pattern="[0-9]+" value="13" required aria-describedby="window-hint" /></label>
             </div>
             <p id="date-hint" class="sr">Dates align to UTC Mondays. Both weeks are included.</p>
-            <p id="window-hint" class="sr">Smoothing window in weeks. Use 1 for raw weekly values.</p>
+            <p id="window-hint" class="sr">Each node pools this many weeks. Use 1 for weekly nodes.</p>
             <p id="settings-error" class="settings-error" role="alert" hidden></p>
           </form>
         </header>
@@ -66,12 +74,19 @@
             <button id="early-weeks" type="button" aria-controls="plot" hidden>Early arXiv records <span aria-hidden="true">↗</span></button>
           </div>
         </nav>
-        <div class="sheet static-sheet" id="chart-sheet">
+        <section class="sheet" id="chart-sheet" tabindex="-1" aria-label="Methods trend">
           <div class="chart-column">
+            <div class="figure-strip">
+              <h2 class="measure-title">Share of method mentions</h2>
+              <label id="family-control" hidden>
+                <span class="sr">Filter methods by category</span>
+                <select id="family-filter"><option value="all">All categories</option></select>
+              </label>
+            </div>
             <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/atlas-bands.png?v=relief-1" aria-label="Open the full-size chart of weekly term shares">
-                <img src="assets/atlas-bands.png?v=relief-1" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="1000" height="630" />
+              <a href="assets/atlas-bands.png?v=views-1" aria-label="Open the full-size methods chart">
+                <img src="assets/atlas-bands.png?v=views-1" alt="Methods since 2016, with one sample per 13 weeks" width="1000" height="656" />
               </a>
               <a class="fallback-papers" href="3dgs.html">3DGS paper timeline ↗</a>
             </div>
@@ -80,7 +95,7 @@
               class="plot"
               id="plot"
               role="region"
-              aria-label="Weekly chart"
+              aria-label="Methods trend"
               aria-busy="true"
               tabindex="-1"
               hidden
@@ -89,7 +104,6 @@
                 <div class="measure-head" aria-hidden="true">
                   <span>Year</span>
                   <div class="ruler">
-                    <span class="measure-title">Share of term mentions</span>
                     <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
                   </div>
                 </div>
@@ -97,47 +111,31 @@
                   <svg
                     id="chart"
                     role="img"
-                    aria-label="Reconstruction terminology by week"
+                    aria-label="Methods over time"
                     aria-describedby="figure-desc"
                   >
                     <desc id="figure-desc">
-                      Time increases downward. The term index and week control
-                      expose the chart values.
+                      Time increases downward. Each band is a share of the method mentions in a period.
+                      Focus a term below the chart and use the arrow keys to explore the periods.
                     </desc>
                   </svg>
                 </div>
               </div>
             </div>
-            <aside id="tip" aria-label="Term reference" hidden>
+            <aside id="tip" aria-label="Term and period details" hidden>
               <b id="tip-name"></b>
+              <div class="tip-reading"><span id="tip-period"></span><strong id="tip-metric"></strong></div>
               <p id="tip-definition"></p>
               <a id="tip-source" target="_blank" rel="noopener noreferrer"></a>
             </aside>
             <div class="chart-footer" id="chart-footer" hidden>
-              <span><i class="gap-key"></i> No term mentions in window</span>
+              <span><i class="gap-key"></i> No matching mentions in period</span>
             </div>
           </div>
-          <aside class="key-panel" id="key-panel" aria-labelledby="key-title" hidden>
-            <div class="key-stick">
-              <section class="inspector" aria-labelledby="inspect-name">
-                <div class="inspector-head">
-                  <div class="eyebrow">Week of <span id="inspect-date">…</span></div>
-                  <h3 id="inspect-name">Weekly record</h3>
-                </div>
-                <dl id="inspect-value"></dl>
-                <label class="sr" for="week">Inspect a week</label>
-                <input type="range" id="week" min="0" max="0" value="0" />
-              </section>
-              <div class="term-directory">
-                <div class="key-title">
-                  <h3 id="key-title">Terms</h3>
-                  <span id="legend-metric"></span>
-                </div>
-                <div class="terms" id="terms"></div>
-              </div>
-            </div>
-          </aside>
-        </div>
+          <div id="key-panel" class="chart-key" role="group" aria-label="Methods colour key" hidden>
+            <div class="terms" id="terms"></div>
+          </div>
+        </section>
       </section>
       <section class="method" id="method" aria-labelledby="method-title">
         <details id="method-notes">
@@ -156,9 +154,11 @@
               <p id="paper-count"></p>
               <p id="sample">Papers are grouped by the UTC week of their first arXiv submission.</p>
               <p>
-                Each paper counts once per matching term. Agentic inverse graphics
-                also includes experiments verified in the full text. The smoothing
-                window ends at the selected week.
+                Each node pools consecutive UTC weeks. The first and last periods are clipped to the selected dates.
+                Band widths show the share of mentions among the terms in view. A paper can match several terms.
+              </p>
+              <p>
+                Method families include dynamic scene reconstruction and agentic inverse graphics. The latter includes experiments verified in the full text.
               </p>
               <div class="method-links">
                 <a

@@ -2,25 +2,6 @@
 
 const get = (id) => document.getElementById(id);
 const svgNS = "http://www.w3.org/2000/svg";
-const ink = {
-  photogrammetry: "#947e57",
-  shading: "#aa8b8d",
-  sfm: "#729785",
-  mvs: "#a3b99a",
-  slam: "#788faa",
-  depth: "#c1bf94",
-  pointcloud: "#80a5ae",
-  mesh: "#c7a783",
-  tsdf: "#b48575",
-  sdf: "#9992ae",
-  sceneflow: "#b89ba7",
-  dynamic: "#839ca1",
-  nerf: "#c68e64",
-  "3dgs": "#347364",
-  "4dgs": "#816a88",
-  voxel: "#a2ad81",
-  "mllm-reconstruction": "#5c6489",
-};
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "short",
@@ -51,24 +32,40 @@ function element(tag, attrs = {}, text) {
   return node;
 }
 function displayName(term) {
+  if (term.id === "dynamic") return "Dynamic reconstruction";
   return term.short || term.name;
 }
 
-function bandPaths(slices, term, rowH, bevel) {
+function edgePath(points, command, smooth) {
+  const coordinate = ([x, y]) => x.toFixed(2) + "," + y.toFixed(2);
+  let path = command + coordinate(points[0]);
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i];
+    if (!smooth || a[0] === b[0]) {
+      path += "L" + coordinate(b);
+      continue;
+    }
+    // Time runs linearly; the same bounded easing of x keeps stacked edges ordered.
+    const third = (b[1] - a[1]) / 3;
+    path += "C" + coordinate([a[0], a[1] + third]) + " "
+      + coordinate([b[0], b[1] - third]) + " " + coordinate(b);
+  }
+  return path;
+}
+
+function bandPaths(slices, term, positions, bevel, smooth) {
   const fills = [], lights = [], shades = [];
   const at = (i) => slices[i] && slices[i][term];
   const hasSpan = (span) => span && span.right > span.left;
   let right = [], left = [], lightEdge = [], shadeEdge = [];
-  const polygon = (outward, back) => "M" + outward.join("L") + "L" + back.join("L") + "Z";
+  const polygon = (outward, back) => edgePath(outward, "M", smooth) + edgePath(back, "L", smooth) + "Z";
   const add = (span, y) => {
-    const ordinate = (rowH * y).toFixed(2);
-    const point = (x) => x.toFixed(2) + "," + ordinate;
     const width = span.right - span.left;
     // Each face stays inside the measured band and tapers to zero with its share.
-    right.push(point(span.right));
-    left.push(point(span.left));
-    lightEdge.push(point(span.left + Math.min(bevel * 0.7, width * 0.14)));
-    shadeEdge.push(point(span.right - Math.min(bevel, width * 0.18)));
+    right.push([span.right, y]);
+    left.push([span.left, y]);
+    lightEdge.push([span.left + Math.min(bevel * 0.7, width * 0.14), y]);
+    shadeEdge.push([span.right - Math.min(bevel, width * 0.18), y]);
   };
   for (let i = 0; i < slices.length; i++) {
     const span = at(i);
@@ -76,13 +73,13 @@ function bandPaths(slices, term, rowH, bevel) {
     const previous = at(i - 1),
       next = at(i + 1);
     // At an observed zero the ribbon converges at the shared boundary. At a gap
-    // it ends at the edge of its own week, leaving the entire gap undrawn.
+    // it ends at the edge of its own period, leaving the entire gap undrawn.
     if (!right.length) {
-      add(previous || span, previous ? i - 0.5 : i);
+      add(previous || span, previous ? positions[i - 1].middle : positions[i].top);
     }
-    add(span, i + 0.5);
+    add(span, positions[i].middle);
     if (!hasSpan(next)) {
-      add(next || span, next ? i + 1.5 : i + 1);
+      add(next || span, next ? positions[i + 1].middle : positions[i].bottom);
       left.reverse();
       fills.push(polygon(right, left));
       lights.push(polygon(lightEdge, left));
@@ -111,69 +108,65 @@ function labelTone(color) {
     : "light";
 }
 
-function labelPosition(slices, term, rowH, halfWidth, halfHeight, occupied) {
-  let best = null;
-  const radius = halfHeight / rowH;
-  const spanAt = (y) => {
-    const i = Math.floor(y - 0.5);
-    const a = slices[i] && slices[i][term],
-      b = slices[i + 1] && slices[i + 1][term];
-    if (!a) return y >= i + 1 ? b : null;
-    if (!b) return y <= i + 1 ? a : null;
-    const t = y - i - 0.5;
-    return {
-      left: a.left + t * (b.left - a.left),
-      right: a.right + t * (b.right - a.right),
-    };
-  };
-  // Check the edges of the label and each slice between them against the actual
-  // ribbon. The half-week caps also let short single-week views show labels.
+// Each sample lives at the calendar midpoint of its own (possibly partial) bin.
+function labelPosition(slices, positions, term, halfWidth, halfHeight, occupied, smooth) {
+  let best;
   for (let i = 0; i < slices.length; i++) {
-    const top = i + 0.5 - radius,
-      bottom = i + 0.5 + radius;
-    if (top < 0 || bottom > slices.length) continue;
-    const a = spanAt(top),
-      b = spanAt(bottom);
-    if (!a || !b) continue;
-    let left = Math.max(a.left, b.left),
-      right = Math.min(a.right, b.right);
-    for (let k = Math.ceil(top - 0.5); k + 0.5 < bottom; k++) {
-      const span = slices[k] && slices[k][term];
-      if (!span) {
-        right = -Infinity;
-        break;
+    if (!slices[i]) continue;
+    const y = positions[i].middle;
+    const top = y - halfHeight, bottom = y + halfHeight;
+    let left = slices[i][term].left, right = slices[i][term].right;
+    // Test the full label's height against each segment of both boundaries.
+    for (const direction of [-1, 1]) {
+      const edge = direction < 0 ? top : bottom;
+      let j = i;
+      while (true) {
+        const k = j + direction;
+        const a = slices[j][term];
+        if (!slices[k]) {
+          if (edge < positions[j].top || edge > positions[j].bottom) right = -Infinity;
+          break;
+        }
+        const b = slices[k][term];
+        const t = Math.min(1, (edge - positions[j].middle) / (positions[k].middle - positions[j].middle));
+        const weight = smooth ? t * t * (3 - 2 * t) : t;
+        left = Math.max(left, a.left + (b.left - a.left) * weight);
+        right = Math.min(right, a.right + (b.right - a.right) * weight);
+        if (t < 1 || right - left < 2 * halfWidth) break;
+        j = k;
       }
-      left = Math.max(left, span.left);
-      right = Math.min(right, span.right);
-      if (right - left < 2 * halfWidth) break;
     }
     const width = right - left;
-    if (
-      !Number.isFinite(width) ||
-      width < 2 * halfWidth ||
-      (best && width <= best.width)
-    )
-      continue;
-    const x = (left + right) / 2,
-      y = (i + 0.5) * rowH;
-    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
-    if (
-      occupied.some(
-        (label) =>
-          Math.abs(x - label.x) < halfWidth + label.halfWidth &&
-          Math.abs(y - label.y) < halfHeight + label.halfHeight,
-      )
-    )
-      continue;
+    if (width < 2 * halfWidth || (best && width <= best.width)) continue;
+    const x = (left + right) / 2;
+    if (occupied.some((other) => Math.abs(x - other.x) < halfWidth + other.halfWidth
+        && Math.abs(y - other.y) < halfHeight + other.halfHeight)) continue;
     best = { x, y, width, halfWidth, halfHeight };
   }
   return best;
 }
 
+function samplePeriods(weeks, columns, start, end, size) {
+  // Keep nearby date selections comparable. The outer bins only count visible weeks.
+  const anchor = (dayTime("2016-01-04") - dayTime(weeks[0].date)) / (7 * utcDay);
+  const result = [];
+  let first = start;
+  let boundary = anchor + (Math.floor((start - anchor) / size) + 1) * size;
+  while (first <= end) {
+    const last = Math.min(end, boundary - 1);
+    const counts = columns.map(() => 0);
+    for (let i = first; i <= last; i++) {
+      columns.forEach((column, j) => { counts[j] += weeks[i].c[column]; });
+    }
+    result.push({first, last, counts, total: sum(counts)});
+    first = last + 1;
+    boundary += size;
+  }
+  return result;
+}
+
 function setChartMode(interactive) {
-  const sheet = get("chart-sheet");
-  if (sheet) sheet.classList.toggle("static-sheet", !interactive);
-  ["filter-toggle", "chart-form", "scale-form", "plot", "key-panel", "early-weeks"].forEach((id) => {
+  ["filter-toggle", "chart-form", "scale-form", "plot", "key-panel", "early-weeks", "family-control"].forEach((id) => {
     const node = get(id);
     if (node) node.hidden = !interactive;
   });
@@ -224,12 +217,18 @@ async function loadArchive() {
 }
 
 async function init() {
-  const { terms, weeks } = await loadArchive();
-  if (!weeks.length || !terms.length) throw new Error("Empty archive");
+  const { terms: vocabulary, weeks } = await loadArchive();
+  const view = document.body.dataset.view || (location.pathname.endsWith("/representations.html") ? "representations" : "methods");
+  const group = view === "methods" ? "method" : "representation";
+  const families = atlasTaxonomy.families[view];
+  const allIds = atlasTaxonomy[view];
+  const sourceIndex = new Map(vocabulary.map((term, index) => [term.id, index]));
+  if (!weeks.length || !allIds.length || allIds.some(id => !sourceIndex.has(id))) {
+    throw new Error("Vocabulary does not match the weekly archive");
+  }
   const chart = get("chart");
   const plot = get("plot");
   const canvas = get("plot-canvas");
-  const slider = get("week");
   const form = get("chart-form");
   const filterToggle = get("filter-toggle");
   const startInput = get("start-date"),
@@ -238,44 +237,58 @@ async function init() {
   const errorMessage = get("settings-error");
   const fixedYearsInput = get("fixed-years");
   const sizeError = get("size-error");
-  const palette = terms.map((t) => ink[t.id] || "#838d82");
+  const familyFilter = get("family-filter");
+  familyFilter.replaceChildren(new Option("All categories", ""),
+    ...families.map(family => new Option(family.label, family.id)));
+  let family, columns, terms, palette;
   const lastWeek = weeks.length - 1;
   const overview = weeks.findIndex((w) => w.date >= "2016-01-01");
   const defaultStart = Math.max(0, overview);
-  const defaultWindow = "13";
+  const defaultWindow = 13;
   const firstDate = weeks[0].date;
   const lastDate = dayISO(dayTime(weeks[lastWeek].date) + 6 * utcDay);
   const indices = new Map(weeks.map((w, i) => [w.date, i]));
+  const chartLinks = Array.from(document.querySelectorAll('.view-nav a[href="./"], .view-nav a[href="representations.html"]'),
+    link => ({link, path: link.getAttribute("href")}));
   let windowSize = defaultWindow;
   let fixedYears = Number(fixedYearsInput.defaultValue);
   let start = defaultStart,
     end = lastWeek;
-  let week = end;
+  let sample = 0;
   let pinned = null;
-  // Undefined means no hover; null marks an inspected week without a term.
+  // Undefined means no hover; null marks a period with no term under the pointer.
   let over;
-  let lastInspected = null;
   let touchReference = false;
   const tip = get("tip");
-  let tipOwner = null, tipTerm = null, closeTimer;
+  let tipOwner = null, tipTerm = null, tipSample = null, closeTimer;
   let downPointer = null;
   let rows = [];
   let geometry;
   const bandLayers = [];
   const labels = [];
   const keys = [];
-  const meterFills = [];
+  function selectFamily(id) {
+    family = families.find(item => item.id === id);
+    familyFilter.value = family?.id || "";
+    const ids = family?.terms || allIds;
+    columns = ids.map(termId => sourceIndex.get(termId));
+    terms = columns.map(column => vocabulary[column]);
+    palette = ids.map(termId => atlasTaxonomy.colors[termId]);
+    document.querySelector(".measure-title").textContent = family
+      ? "Share within category" : "Share of " + group + " mentions";
+    hideTip();
+    plot.after(tip);
+    get("terms").replaceChildren();
+    keys.length = 0;
+    pinned = null;
+    over = undefined;
+    calculate();
+    buildKeys();
+  }
 
   function calculate() {
-    const trailing = Math.min(Number(windowSize), weeks.length);
-    const totals = terms.map(() => 0);
-    rows = weeks.map((entry, i) => {
-      entry.c.forEach((value, j) => {
-        totals[j] += value;
-        if (i >= trailing) totals[j] -= weeks[i - trailing].c[j];
-      });
-      return { counts: [...totals], total: sum(totals) };
-    });
+    rows = samplePeriods(weeks, columns, start, end, windowSize);
+    sample = rows.length - 1;
   }
 
   function highlight() {
@@ -290,70 +303,6 @@ async function init() {
       if (key.tagName === "BUTTON")
         key.setAttribute("aria-pressed", String(pinned === j));
     });
-    inspect();
-  }
-
-  let previousLegendRow;
-  function updateLegend() {
-    const row = rows[week];
-    if (row === previousLegendRow) return;
-    previousLegendRow = row;
-    const label = windowSize === "1" ? "Weekly share" : windowSize + "-week share";
-    get("legend-metric").textContent = row.total ? label : "No mentions";
-    meterFills.forEach((fill, j) => {
-      fill.parentElement.hidden = !row.total;
-      const share = row.total ? 100 * row.counts[j] / row.total : 0;
-      fill.style.width = share + "%";
-      keys[j].setAttribute("aria-description",
-        row.total ? label + ", " + percent(row.counts[j], row.total) : "No mentions in this window");
-    });
-  }
-
-  let previousReading = "";
-  function inspect() {
-    // Leave the last reading available when the pointer moves into the sidebar.
-    const active = over === undefined ? (pinned ?? lastInspected) : over;
-    const reading = [week, active, windowSize].join("/");
-    if (reading === previousReading) return;
-    previousReading = reading;
-    updateLegend();
-
-    const record = weeks[week];
-    const date = formatDate(record.date);
-    get("inspect-date").textContent = date;
-    slider.value = week;
-    slider.setAttribute("aria-valuetext", date);
-    get("inspect-name").textContent =
-      active === null ? "Weekly record" : terms[active].name;
-    const total = sum(record.c);
-    const metrics =
-      active === null
-        ? [
-            ["Corpus", countLabel(record.n, "paper")],
-            ["Term mentions", total.toLocaleString("en-US")],
-          ]
-        : [
-            ["This week", countLabel(record.c[active], "paper")],
-            ["Weekly share", percent(record.c[active], total)],
-          ];
-    if (active !== null && windowSize !== "1") {
-      const available = week + 1 < Number(windowSize) ? ` (${week + 1} observed)` : "";
-      metrics.push([
-        windowSize + "-week share" + available,
-        percent(rows[week].counts[active], rows[week].total),
-      ]);
-    }
-    get("inspect-value").replaceChildren(
-      ...metrics.map(([label, value]) => {
-        const row = document.createElement("div");
-        const dt = document.createElement("dt"),
-          dd = document.createElement("dd");
-        dt.textContent = label;
-        dd.textContent = value;
-        row.append(dt, dd);
-        return row;
-      }),
-    );
   }
 
   function buildKeys() {
@@ -412,15 +361,60 @@ async function init() {
       } else {
         get("terms").append(item);
       }
-      const meter = document.createElement("span");
-      meter.className = "term-meter";
-      meter.setAttribute("aria-hidden", "true");
-      const fill = document.createElement("i");
-      meter.append(fill);
-      item.append(meter);
-      meterFills.push(fill);
       listenToKey(item, j);
       keys.push(item);
+    });
+  }
+
+  function sizeOf(value) {
+    if (!value || !/^[0-9]+$/.test(value)) return null;
+    const size = Number(value);
+    return Number.isSafeInteger(size) && size >= 1 ? size : null;
+  }
+
+  function readQuery() {
+    const params = new URLSearchParams(location.search);
+    const indexOfDate = (value) => {
+      if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+      const timestamp = dayTime(value);
+      if (!Number.isFinite(timestamp) || dayISO(timestamp) !== value) return undefined;
+      if (value < firstDate) return 0;
+      if (value > lastDate) return lastWeek;
+      return indices.get(mondayOf(value));
+    };
+    const from = indexOfDate(params.get("from")), to = indexOfDate(params.get("to"));
+    const a = from ?? (to !== undefined && to < defaultStart ? 0 : defaultStart);
+    const b = to ?? lastWeek;
+    if (a <= b) {
+      start = a;
+      end = b;
+    }
+    windowSize = sizeOf(params.get("weeks")) ?? defaultWindow;
+  }
+
+  function updateLinks() {
+    const url = new URL(location.href);
+    const query = new URLSearchParams();
+    const values = {
+      from: start === defaultStart ? null : weeks[start].date,
+      to: end === lastWeek ? null : weeks[end].date,
+      weeks: windowSize === defaultWindow ? null : String(windowSize),
+    };
+    for (const [name, value] of Object.entries(values)) {
+      if (value === null) url.searchParams.delete(name);
+      else {
+        url.searchParams.set(name, value);
+        query.set(name, value);
+      }
+    }
+    if (family) url.searchParams.set("family", family.id);
+    else url.searchParams.delete("family");
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    chartLinks.forEach(({link, path}) => {
+      const params = new URLSearchParams(query);
+      if (family && link.getAttribute("aria-current") === "page") params.set("family", family.id);
+      const search = params.toString();
+      link.setAttribute("href", path + (search ? "?" + search : ""));
     });
   }
 
@@ -428,9 +422,10 @@ async function init() {
     startInput.value = weeks[start].date;
     endInput.value = weeks[end].date;
     windowInput.value = windowSize;
-    const summary = windowSize + (windowSize === "1" ? " week" : " weeks");
+    const summary = windowSize + (windowSize === 1 ? " week" : " weeks");
     get("filter-summary").textContent = summary;
-    filterToggle.setAttribute("aria-label", `Edit date range and smoothing, ${startInput.value} to ${endInput.value}, ${summary}`);
+    updateLinks();
+    filterToggle.setAttribute("aria-label", `Edit date range and weeks per point, ${startInput.value} to ${endInput.value}, ${summary}`);
   }
 
   filterToggle.addEventListener("click", () => {
@@ -457,14 +452,15 @@ async function init() {
     errorMessage.hidden = false;
   }
 
-  function commit(a, b, smoothing) {
-    if (start === a && end === b && windowSize === smoothing) return;
-    const refresh = windowSize !== smoothing;
+  function commit(a, b, size) {
+    if (start === a && end === b && windowSize === size) return;
     start = a;
     end = b;
-    windowSize = smoothing;
+    windowSize = size;
+    pinned = null;
     over = undefined;
-    if (refresh) calculate();
+    calculate();
+    updateLinks();
     hideTip();
     draw();
   }
@@ -500,13 +496,12 @@ async function init() {
       );
       return;
     }
-    const rawWindow = windowInput.value.trim();
-    const smoothing = rawWindow.replace(/^0+/, "");
-    if (!smoothing || !/^[0-9]+$/.test(rawWindow)) {
+    const size = sizeOf(windowInput.value.trim());
+    if (!size) {
       invalid(windowInput, "Enter a positive whole number of weeks.");
       return;
     }
-    commit(a, b, smoothing);
+    commit(a, b, size);
     return true;
   }
 
@@ -528,7 +523,7 @@ async function init() {
     draw();
   }
 
-  function drawBandLabels(marks, slices, rowH) {
+  function drawBandLabels(marks, slices, positions) {
     labels.length = 0;
     const occupied = [];
     const sizes = canvas.clientWidth >= 650 ? [15, 14, 13, 12, 11] : [13, 12, 11, 10];
@@ -553,11 +548,12 @@ async function init() {
           label.getComputedTextLength() || name.length * size * 0.63;
         const position = labelPosition(
           slices,
+          positions,
           j,
-          rowH,
           textWidth / 2 + 4,
           size * 0.58 + 2,
           occupied,
+          windowSize > 1,
         );
         if (!position) continue;
         label.setAttribute("x", position.x.toFixed(2));
@@ -572,10 +568,6 @@ async function init() {
   }
 
   function draw() {
-    week = Math.min(end, Math.max(start, week));
-    slider.min = start;
-    slider.max = end;
-    slider.disabled = start === end;
     const length = end - start + 1;
     const short = length < 105;
     plot.dataset.ticks = short ? "months" : "years";
@@ -592,7 +584,13 @@ async function init() {
     const height = Math.round(574 * Math.max(1, length / fixedWeeks));
     const w = width - axis;
     const rowH = height / length;
-    geometry = { axis, height, width, rowH };
+    const positions = rows.map(({first, last}) => {
+      const top = (first - start) * rowH, bottom = (last + 1 - start) * rowH;
+      return {top, bottom, middle: (top + bottom) / 2};
+    });
+    geometry = { axis, height, width, rowH, positions };
+    chart.dataset.nodeCount = String(rows.length);
+    chart.setAttribute("aria-label", `${family?.label || group} term shares, ${rows.length} periods of up to ${windowSize} weeks`);
     chart.setAttribute("viewBox", "0 0 " + width + " " + height);
     chart.style.height = height + "px";
     Array.from(chart.children).forEach((node) => {
@@ -626,8 +624,8 @@ async function init() {
       element("rect", { x: axis, y: 0, width: w, height, fill: "url(#hatch)" }),
     );
 
-    const slices = rows.slice(start, end + 1).map((row, i) => {
-      if (!row.total || !weeks[start + i].n) return null;
+    const slices = rows.map((row) => {
+      if (!row.total) return null;
       let x = axis;
       return row.counts.map((count) => {
         const left = x;
@@ -639,13 +637,14 @@ async function init() {
     const bevel = Math.min(5, Math.max(2, w * 0.006));
     bandLayers.length = 0;
     for (let j = 0; j < terms.length; j++) {
-      const surfaces = bandPaths(slices, j, rowH, bevel);
+      const surfaces = bandPaths(slices, j, positions, bevel, windowSize > 1);
       const layer = element("g", { class: "band-layer" });
       const path = element("path", {
         d: surfaces.fill,
         fill: palette[j],
         class: "band",
         "data-term": j,
+        "data-id": terms[j].id,
       });
       layer.append(path);
       if (surfaces.fill) {
@@ -682,6 +681,15 @@ async function init() {
         }),
       );
     }
+    rows.forEach((row, i) => {
+      const y = positions[i].middle;
+      marks.append(element("line", {
+        class: "sample-tick", x1: axis - 5, x2: axis - 2, y1: y, y2: y,
+        stroke: "#768b79", "stroke-width": 1,
+        visibility: positions[i].bottom - positions[i].top >= 4 ? "visible" : "hidden",
+        "data-start": weeks[row.first].date, "data-end": weeks[row.last].date,
+      }));
+    });
     const tickSpacing = short ? 29 : 14;
     let lastTick = -tickSpacing;
     for (let i = 0; i < length; i++) {
@@ -720,7 +728,7 @@ async function init() {
         lastTick = y;
       }
     }
-    drawBandLabels(marks, slices, rowH);
+    drawBandLabels(marks, slices, positions);
     marks.append(
       element("line", {
         id: "week-line",
@@ -743,11 +751,13 @@ async function init() {
     if (tipOwner) tipOwner.removeAttribute("aria-details");
     tipOwner = null;
     tipTerm = null;
+    tipSample = null;
     const line = get("week-line");
     if (line) line.setAttribute("visibility", "hidden");
   }
 
   function endHover() {
+    pinned = null;
     over = undefined;
     hideTip();
     highlight();
@@ -761,17 +771,19 @@ async function init() {
     }, 180);
   }
 
-  function pointWeek(event) {
+  function pointSample(event) {
     const box = chart.getBoundingClientRect();
     const x = ((event.clientX - box.left) * geometry.width) / box.width;
     if (x < geometry.axis) return false;
-    const y = Math.max(0, ((event.clientY - box.top) * geometry.height) / box.height);
-    week = Math.min(end, start + Math.floor(y / geometry.rowH));
+    const y = ((event.clientY - box.top) * geometry.height) / box.height;
+    const week = Math.max(start, Math.min(end, start + Math.floor(y / geometry.rowH)));
+    const size = windowSize;
+    sample = week <= rows[0].last ? 0 : 1 + Math.floor((week - rows[0].last - 1) / size);
     return true;
   }
 
   function locate() {
-    const y = (week - start + 0.5) * geometry.rowH;
+    const y = geometry.positions[sample].middle;
     const line = get("week-line");
     line.setAttribute("y1", y);
     line.setAttribute("y2", y);
@@ -787,25 +799,9 @@ async function init() {
     const box = tip.getBoundingClientRect();
     const anchor = point || owner.getBoundingClientRect();
     let x, y;
-    const pane = get("key-panel").getBoundingClientRect();
-    // On wide layouts the note should never obscure the readings beside the chart.
-    const chartRight =
-      pane.width &&
-      pane.left >= plot.getBoundingClientRect().right &&
-      chart.contains(owner)
-        ? Math.min(right, pane.left)
-        : right;
-    const panel = get("inspect-name").closest(".inspector");
-    const panelBounds = panel.getBoundingClientRect();
-    const noteTop =
-      getComputedStyle(panel).position === "sticky" &&
-      panelBounds.top <= top + 1 &&
-      bottom - panelBounds.bottom >= box.height + 12
-        ? Math.max(top, panelBounds.bottom)
-        : top;
     if (point) {
       x = anchor.left + 8;
-      if (x + box.width > chartRight - 5) x = anchor.left - box.width - 8;
+      if (x + box.width > right - 5) x = anchor.left - box.width - 8;
       y = anchor.top + 5;
       if (y + box.height > bottom - 5) y = anchor.top - box.height - 5;
     } else if (anchor.left - box.width - 6 >= left) {
@@ -817,19 +813,29 @@ async function init() {
       y = anchor.bottom + 6;
       if (y + box.height > bottom - 5) y = anchor.top - box.height - 6;
     }
-    tip.style.left = Math.max(left + 5, Math.min(chartRight - box.width - 5, x)) + "px";
-    tip.style.top = Math.max(noteTop + 5, Math.min(bottom - box.height - 5, y)) + "px";
+    tip.style.left = Math.max(left + 5, Math.min(right - box.width - 5, x)) + "px";
+    tip.style.top = Math.max(top + 5, Math.min(bottom - box.height - 5, y)) + "px";
   }
 
   function showTerm(id, owner, point, fromTouch = false) {
     clearTimeout(closeTimer);
     touchReference = fromTouch;
-    over = id;
-    lastInspected = id;
-    highlight();
-    locate();
-    if (tipOwner === owner && tipTerm === id && !tip.hidden) {
-      // Keep a still target for the source link while the pointer inspects nearby weeks.
+    const sameTerm = tipOwner === owner && tipTerm === id && !tip.hidden;
+    if (!sameTerm || tipSample !== sample) {
+      over = id;
+      highlight();
+      locate();
+      const bin = rows[sample];
+      const lastDay = dayISO(dayTime(weeks[bin.last].date) + 6 * utcDay);
+      const denominator = family ? "category" : group;
+      get("tip-period").textContent = formatDate(weeks[bin.first].date) + " – " + formatDate(lastDay);
+      get("tip-metric").textContent = bin.total
+        ? countLabel(bin.counts[id], "paper") + " · " + percent(bin.counts[id], bin.total) + " of " + denominator + " mentions"
+        : "No " + denominator + " mentions";
+      tipSample = sample;
+    }
+    if (sameTerm) {
+      // Keep a still target for the source link while the pointer inspects nearby periods.
       if (point) {
         const rect = tip.getBoundingClientRect();
         if (
@@ -870,12 +876,20 @@ async function init() {
       event.pointerType === "touch" || (event.detail > 0 && downPointer === "touch");
     downPointer = null;
     if (pinned === null && fromTouch) {
-      lastInspected = null;
       endHover();
     } else showTerm(id, owner, null, fromTouch);
   }
 
   function listenToKey(owner, id) {
+    owner.addEventListener("keydown", (event) => {
+      const step = {ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1}[event.key];
+      if (!step && event.key !== "Home" && event.key !== "End") return;
+      event.preventDefault();
+      if (event.key === "Home") sample = 0;
+      else if (event.key === "End") sample = rows.length - 1;
+      else sample = Math.max(0, Math.min(rows.length - 1, sample + step));
+      showTerm(id, owner);
+    });
     owner.addEventListener("pointerdown", (event) => {
       downPointer = event.pointerType;
     });
@@ -896,7 +910,7 @@ async function init() {
 
   chart.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
-    if (!pointWeek(event)) {
+    if (!pointSample(event)) {
       endHover();
       return;
     }
@@ -908,7 +922,6 @@ async function init() {
       });
     else {
       over = null;
-      lastInspected = null;
       hideTip();
       highlight();
       locate();
@@ -934,22 +947,18 @@ async function init() {
       event.pointerType === "touch" || (downPointer === "touch" && event.detail > 0);
     downPointer = null;
     const path = event.target.closest(".band");
-    if (path?.dataset.link || !pointWeek(event)) return;
+    if (path?.dataset.link || !pointSample(event)) return;
     if (!path) {
       over = null;
       pinned = null;
-      lastInspected = null;
       hideTip();
       highlight();
       locate();
       return;
     }
     const id = Number(path.dataset.term);
-    pinned = pinned === id ? null : id;
-    if (fromTouch && pinned === null) {
-      lastInspected = null;
-      endHover();
-    } else showTerm(id, path, { left: event.clientX, top: event.clientY }, fromTouch);
+    pinned = id;
+    showTerm(id, path, { left: event.clientX, top: event.clientY }, fromTouch);
   });
 
   document.addEventListener("pointerdown", (event) => {
@@ -968,8 +977,7 @@ async function init() {
     }
     endHover();
   });
-  // A sticky inspector can change height after a tap and trigger scroll anchoring.
-  // Dismiss a touch note on a real swipe, not that synthetic scroll event.
+  // Dismiss touch notes when the reader swipes the chart.
   document.addEventListener(
     "touchmove",
     () => {
@@ -993,11 +1001,6 @@ async function init() {
     { capture: true, passive: true },
   );
 
-  slider.addEventListener("input", () => {
-    week = Number(slider.value);
-    inspect();
-    locate();
-  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (applySettings()) syncSettings();
@@ -1029,8 +1032,19 @@ async function init() {
     plot.focus({ preventScroll: true });
   });
 
-  calculate();
-  buildKeys();
+  readQuery();
+  selectFamily(new URLSearchParams(location.search).get("family"));
+  familyFilter.addEventListener("change", () => {
+    selectFamily(familyFilter.value);
+    // A stale term hash would re-open the previous category on refresh.
+    if (location.hash.startsWith("#term-") && !keys.some(key => "#" + key.id === location.hash)) {
+      const url = new URL(location.href);
+      url.hash = "";
+      history.replaceState(history.state, "", url);
+    }
+    updateLinks();
+    draw();
+  });
   [startInput, endInput].forEach((input) => {
     input.min = firstDate;
     input.max = lastDate;
@@ -1045,35 +1059,34 @@ async function init() {
   function followAtlasLink() {
     if (location.hash === "#method") methodNotes.open = true;
     if (!location.hash.startsWith("#term-")) return;
+    const id = location.hash.slice("#term-".length);
+    if (family && allIds.includes(id) && !family.terms.includes(id)) {
+      selectFamily(families.find(item => item.terms.includes(id)).id);
+      updateLinks();
+      draw();
+    }
     const index = keys.findIndex(key => "#" + key.id === location.hash);
-    if (index < 0) return;
-    // A link to a sparse series opens its latest observed week in the current range.
-    for (let i = end; i >= start; i--) {
-      if (weeks[i].c[index] > 0) {
-        week = i;
+    if (index < 0) {
+      // Keep links to the original combined atlas pointing at their actual series.
+      const other = view === "methods" ? "representations" : "methods";
+      if (atlasTaxonomy[other].some(id => location.hash === "#term-" + id)) {
+        const path = other === "methods" ? "index.html" : "representations.html";
+        const url = new URL(path, location.href);
+        url.search = location.search;
+        url.searchParams.delete("family");
+        url.hash = location.hash;
+        location.replace(url);
+      }
+      return;
+    }
+    for (let i = rows.length - 1; i >= 0; i--) {
+      if (rows[i].counts[index]) {
+        sample = i;
         break;
       }
     }
     pinned = index;
-    over = undefined;
-    highlight();
-    keys[index].scrollIntoView({block: "center", inline: "nearest"});
-    // In a side-by-side layout, bring the actual observation into view with its key.
-    if (get("key-panel").getBoundingClientRect().left >= plot.getBoundingClientRect().right) {
-      locate();
-      const row = get("week-line").getBoundingClientRect().top;
-      const inset = 12;
-      if (row < inset) window.scrollBy(0, row - inset);
-      else if (row > innerHeight - inset) window.scrollBy(0, row - innerHeight + inset);
-      // An open sources panel lets the sidebar scroll past the top of the viewport.
-      const inspectorTop = get("inspect-name").closest(".inspector").getBoundingClientRect().top;
-      if (inspectorTop < inset) {
-        const lowest = Math.max(keys[index].getBoundingClientRect().bottom,
-          get("week-line").getBoundingClientRect().top);
-        const available = Math.max(0, innerHeight - inset - lowest);
-        window.scrollBy(0, -Math.min(inset - inspectorTop, available));
-      }
-    }
+    keys[index].scrollIntoView({block: "nearest", inline: "nearest"});
     keys[index].focus({preventScroll: true});
     showTerm(index, keys[index]);
   }

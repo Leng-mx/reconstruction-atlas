@@ -53,11 +53,13 @@ jobs:
         run: |
           site="$RUNNER_TEMP/atlas-site"
           mkdir -- "$site"
-          git archive HEAD -- index.html style.css atlas.js 3dgs.html README.md assets \
+          git archive HEAD -- index.html representations.html relationships.html style.css atlas.js 3dgs.html README.md assets \
             data/weeks.json data/method.md data/build_weeks.py data/update_weeks.py \
             data/snapshot-sha256.txt \
             | tar -xf - -C "$site"
           test -s "$site/index.html"
+          test -s "$site/representations.html"
+          test -s "$site/relationships.html"
           test -s "$site/data/weeks.json"
 
       - name: Upload GitHub Pages artifact

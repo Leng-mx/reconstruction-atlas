@@ -1,0 +1,246 @@
+.relation-sheet {
+  margin-block: 15px 10px;
+  overflow: hidden;
+  border: 1px solid var(--rim);
+  border-radius: 5px;
+  background: var(--white);
+  box-shadow: var(--sheet-shadow);
+}
+.relation-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 16px clamp(12px, 1.9vw, 28px) 15px;
+}
+.relation-head h2 {
+  margin: 0;
+  font: 400 clamp(1.72rem, 2.7vw, 2.8rem)/1.08 var(--serif);
+  color: var(--ink);
+}
+.relation-head h2 i {
+  color: #80917e;
+  font-size: .76em;
+}
+.relation-head p {
+  margin: 4px 0 0;
+  font-size: .82rem;
+  color: var(--muted);
+}
+.relation-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  padding-bottom: 3px;
+  font-size: .77rem;
+  color: var(--muted);
+}
+.relation-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.relation-symbol {
+  --tint: var(--term-color, #789686);
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid color-mix(in srgb, var(--tint), #223c30 48%);
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: inset 0 1px 1px #ffffff80, 0 1px 1px #253d3024;
+}
+.relation-symbol.input {
+  border-radius: 3px;
+  border: 2px solid color-mix(in srgb, var(--tint), #223c30 40%);
+  background: transparent;
+  box-shadow: none;
+}
+.relation-key .relation-symbol { width: 12px; height: 12px; }
+#relation-matrix {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: var(--ink);
+}
+#relation-matrix th { font-weight: 550; }
+#relation-matrix thead {
+  background: #f0f2e9;
+}
+#relation-matrix thead th {
+  padding: 6px 3px 8px;
+  border-bottom: 1px solid #becaba;
+  line-height: 1.21;
+  font-size: .86rem;
+}
+#relation-matrix thead .method-axis,
+#relation-matrix tbody th {
+  width: clamp(155px, 20vw, 305px);
+  padding-inline: clamp(12px, 1.9vw, 28px) 6px;
+  text-align: left;
+}
+#relation-matrix thead .method-axis {
+  vertical-align: bottom;
+}
+#relation-matrix thead .representation-family {
+  padding-block: 8px 6px;
+  border-block: 1px solid #c8d1c2;
+  border-inline-start: 1px solid #d7ded1;
+  color: #556659;
+  font-size: .74rem;
+  font-weight: 450;
+}
+#relation-matrix thead tr:last-child th {
+  border-left: 1px solid #dce2d6;
+}
+#relation-matrix th a {
+  color: inherit;
+  text-decoration: none;
+}
+#relation-matrix th a:hover { text-decoration: underline; }
+#relation-matrix tbody tr {
+  height: clamp(49px, 6.8vh, 64px);
+  border-top: 1px solid #e1e6dc;
+}
+#relation-matrix tbody tr.family-start { border-top-color: #bfcab9; }
+#relation-matrix tbody th {
+  font-size: .91rem;
+  line-height: 1.26;
+}
+.method-family {
+  display: block;
+  color: #57675c;
+  font: 450 .67rem/1.5 var(--sans);
+}
+#relation-matrix td {
+  position: relative;
+  padding: 0;
+  text-align: center;
+  border-left: 1px solid #e5e9e0;
+}
+#relation-matrix td:empty::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  margin: -1px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #bcc7b5;
+}
+.relation-link {
+  display: inline-flex;
+  min-width: 40px;
+  min-height: 40px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.relation-link:focus-visible {
+  outline-offset: -1px;
+}
+.relation-link .cell-name {
+  display: none;
+}
+#relation-matrix .is-row,
+#relation-matrix th.is-column {
+  background: #eef3e9;
+}
+.relation-link.is-active {
+  background: #e3ebdb;
+  box-shadow: inset 0 0 0 1px #acbfa8;
+}
+.relation-notes { margin-block: 9px 18px; }
+.relation-notes summary {
+  width: fit-content;
+  padding-block: 4px;
+  cursor: pointer;
+  color: #35513f;
+  font: 540 .84rem/1.4 var(--sans);
+}
+.relation-notes p {
+  max-width: 86ch;
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: .84rem;
+}
+#relation-card {
+  z-index: 8;
+  position: fixed;
+  width: min(310px, calc(100vw - 20px));
+  padding: 11px 13px;
+  border: 1px solid #aab7a8;
+  border-radius: 5px;
+  background: #fffef9;
+  box-shadow: 0 3px 14px #304c3929;
+}
+.relation-card-head {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+}
+#relation-pair { font: 400 1.35rem/1.14 var(--serif); color: var(--ink); }
+#dismiss-relation {
+  padding: 0;
+  min-width: 26px;
+  min-height: 26px;
+  border: 0;
+  background: transparent;
+  font-size: 1.25rem;
+}
+#relation-note { margin: 4px 0 6px; font-size: .83rem; }
+#relation-source { font-size: .83rem; color: #315943; }
+#relation-citation { display: block; font-size: .72rem; color: var(--muted); }
+@media (max-width: 760px) {
+  .relation-sheet { margin-block-start: 8px; }
+  .relation-head { padding: 11px 11px 9px; gap: 6px; }
+  .relation-head h2 { font-size: 1.72rem; }
+  .relation-head p { font-size: .75rem; }
+  .relation-key { font-size: .73rem; padding: 0; }
+  #relation-matrix, #relation-matrix tbody { display: block; }
+  #relation-matrix thead {
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #relation-matrix tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 5px;
+    align-items: center;
+    height: auto;
+    padding: 5px 10px 6px;
+  }
+  #relation-matrix tbody th {
+    width: 100%;
+    padding: 0;
+    font-size: .9rem;
+  }
+  .method-family { font-size: .64rem; line-height: 1.35; }
+  #relation-matrix td { display: block; border: 0; }
+  #relation-matrix td:empty { display: none; }
+  .relation-link {
+    min-width: 0;
+    min-height: 28px;
+    gap: 5px;
+    padding: 3px 6px;
+    color: var(--ink);
+    font-size: .76rem;
+    border: 1px solid #cbd5c5;
+    background: #f7f8f0;
+  }
+  .relation-link .cell-name { display: inline; }
+  .relation-link .relation-symbol { width: 10px; height: 10px; }
+  .relation-link.is-active { box-shadow: none; border-color: #708a72; }
+}
+@media (forced-colors: active) {
+  .relation-symbol.output { background: CanvasText; }
+  .relation-symbol.input { background: Canvas; border-color: CanvasText; }
+}

@@ -1,14 +1,14 @@
 # Reconstruction Atlas
 
-A weekly history of 3D and 4D reconstruction terminology in the arXiv research literature. [Open the atlas](https://leng-mx.github.io/reconstruction-atlas/)
+The atlas tracks reconstruction methods and scene representations in the arXiv literature. Explore how their vocabulary changes over time, or open the relationship map to see which representations a published method reads or produces. [Methods](https://leng-mx.github.io/reconstruction-atlas/) · [Representations](https://leng-mx.github.io/reconstruction-atlas/representations.html) · [Relationships](https://leng-mx.github.io/reconstruction-atlas/relationships.html)
 
-The default view starts in 2016 and pools mentions over 13 weeks. Use From, To and Weeks to adjust the chart. On phones, tap the calendar beside the logo. Ranges up to 11 years share a fixed plot height. Longer ranges extend at the year spacing reached at the threshold. Change the threshold in **Chart scale & sources** below the chart. Hover or tap a term for its definition and source. The week panel shows paper counts, weekly share and the selected window’s share. [Corpus and matching rules](data/method.md) · [Weekly observations](data/weeks.json)
+The two trend pages open in 2016. Each point pools **13 consecutive weeks**, giving about four or five points per year. Set **Weeks** to 1 for weekly observations. **All categories** filters within the current page. Hover or tap a band for its period, paper count, share and source. With a term focused in the colour key, use the arrow keys to move between periods. [Corpus and counting rules](data/method.md) · [Weekly observations](data/weeks.json)
 
-[![Reconstruction terms by week, with term references on hover and weekly figures in the side panel.](assets/atlas-preview.png)](https://leng-mx.github.io/reconstruction-atlas/)
+[![Method mentions since 2016. Colour bands show method families and the key runs below the chart.](assets/atlas-preview.png)](https://leng-mx.github.io/reconstruction-atlas/)
 
 A scheduled GitHub Actions run refreshes the archive on Mondays at 10:23 UTC (18:23 in Shanghai) and publishes it to Pages. [Weekly run history](https://github.com/Leng-mx/reconstruction-atlas/actions/workflows/weekly.yml)
 
-Codex checks official conference listings and GitHub star counts each Monday at 11:05 UTC. The December 7, 14, 21 and 28, 2026 reviews also check earlier editions for overlooked papers. Select **3DGS** to open the linked conference timeline. It indexes 1,513 papers and accepted presentations across 19 venues in 2023–2027. Select a paper title to visit its source. [Open the paper timeline](https://leng-mx.github.io/reconstruction-atlas/3dgs.html)
+Codex checks official conference listings and GitHub star counts each Monday at 11:05 UTC. The December 7, 14, 21 and 28, 2026 reviews also check earlier editions for overlooked papers. Select **3DGS** on the Representations page to open the linked conference timeline. It indexes 1,513 papers and accepted presentations across 19 venues in 2023–2027. Select a paper title to visit its source. [Open the paper timeline](https://leng-mx.github.io/reconstruction-atlas/3dgs.html)
 
 The chart design draws on Xiang Chen’s *The LLM Application Histomap*. Instrument Serif and Inter are distributed under the SIL Open Font License. [Design reference](https://xiangchen-dvi.github.io/llm-application-trend/) · [Instrument Serif license](assets/fonts/Instrument-Serif-LICENSE.txt) · [Inter license](assets/fonts/Inter-LICENSE.txt)
 
