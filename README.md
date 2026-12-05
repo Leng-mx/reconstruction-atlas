@@ -8,7 +8,7 @@ The default view starts in 2016 and pools mentions over 13 weeks. Use From, To a
 
 A scheduled GitHub Actions run refreshes the archive on Mondays at 10:23 UTC (18:23 in Shanghai) and publishes it to Pages. [Weekly run history](https://github.com/Leng-mx/reconstruction-atlas/actions/workflows/weekly.yml)
 
-Codex checks official conference listings and GitHub star counts each Monday at 11:05 UTC. Select **3DGS** to open the linked conference timeline. It indexes 1,513 papers and accepted presentations across 19 venues in 2023–2027. Select a paper title to visit its source. [Open the paper timeline](https://leng-mx.github.io/reconstruction-atlas/3dgs.html)
+Codex checks official conference listings and GitHub star counts each Monday at 11:05 UTC. The December 7, 14, 21 and 28, 2026 reviews also check earlier editions for overlooked papers. Select **3DGS** to open the linked conference timeline. It indexes 1,513 papers and accepted presentations across 19 venues in 2023–2027. Select a paper title to visit its source. [Open the paper timeline](https://leng-mx.github.io/reconstruction-atlas/3dgs.html)
 
 The chart design draws on Xiang Chen’s *The LLM Application Histomap*. Instrument Serif and Inter are distributed under the SIL Open Font License. [Design reference](https://xiangchen-dvi.github.io/llm-application-trend/) · [Instrument Serif license](assets/fonts/Instrument-Serif-LICENSE.txt) · [Inter license](assets/fonts/Inter-LICENSE.txt)
 

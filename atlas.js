@@ -255,6 +255,7 @@ async function init() {
   const paths = [];
   const labels = [];
   const keys = [];
+  const meterFills = [];
 
   function calculate() {
     const trailing = Math.min(Number(windowSize), weeks.length);
@@ -283,6 +284,22 @@ async function init() {
     inspect();
   }
 
+  let previousLegendRow;
+  function updateLegend() {
+    const row = rows[week];
+    if (row === previousLegendRow) return;
+    previousLegendRow = row;
+    const label = windowSize === "1" ? "Weekly share" : windowSize + "-week share";
+    get("legend-metric").textContent = row.total ? label : "No mentions";
+    meterFills.forEach((fill, j) => {
+      fill.parentElement.hidden = !row.total;
+      const share = row.total ? 100 * row.counts[j] / row.total : 0;
+      fill.style.width = share + "%";
+      keys[j].setAttribute("aria-description",
+        row.total ? label + ", " + percent(row.counts[j], row.total) : "No mentions in this window");
+    });
+  }
+
   let previousReading = "";
   function inspect() {
     // Leave the last reading available when the pointer moves into the sidebar.
@@ -290,6 +307,7 @@ async function init() {
     const reading = [week, active, windowSize].join("/");
     if (reading === previousReading) return;
     previousReading = reading;
+    updateLegend();
 
     const record = weeks[week];
     const date = formatDate(record.date);
@@ -345,7 +363,10 @@ async function init() {
       }
       const chip = document.createElement("span");
       chip.className = "swatch";
-      item.append(chip, document.createTextNode(displayName(term)));
+      const name = document.createElement("span");
+      name.className = "term-name";
+      name.textContent = displayName(term);
+      item.append(chip, name);
       if (goesToPapers) {
         const icon = element("svg", {
           class: "term-link",
@@ -365,7 +386,15 @@ async function init() {
         const info = document.createElement("button");
         info.type = "button";
         info.className = "term-info";
-        info.textContent = "ⓘ";
+        const infoIcon = element("svg", {
+          width: 16, height: 16, viewBox: "0 0 16 16", fill: "none",
+          stroke: "currentColor", "stroke-width": 1.3, "aria-hidden": "true",
+        });
+        infoIcon.append(
+          element("circle", { cx: 8, cy: 8, r: 6.25 }),
+          element("path", { d: "M8 7.2v4m0-6.5v.3", "stroke-linecap": "round" }),
+        );
+        info.append(infoIcon);
         info.setAttribute("aria-label", "About " + term.name);
         info.addEventListener("click", (event) => toggleTerm(j, info, event));
         listenToKey(info, j);
@@ -374,6 +403,13 @@ async function init() {
       } else {
         get("terms").append(item);
       }
+      const meter = document.createElement("span");
+      meter.className = "term-meter";
+      meter.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("i");
+      meter.append(fill);
+      item.append(meter);
+      meterFills.push(fill);
       listenToKey(item, j);
       keys.push(item);
     });
@@ -486,6 +522,7 @@ async function init() {
   function drawBandLabels(marks, slices, rowH) {
     labels.length = 0;
     const occupied = [];
+    const sizes = canvas.clientWidth >= 650 ? [15, 14, 13, 12, 11] : [13, 12, 11, 10];
     terms.forEach((term, j) => {
       const name = displayName(term);
       const label = element(
@@ -501,7 +538,7 @@ async function init() {
         name,
       );
       marks.append(label);
-      for (const size of [12, 11, 10]) {
+      for (const size of sizes) {
         label.setAttribute("font-size", size);
         const textWidth =
           label.getComputedTextLength() || name.length * size * 0.63;
@@ -994,6 +1031,8 @@ async function init() {
       }
     }
     pinned = index;
+    over = undefined;
+    highlight();
     keys[index].scrollIntoView({block: "center", inline: "nearest"});
     // In a side-by-side layout, bring the actual observation into view with its key.
     if (get("key-panel").getBoundingClientRect().left >= plot.getBoundingClientRect().right) {
@@ -1002,6 +1041,14 @@ async function init() {
       const inset = 12;
       if (row < inset) window.scrollBy(0, row - inset);
       else if (row > innerHeight - inset) window.scrollBy(0, row - innerHeight + inset);
+      // An open sources panel lets the sidebar scroll past the top of the viewport.
+      const inspectorTop = get("inspect-name").closest(".inspector").getBoundingClientRect().top;
+      if (inspectorTop < inset) {
+        const lowest = Math.max(keys[index].getBoundingClientRect().bottom,
+          get("week-line").getBoundingClientRect().top);
+        const available = Math.max(0, innerHeight - inset - lowest);
+        window.scrollBy(0, -Math.min(inset - inspectorTop, available));
+      }
     }
     keys[index].focus({preventScroll: true});
     showTerm(index, keys[index]);

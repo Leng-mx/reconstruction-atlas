@@ -10,9 +10,9 @@
     />
     <title>3D &amp; 4D Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=scale-1" />
+    <link rel="stylesheet" href="style.css?v=type-1" />
     <script defer src="assets/term-sources.js?v=mllm-1"></script>
-    <script defer src="atlas.js?v=scale-1"></script>
+    <script defer src="atlas.js?v=type-1"></script>
   </head>
   <body>
     <a class="skip" href="#atlas">Skip to chart</a>
@@ -21,7 +21,7 @@
         <header class="mast">
           <h1 id="atlas-title">
             <a class="brand" href="#top">
-              <img src="assets/mark.svg" alt="" width="36" height="36" />
+              <img src="assets/mark.svg" alt="" width="44" height="44" />
               <span>Reconstruction <em>Atlas</em></span>
               <span class="sr">of 3D and 4D research terminology</span>
             </a>
@@ -87,8 +87,8 @@
             </div>
             <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/atlas-bands.png?v=scale-1" aria-label="Open the full-size chart of weekly term shares">
-                <img src="assets/atlas-bands.png?v=scale-1" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="1000" height="631" />
+              <a href="assets/atlas-bands.png?v=type-1" aria-label="Open the full-size chart of weekly term shares">
+                <img src="assets/atlas-bands.png?v=type-1" alt="Reconstruction terminology since 2016, shown in 13-week bands" width="1000" height="626" />
               </a>
               <a class="fallback-papers" href="3dgs.html">3DGS paper timeline ↗</a>
             </div>
@@ -146,6 +146,7 @@
               <div class="term-directory">
                 <div class="key-title">
                   <h3 id="key-title">Terms</h3>
+                  <span id="legend-metric"></span>
                 </div>
                 <div class="terms" id="terms"></div>
               </div>
@@ -166,25 +167,27 @@
               <p id="scale-hint">Longer ranges keep the year spacing reached at this threshold.</p>
               <p id="size-error" class="settings-error" role="alert" hidden></p>
             </form>
-            <p id="paper-count"></p>
-            <p id="sample">Papers are grouped by the UTC week of their first arXiv submission.</p>
-            <p>
-              Each paper counts once per matching term. Agentic inverse graphics
-              also includes experiments verified in the full text. The smoothing
-              window ends at the selected week.
-            </p>
-            <div class="method-links">
-              <a
-                href="https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/method.md"
-                >Corpus and vocabulary rules</a
-              >
-              <a href="data/weeks.json">Weekly data</a>
-              <a href="https://info.arxiv.org/help/bulk_data.html"
-                >arXiv metadata</a
-              >
-              <a href="https://xiangchen-dvi.github.io/llm-application-trend/"
-                >Design reference</a
-              >
+            <div class="source-notes">
+              <p id="paper-count"></p>
+              <p id="sample">Papers are grouped by the UTC week of their first arXiv submission.</p>
+              <p>
+                Each paper counts once per matching term. Agentic inverse graphics
+                also includes experiments verified in the full text. The smoothing
+                window ends at the selected week.
+              </p>
+              <div class="method-links">
+                <a
+                  href="https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/method.md"
+                  >Corpus and vocabulary rules</a
+                >
+                <a href="data/weeks.json">Weekly data</a>
+                <a href="https://info.arxiv.org/help/bulk_data.html"
+                  >arXiv metadata</a
+                >
+                <a href="https://xiangchen-dvi.github.io/llm-application-trend/"
+                  >Design reference</a
+                >
+              </div>
             </div>
           </div>
         </details>
