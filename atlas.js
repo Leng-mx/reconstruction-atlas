@@ -199,6 +199,15 @@ function setChartMode(interactive) {
 async function loadArchive() {
   const timeout = 8000;
   const dataUrl = "data/weeks.json?v=taxonomy-2";
+  // Reuse the same weekly snapshot while a reader moves between trends and the map.
+  const cacheKey = "reconstruction-atlas:" + new URL(dataUrl, location.href).href;
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+    const age = Date.now() - cached?.loaded;
+    if (age >= 0 && age < 5 * 60 * 1000 && cached.archive?.weeks?.length && cached.archive?.terms?.length) {
+      return cached.archive;
+    }
+  } catch { /* Storage can be unavailable in private browsing. */ }
   let timer;
   const abort = typeof AbortController === "function" ? new AbortController() : null;
   const archive = typeof fetch === "function"
@@ -220,12 +229,18 @@ async function loadArchive() {
         request.send();
       });
   try {
-    return await Promise.race([archive, new Promise((_, reject) => {
+    const result = await Promise.race([archive, new Promise((_, reject) => {
       timer = setTimeout(() => {
         reject(new Error("Weekly records timed out"));
         if (abort) abort.abort();
       }, timeout);
     })]);
+    if (result.weeks?.length && result.terms?.length) {
+      try {
+        sessionStorage.setItem(cacheKey, JSON.stringify({loaded: Date.now(), archive: result}));
+      } catch { /* The loaded data still works when storage is full or disabled. */ }
+    }
+    return result;
   } finally {
     clearTimeout(timer);
   }
