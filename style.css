@@ -609,7 +609,8 @@ summary:focus-visible,
   font-size: 0.875rem;
   line-height: 1.42;
 }
-#tip-source {
+.tip-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
+.tip-links a {
   display: inline-block;
   max-width: 100%;
   color: #345f4b;
@@ -617,7 +618,7 @@ summary:focus-visible,
   line-height: 1.45;
   text-underline-offset: 2px;
 }
-#tip-source:hover {
+.tip-links a:hover {
   color: var(--ink);
 }
 .method {
@@ -710,7 +711,7 @@ summary:focus-visible,
   z-index: 10;
 }
 #tip[hidden],
-#tip-source[hidden],
+#tip .tip-links a[hidden],
 [hidden] {
   display: none;
 }

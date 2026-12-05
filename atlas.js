@@ -911,7 +911,14 @@ async function init() {
       source.href = url;
       source.textContent = ref ? ref.citation : "First mention in this archive";
     } else source.removeAttribute("href");
-    // Keep the citation next in keyboard order after its trigger.
+    const connections = get("tip-connections");
+    connections.hidden = view !== "representations" && term.id !== "depth";
+    if (connections.hidden) connections.removeAttribute("href");
+    else {
+      connections.href = "relationships.html#rep-" + term.id;
+      connections.textContent = term.id === "depth" ? "Depth map connections" : "See connections";
+    }
+    // Keep the links next in keyboard order after their trigger.
     (chart.contains(owner) ? plot : owner).after(tip);
     owner.setAttribute("aria-details", "tip");
     tip.hidden = false;

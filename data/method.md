@@ -38,7 +38,7 @@ The chart groups describe each term’s role. The archive’s older `family` fie
 
 Scene flow describes the 3D motion of scene points. The representation chart groups NeRF and Gaussian splatting by the scene models they encode. The mesh and voxel series include meshing and voxelization vocabulary. [Three-Dimensional Scene Flow](https://publications.ri.cmu.edu/three-dimensional-scene-flow-2) · [NeRF](https://www.matthewtancik.com/nerf) · [3D Gaussian Splatting](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/)
 
-The relationship map links each representation to a method or system described in a particular paper. For example, DynamicFusion uses depth observations to update a canonical TSDF. A depth map is a specific data representation on the map. Its trend link opens the broader Depth & RGB-D series. Weekly aggregates count vocabulary mentions and do not establish method–representation relationships. [DynamicFusion](https://openaccess.thecvf.com/content_cvpr_2015/papers/Newcombe_DynamicFusion_Reconstruction_and_2015_CVPR_paper.pdf)
+The relationship map groups techniques by how they reconstruct a scene. For example, volumetric depth fusion integrates observations into a distance volume, and the same principle can be used for rigid and deforming surfaces. Each line describes a documented use of its representation. The papers behind it are listed together. A method can combine several techniques. Links to trends open the corresponding vocabulary series, including the broader Depth & RGB-D series for depth maps. [DynamicFusion](https://openaccess.thecvf.com/content_cvpr_2015/papers/Newcombe_DynamicFusion_Reconstruction_and_2015_CVPR_paper.pdf)
 
 ## Sources and reproduction
 

@@ -45,7 +45,7 @@
 #relation-graph {
   position: relative;
   grid-template-rows: minmax(0, 1fr);
-  height: clamp(660px, 75vh, 790px);
+  height: clamp(525px, 65vh, 670px);
   margin-inline: var(--indent);
 }
 .node-column {
@@ -103,6 +103,7 @@
 }
 .method-column .port { left: 100%; background: color-mix(in srgb, var(--term-color, #749283) 44%, var(--white)); }
 .representation-column .port { left: 0; background: var(--term-color, #7f9e8e); }
+.relation-node:focus-visible { outline-offset: -1px; }
 .relation-node:focus-visible,
 .relation-node.is-active {
   color: #173b2c;
@@ -148,7 +149,7 @@
   color: #52665a;
   font-size: .77rem;
 }
-.relation-notes { margin-block: 9px 18px; }
+.relation-notes { margin-block: 10px 18px; color: var(--ink); }
 .relation-notes summary {
   width: fit-content;
   padding-block: 4px;
@@ -156,11 +157,34 @@
   color: #35513f;
   font: 540 .84rem/1.4 var(--sans);
 }
-.relation-notes p { max-width: 86ch; margin: 6px 0; color: var(--muted); font-size: .84rem; }
+.relation-notes > p { max-width: 76ch; margin: 6px 0 14px; color: var(--muted); font-size: .84rem; }
+.source-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 13px; }
+.source-index > section {
+  align-self: start;
+  border: 1px solid var(--rim);
+  border-radius: 4px;
+  background: var(--white);
+  padding: 14px 16px;
+}
+.source-index section { scroll-margin-block-start: 12px; }
+.source-index h3 { margin: 0 0 6px; font: 400 1.65rem/1.12 var(--serif); }
+.source-index h4 { margin: 12px 0 4px; border-top: 1px solid #dce2d5; padding-top: 9px; font-size: .94rem; }
+.source-variant h4 small { margin-inline-start: .4em; color: var(--muted); font-weight: 400; }
+.source-index p, .source-papers { font-size: .83rem; line-height: 1.4; }
+.source-index p { margin: 4px 0; }
+.source-papers { list-style: none; padding: 0; margin: 0; }
+.source-papers li { padding-block: 5px; }
+.source-papers a, .method-trends a { color: #295a45; text-underline-offset: .16em; }
+.source-papers small { display: block; margin-top: 2px; color: #536859; font-size: .72rem; line-height: 1.35; }
+.source-index .source-papers p { color: var(--muted); }
+.method-trends { color: #536859; }
 #relation-card {
   z-index: 8;
   position: fixed;
-  width: min(304px, calc(100vw - 18px));
+  width: min(340px, calc(100vw - 18px));
+  max-height: min(26rem, calc(100dvh - 18px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 10px 13px 12px;
   border: 1px solid #9eaf9e;
   border-top: 3px solid var(--term-color, #648674);
@@ -180,15 +204,22 @@
   color: var(--muted);
   font-size: 1.12rem;
 }
-#relation-note { margin: 4px 0 8px; font-size: .83rem; line-height: 1.4; }
-#relation-source { font-size: .83rem; color: #315943; }
-#relation-citation { display: block; margin-top: 2px; font-size: .72rem; color: var(--muted); }
-
-@media (min-width: 721px) and (max-width: 1024px) {
-  #relation-graph { min-height: 685px; }
+#relation-note { margin: 4px 0 0; font-size: .83rem; line-height: 1.4; }
+#relation-links:not(:empty) { margin-top: 9px; border-top: 1px solid #dce2d5; padding-top: 4px; }
+#relation-links .method-trends { margin: 4px 0 0; font-size: .78rem; line-height: 1.5; }
+#relation-links .source-papers li + li { border-top: 1px solid #e4e8df; }
+#relation-links .source-papers a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
+#relation-links .source-papers a:focus-visible { display: block; }
+#relation-card button, #relation-card a { touch-action: manipulation; }
+#relation-sources section:target > :first-child { text-decoration: underline; text-decoration-color: #7d9d8b; }
+
 @media (max-width: 1024px) {
-  .family-label { transform: translateY(calc(-100% - 22px)); }
+  .family-label { transform: translateY(calc(-100% - 16px)); }
 }
 @media (max-width: 720px) {
   .relation-sheet { --method-width: 32%; --representation-width: 26%; --indent: 10px; margin-block-start: 8px; }
@@ -205,7 +236,7 @@
 }
 @media (max-width: 470px) {
   .relation-sheet { --method-width: 36%; --representation-width: 27%; --indent: 7px; }
-  #relation-graph { height: 775px; }
+  #relation-graph { height: 605px; }
   .relation-node { font-size: clamp(.69rem, 3.15vw, .80rem); padding: 0 8px; }
   .method-column .relation-node { padding-left: 0; }
   .representation-column .relation-node { padding-right: 0; }

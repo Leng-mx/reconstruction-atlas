@@ -2,12 +2,15 @@
 
 const graph = document.getElementById("relation-graph");
 const card = document.getElementById("relation-card");
-const nodes = new Map(Array.from(graph.querySelectorAll(".relation-node"), node => [node.dataset.node, node]));
-const edges = graph.querySelectorAll(".relation-edge");
+const heading = document.getElementById("relation-pair");
+const note = document.getElementById("relation-note");
+const links = document.getElementById("relation-links");
+const items = Array.from(graph.querySelectorAll(".relation-node, .relation-edge"));
+const nodes = new Map(items.filter(item => item.dataset.node).map(item => [item.dataset.node, item]));
 const neighbors = new Map(Array.from(nodes.values(), node => [node, new Set([node])]));
 
-for (const edge of edges) {
-  // The evidence card supplies the hover text; the native link keeps its accessible name.
+for (const edge of graph.querySelectorAll(".relation-edge")) {
+  // Keep the SVG title in the static page and use the evidence card when enhanced.
   if (edge.hasAttribute("aria-label")) edge.querySelector("title")?.remove();
   const method = nodes.get(edge.dataset.method);
   const representation = nodes.get(edge.dataset.representation);
@@ -15,16 +18,18 @@ for (const edge of edges) {
   neighbors.get(method).add(edge).add(representation);
   neighbors.get(representation).add(edge).add(method);
 }
-
-if (typeof atlasTaxonomy !== "undefined") {
-  for (const item of neighbors.keys()) {
-    const color = atlasTaxonomy.colors[item.dataset.term || item.dataset.representation];
-    if (color) item.style.setProperty("--term-color", color);
+for (const item of items) {
+  const color = typeof atlasTaxonomy !== "undefined" &&
+    atlasTaxonomy.colors[item.dataset.representation || item.dataset.term];
+  if (color) item.style.setProperty("--term-color", color);
+  if (item.dataset.side !== "representation") {
+    item.setAttribute("aria-haspopup", "dialog");
+    item.setAttribute("aria-controls", card.id);
   }
 }
 
 let current = null;
-let touched = null;
+let pinned = null;
 let touchStart = null;
 let dismissTimer;
 let switchTimer;
@@ -40,47 +45,65 @@ function select(item) {
   current?.removeAttribute("aria-describedby");
   current = item;
   const visible = neighbors.get(item);
-  graph.classList.toggle("has-selection", Boolean(item));
-  for (const element of neighbors.keys()) {
+  for (const element of items) {
     element.classList.toggle("is-active", Boolean(visible?.has(element)));
     element.classList.toggle("is-muted", Boolean(visible && !visible.has(element)));
   }
-  card.hidden = !item?.classList.contains("relation-edge");
-  if (card.hidden) return;
 
-  const { method, representation, paper, citation, note, role } = item.dataset;
-  card.style.setProperty("--term-color", getComputedStyle(item).getPropertyValue("--term-color"));
-  card.dataset.role = role;
-  const methodName = nodes.get(method).querySelector(".node-name").textContent.trim();
-  const representationName = nodes.get(representation).querySelector(".node-name").textContent.trim();
-  document.getElementById("relation-pair").textContent =
-    methodName + (role === "input" ? " ← " : " → ") + representationName;
-  document.getElementById("relation-note").textContent = note;
-  document.getElementById("relation-citation").textContent = citation;
-  const source = document.getElementById("relation-source");
-  source.textContent = paper + " ↗";
-  source.href = item.getAttribute("href");
-  item.setAttribute("aria-describedby", "relation-note relation-citation");
+  card.hidden = !item || item.dataset.side === "representation";
+  links.replaceChildren();
+  if (card.hidden) return;
+  card.style.setProperty("--term-color", getComputedStyle(item).getPropertyValue("--term-color").trim() || "#698577");
+  const section = document.getElementById(item.getAttribute("href").slice(1));
+  if (item.dataset.side === "method") {
+    heading.textContent = item.querySelector(".node-name").textContent;
+    note.textContent = item.dataset.description;
+    const trends = section.querySelector(".method-trends");
+    if (trends) links.append(trends.cloneNode(true));
+  } else {
+    const {method, representation, role} = item.dataset;
+    const familyName = nodes.get(method).querySelector(".node-name").textContent.trim();
+    const repName = nodes.get(representation).querySelector(".node-name").textContent.trim();
+    heading.textContent = familyName + (role === "input" ? " ← " : " → ") + repName;
+    note.textContent = section.querySelector(".source-note").textContent;
+    const papers = document.createElement("ul");
+    papers.className = "source-papers";
+    for (const entry of section.querySelectorAll(".source-papers > li")) {
+      const preview = document.createElement("li");
+      preview.append(entry.querySelector("a").cloneNode(true));
+      const citation = entry.querySelector("small");
+      if (citation) preview.append(citation.cloneNode(true));
+      papers.append(preview);
+    }
+    links.append(papers);
+  }
+  card.scrollTop = 0;
+  item.setAttribute("aria-describedby", "relation-note");
 }
 
 function dismiss() {
-  touched = null;
+  pinned = null;
   select(null);
 }
 
 function placeCard(owner, pointer) {
-  const path = owner.querySelector(".wire");
-  const point = pointer || path.getPointAtLength(path.getTotalLength() / 2).matrixTransform(path.getScreenCTM());
-  const { width, height } = card.getBoundingClientRect();
+  let point = pointer;
+  if (!point) {
+    const path = owner.querySelector(".wire");
+    if (path) point = path.getPointAtLength(path.getTotalLength() / 2).matrixTransform(path.getScreenCTM());
+    else {
+      const box = owner.getBoundingClientRect();
+      point = {x: box.right, y: (box.top + box.bottom) / 2};
+    }
+  }
+  const {width, height} = card.getBoundingClientRect();
   const view = window.visualViewport;
-  const left = view?.offsetLeft || 0;
-  const top = view?.offsetTop || 0;
+  const left = view?.offsetLeft || 0, top = view?.offsetTop || 0;
   const right = left + (view?.width || document.documentElement.clientWidth);
   const bottom = top + (view?.height || document.documentElement.clientHeight);
   const gutter = 8;
-  // Keep the nearest corner within easy reach, on either side of the pointer.
   const x = point.x + width / 2 < right ? point.x - 18 : point.x - width + 18;
-  const y = point.y + height + 12 <= bottom ? point.y + 10 : point.y - height - 10;
+  const y = point.y + height + 12 <= bottom ? point.y + 8 : point.y - height - 8;
   card.style.left = Math.max(left + gutter, Math.min(x, right - width - gutter)) + "px";
   card.style.top = Math.max(top + gutter, Math.min(y, bottom - height - gutter)) + "px";
 }
@@ -96,30 +119,27 @@ function itemFrom(target) {
 }
 
 function leave(event) {
-  const next = event.relatedTarget;
-  if (next instanceof Node && (card.contains(next) || current?.contains(next))) {
+  if (event.relatedTarget instanceof Node && (card.contains(event.relatedTarget) || current?.contains(event.relatedTarget))) {
     stopTimers();
     return;
   }
+  if (pinned) return;
   clearTimeout(dismissTimer);
   dismissTimer = setTimeout(() => {
-    if (card.contains(document.activeElement)) return;
+    if (pinned || card.contains(document.activeElement)) return;
     const focused = itemFrom(document.activeElement);
-    const hold = touched || (focused?.matches(":focus-visible") && focused);
-    if (hold) show(hold);
+    if (focused?.matches(":focus-visible")) show(focused);
     else dismiss();
-  }, 180);
+  }, 240);
 }
 
-for (const item of neighbors.keys()) {
+for (const item of items) {
   item.addEventListener("pointerenter", event => {
-    if (event.pointerType === "touch") return;
-    touched = null;
-    const point = { x: event.clientX, y: event.clientY };
-    const passing = current !== item && !card.hidden;
+    if (event.pointerType === "touch" || pinned || card.contains(document.activeElement)) return;
+    const point = {x: event.clientX, y: event.clientY};
     stopTimers();
-    // Let a pointer cross a neighboring curve on its way to a paper link.
-    if (passing) switchTimer = setTimeout(() => show(item, point), 65);
+    // Allow the pointer to cross other curves on its way to the open card.
+    if (item !== current && !card.hidden) switchTimer = setTimeout(() => show(item, point), 120);
     else show(item, point);
   });
   item.addEventListener("pointerleave", event => {
@@ -128,7 +148,10 @@ for (const item of neighbors.keys()) {
       leave(event);
     }
   });
-  item.addEventListener("focus", () => show(item));
+  item.addEventListener("focus", () => {
+    if (item !== pinned) pinned = null;
+    show(item);
+  });
   item.addEventListener("blur", leave);
 }
 
@@ -138,16 +161,21 @@ document.addEventListener("pointerdown", event => {
   if (!item && !card.contains(event.target)) dismiss();
 });
 
+document.addEventListener("focusin", event => {
+  if (!graph.contains(event.target) && !card.contains(event.target)) dismiss();
+});
+
 graph.addEventListener("click", event => {
   const item = itemFrom(event.target);
   const touch = event.pointerType === "touch" || (!event.pointerType && touchStart === item && event.detail > 0);
   touchStart = null;
-  if (!item || !touch || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
-  if (touched === item) return;
-  // First touch inspects, a second touch follows the native trend or paper link.
+  if (!item || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+  if (item.dataset.side === "representation" && (!touch || pinned === item)) return;
   event.preventDefault();
-  touched = item;
-  show(item, { x: event.clientX, y: event.clientY });
+  pinned = item;
+  const keyboard = event.detail === 0;
+  show(item, keyboard ? null : {x: event.clientX, y: event.clientY});
+  if (keyboard && !card.hidden) (links.querySelector("a") || document.getElementById("dismiss-relation")).focus();
 });
 
 card.addEventListener("pointerenter", stopTimers);
@@ -158,25 +186,53 @@ card.addEventListener("focusin", stopTimers);
 card.addEventListener("focusout", leave);
 
 function closeFromCard() {
-  if (card.contains(document.activeElement)) current?.focus({ preventScroll: true });
+  if (card.contains(document.activeElement)) current?.focus({preventScroll: true});
   dismiss();
 }
 document.getElementById("dismiss-relation").addEventListener("click", closeFromCard);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && current) closeFromCard();
 });
+card.addEventListener("keydown", event => {
+  if (event.key !== "Tab") return;
+  const focusables = card.querySelectorAll("button, a[href]");
+  if (event.shiftKey && document.activeElement === focusables[0]) {
+    event.preventDefault();
+    current.focus({preventScroll: true});
+    pinned = null;
+  } else if (!event.shiftKey && document.activeElement === focusables[focusables.length - 1]) {
+    event.preventDefault();
+    const next = items[items.indexOf(current) + 1] || document.querySelector("#relation-sources summary");
+    dismiss();
+    next.focus();
+  }
+});
 function refreshCard() {
   if (card.hidden) return;
-  if (touched === current || current === document.activeElement || card.contains(document.activeElement)) {
-    placeCard(current);
-  } else {
-    dismiss();
-  }
+  if (pinned || current === document.activeElement || card.contains(document.activeElement)) placeCard(current);
+  else dismiss();
 }
-window.addEventListener("scroll", refreshCard, { passive: true });
+window.addEventListener("scroll", refreshCard, {passive: true});
 window.addEventListener("resize", refreshCard);
 
-// Browser focus or the pointer can reach a native link before the deferred script.
+function followFragment() {
+  const id = location.hash.slice(1);
+  const target = document.getElementById(id);
+  if (target?.matches('.relation-node[data-side="representation"]')) {
+    // A deep link already traces this representation. A tap can return straight to its trend.
+    pinned = matchMedia("(pointer: coarse) and (hover: none)").matches ? target : null;
+    target.focus({preventScroll: true});
+    show(target);
+  } else if (target?.closest("#relation-sources")) {
+    const index = document.getElementById("relation-sources");
+    if (!index.open) {
+      index.open = true;
+      target.scrollIntoView({block: "start"});
+    }
+  }
+}
+window.addEventListener("hashchange", followFragment);
 const initial = itemFrom(document.activeElement) || (matchMedia("(hover: hover)").matches &&
   graph.querySelector(".relation-node:hover, .relation-edge:hover"));
 if (initial) show(initial);
+followFragment();
