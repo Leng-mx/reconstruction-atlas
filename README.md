@@ -8,7 +8,7 @@ The default view starts in 2016 and pools mentions over 13 weeks. Use From and T
 
 A scheduled GitHub Actions run refreshes the archive on Mondays at 10:23 UTC (18:23 in Shanghai) and publishes it to Pages. [Weekly run history](https://github.com/Leng-mx/reconstruction-atlas/actions/workflows/weekly.yml)
 
-Codex checks official conference listings and GitHub star counts each Monday at 11:05 UTC. Select **3DGS** to open the linked conference timeline. It indexes 1,516 papers and accepted presentations across 19 venues in 2023–2027. Select a paper title to visit its source. [Open the paper timeline](https://leng-mx.github.io/reconstruction-atlas/3dgs.html)
+Codex checks official conference listings and GitHub star counts each Monday at 11:05 UTC. Select **3DGS** to open the linked conference timeline. It indexes 1,513 papers and accepted presentations across 19 venues in 2023–2027. Select a paper title to visit its source. [Open the paper timeline](https://leng-mx.github.io/reconstruction-atlas/3dgs.html)
 
 The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Application Histomap*. Instrument Serif and Inter are distributed under the SIL Open Font License. [Design reference](https://xiangchen-dvi.github.io/llm-application-trend/) · [Instrument Serif license](assets/fonts/Instrument-Serif-LICENSE.txt) · [Inter license](assets/fonts/Inter-LICENSE.txt)
 
@@ -19,7 +19,7 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 
 <!-- BEGIN TIMELINE PAPERS -->
 
-**1,516 papers and accepted presentations across 19 venues in 2023–2027 (2026-12-05).**
+**1,513 papers and accepted presentations across 19 venues in 2023–2027 (2026-12-05).**
 
 <details><summary>2023 · 1 paper</summary>
 
@@ -858,9 +858,9 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 
 </details>
 
-<details><summary>2026 · 692 papers</summary>
+<details><summary>2026 · 689 papers</summary>
 
-#### Per-scene optimization (409)
+#### Per-scene optimization (406)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
@@ -926,7 +926,7 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 | ACM MM | [SalientGS: Unified SfM-to-3DGS with Importance-Guided MCMC Gaussian Allocation](<https://doi.org/10.1145/3767308.3834975>) | [Code](https://github.com/Six-Bit-TX/SalientGS) | 25 |
 | ACM MM | [SandSim: Curve-Guided Gaussian Splatting for Reconstructing Sand Painting Processes](<https://doi.org/10.1145/3767308.3835956>) | — | — |
 | ACM MM | [SpeedyGS: Content-Aware 3D Gaussian Splatting Compression via Two-Stage Optimization](<https://doi.org/10.1145/3767308.3836068>) | — | — |
-| ACM MM · [Official program](<https://2026.acmmm.org/site/ACMMM2026_Full_Programme.pdf#page=71>) | [STDR: Spatio-Temporal Decoupling for Real-Time Dynamic Scene Rendering](<https://arxiv.org/abs/2505.22400>) | — | — |
+| ACM MM | [STDR: Spatio-Temporal Decoupling for Real-Time Dynamic Scene Rendering](<https://doi.org/10.1145/3767308.3836162>) | — | — |
 | ACM MM | [Structure-Spreading Gaussian Splatting for Sparse Aerial Novel View Synthesis](<https://doi.org/10.1145/3767308.3836292>) | — | — |
 | ACM MM | [ThermalGaussian-X: RGB and Thermal Alignment via 3D Gaussian Splatting](<https://doi.org/10.1145/3767308.3835431>) | — | — |
 | ACM MM | [TR-GS: High-Fidelity Sparse-View CT Volumetric Rendering via t-Distribution Gaussian Splatting and Ray-Confidence Modeling](<https://doi.org/10.1145/3767308.3835527>) | [Code](https://github.com/zd-X/TR-GS) | 4 |
@@ -1149,7 +1149,6 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 | ICRA | [Frequency-Guided 3D Gaussian Splatting for Challenging Low-Light View Synthesis](<https://doi.org/10.1109/icra57385.2026.11696959>) | — | — |
 | ICRA | [GARO: Geometry-Aware Redundancy Optimization for Real-Time and High-Fidelity Dynamic Gaussian Splatting](<https://doi.org/10.1109/icra57385.2026.11696472>) | — | — |
 | ICRA | [GS-UVCE: Gaussian Splatting-Driven Unsupervised Visual Consistency Enhancement for Underwater 3D Scene Reconstruction](<https://ieeexplore.ieee.org/document/11696993>) | — | — |
-| ICRA | [GSWorld: Closed-Loop Photorealistic Simulation Suite for Robot Manipulation](<https://doi.org/10.1109/ICRA57385.2026.11697084>) | [Code](https://github.com/luccachiang/GSWorld) | 235 |
 | ICRA (program) | [Human-In-The-Loop Gaussian Splatting for Robotic Teleoperation](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_4.html#wei2i_429>) | — | — |
 | ICRA | [Informative Object-centric Next Best View for Object-aware 3D Gaussian Splatting in Cluttered Scenes](<https://ieeexplore.ieee.org/document/11697409>) | — | — |
 | ICRA (program) | [LiHi-GS: LiDAR-Supervised Gaussian Splatting for Highway Driving Scene Reconstruction](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_3.html#tui1i_381>) | — | — |
@@ -1159,7 +1158,6 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 | ICRA | [MipSLAM: Alias-Free Gaussian Splatting SLAM](<https://doi.org/10.1109/icra57385.2026.11696183>) | [Code](https://github.com/yzli1998/MipSLAM) | 60 |
 | ICRA | [MotionGS-SLAM: Event-Modulated Gaussian Splatting for Motion-Blur Robust SLAM](<https://ieeexplore.ieee.org/document/11695697>) | — | — |
 | ICRA | [Multi-View Control for Robust 3D Gaussian Splatting](<https://doi.org/10.1109/icra57385.2026.11696387>) | — | — |
-| ICRA | [NavGSim: High-Fidelity Gaussian Splatting Simulator for Large-Scale Navigation](<https://doi.org/10.1109/ICRA57385.2026.11697434>) | [Code](https://github.com/2003jiahang/NavGSim) | 27 |
 | ICRA | [Nighttime Autonomous Driving Scene Reconstruction with Physically-Based Gaussian Splatting](<https://doi.org/10.1109/icra57385.2026.11697516>) | — | — |
 | ICRA (program) | [OmniMap: A General Mapping Framework Integrating Optics, Geometry, and Semantics](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_4.html#wei2i_331>) | — | — |
 | ICRA | [Pocket-SLAM: Rendering-Area-Aware Pruning for Memory-Efficient 3DGS-SLAM](<https://doi.org/10.1109/icra57385.2026.11696213>) | [Code](https://github.com/UMN-ZhaoLab/Pocket-SLAM) | 16 |
@@ -1236,7 +1234,6 @@ The vertical relative-frequency chart draws on Xiang Chen’s *The LLM Applicati
 | NeurIPS · [Official program](<https://neurips.cc/virtual/2026/poster/155263>) | [RacerGS: Residual-Autoregressive Context for 3D Gaussian Splatting Compression](<https://arxiv.org/abs/2610.34263>) | — | — |
 | NeurIPS (program) | [ReorgGS: Equivalent Distribution Reorganization for 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/151643>) | — | — |
 | NeurIPS (program) | [RPC-GS: Gaussian Splatting with native RPC Rendering for Satellite Imagery](<https://neurips.cc/virtual/2026/poster/155918>) | [Code](https://github.com/wagnva/RPC-GS) | 3 |
-| NeurIPS · [Official program](<https://neurips.cc/virtual/2026/poster/149820>) | [RxGS: Receiver-Generalizable 3D Gaussian Splatting for Radio-Frequency Data Synthesis](<https://arxiv.org/abs/2605.24290>) | [Code](https://github.com/nesl/RxGS) | 0 |
 | NeurIPS (program) | [Spherical Bayesian Experimental Design for Active View Selection in 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/150195>) | — | — |
 | NeurIPS (program) | [Split Then Select: Moment-Preserving Density Control for Generalized Primitive Splatting](<https://neurips.cc/virtual/2026/poster/155773>) | — | — |
 | NeurIPS (program) | [SynGS: Synergistic Continual Learning and Change Detection with Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/153370>) | — | — |
