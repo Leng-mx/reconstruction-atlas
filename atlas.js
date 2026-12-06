@@ -290,9 +290,10 @@ async function init() {
   let over;
   let touchReference = false;
   const tip = get("tip");
-  let tipOwner = null, tipTerm = null, tipSample = null, closeTimer;
+  let tipOwner = null, tipTerm = null, tipPeriod = null, closeTimer;
   let downPointer = null;
   let rows = [];
+  let selectedRange;
   let geometry;
   const bandLayers = [];
   const labels = [];
@@ -320,6 +321,8 @@ async function init() {
 
   function calculate() {
     rows = samplePeriods(weeks, columns, start, end, windowSize);
+    const counts = columns.map((_, j) => sum(rows.map(row => row.counts[j])));
+    selectedRange = {first: start, last: end, counts, mentions: sum(counts), papers: sum(rows.map(row => row.papers))};
     scaleMax = corpusShare ? shareScale(Math.max(...rows.map(row => row.papers ? row.counts[0] / row.papers : 0))) : 1;
     document.querySelectorAll(".ruler .ticks span").forEach((tick, i) => {
       tick.textContent = percentFormat.format(scaleMax * i / 4);
@@ -810,7 +813,7 @@ async function init() {
     if (tipOwner) tipOwner.removeAttribute("aria-details");
     tipOwner = null;
     tipTerm = null;
-    tipSample = null;
+    tipPeriod = null;
     const line = get("week-line");
     if (line) line.setAttribute("visibility", "hidden");
   }
@@ -876,26 +879,26 @@ async function init() {
     tip.style.top = Math.max(top + 5, Math.min(bottom - box.height - 5, y)) + "px";
   }
 
-  function showTerm(id, owner, point, fromTouch = false) {
+  function showTerm(id, owner, {period = rows[sample], point, fromTouch = false} = {}) {
     clearTimeout(closeTimer);
     touchReference = fromTouch;
     const sameTerm = tipOwner === owner && tipTerm === id && !tip.hidden;
-    if (!sameTerm || tipSample !== sample) {
+    if (!sameTerm || tipPeriod !== period) {
       over = id;
       highlight();
-      locate();
-      const bin = rows[sample];
-      const lastDay = dayISO(dayTime(weeks[bin.last].date) + 6 * utcDay);
-      const total = corpusShare ? bin.papers : bin.mentions;
+      if (period === selectedRange) get("week-line").setAttribute("visibility", "hidden");
+      else locate();
+      const lastDay = dayISO(dayTime(weeks[period.last].date) + 6 * utcDay);
+      const total = corpusShare ? period.papers : period.mentions;
       const denominator = corpusShare ? "corpus papers" : (family ? "category" : group) + " mentions";
-      get("tip-period").textContent = formatDate(weeks[bin.first].date) + " – " + formatDate(lastDay);
+      get("tip-period").textContent = formatDate(weeks[period.first].date) + " – " + formatDate(lastDay);
       if (total) {
-        const share = corpusShare ? percentFormat.format(bin.counts[id] / total) : percent(bin.counts[id], total);
-        get("tip-metric").textContent = countLabel(bin.counts[id], "paper") + " · " + share + " of " + denominator;
+        const share = corpusShare ? percentFormat.format(period.counts[id] / total) : percent(period.counts[id], total);
+        get("tip-metric").textContent = countLabel(period.counts[id], "paper") + " · " + share + " of " + denominator;
       } else {
-        get("tip-metric").textContent = "No " + denominator;
+        get("tip-metric").textContent = (period === selectedRange ? "0 papers · " : "") + "No " + denominator;
       }
-      tipSample = sample;
+      tipPeriod = period;
     }
     if (sameTerm) {
       // Keep a still target for the source link while the pointer inspects nearby periods.
@@ -947,7 +950,7 @@ async function init() {
     downPointer = null;
     if (pinned === null && fromTouch) {
       endHover();
-    } else showTerm(id, owner, null, fromTouch);
+    } else showTerm(id, owner, {period: selectedRange, fromTouch});
   }
 
   function listenToKey(owner, id) {
@@ -964,12 +967,12 @@ async function init() {
       downPointer = event.pointerType;
     });
     owner.addEventListener("pointerenter", (event) => {
-      if (event.pointerType !== "touch") showTerm(id, owner);
+      if (event.pointerType !== "touch") showTerm(id, owner, {period: selectedRange});
     });
     owner.addEventListener("pointerleave", (event) => {
       if (event.pointerType !== "touch") leaveTrigger(event);
     });
-    owner.addEventListener("focus", () => showTerm(id, owner));
+    owner.addEventListener("focus", () => showTerm(id, owner, {period: selectedRange}));
     owner.addEventListener("blur", leaveTrigger);
   }
 
@@ -987,8 +990,7 @@ async function init() {
     const path = event.target.closest(".band");
     if (path || corpusShare)
       showTerm(path ? Number(path.dataset.term) : 0, path || chart, {
-        left: event.clientX,
-        top: event.clientY,
+        point: {left: event.clientX, top: event.clientY},
       });
     else {
       over = null;
@@ -1028,7 +1030,7 @@ async function init() {
     }
     const id = path ? Number(path.dataset.term) : 0;
     pinned = id;
-    showTerm(id, path || chart, { left: event.clientX, top: event.clientY }, fromTouch);
+    showTerm(id, path || chart, {point: {left: event.clientX, top: event.clientY}, fromTouch});
   });
 
   document.addEventListener("pointerdown", (event) => {
