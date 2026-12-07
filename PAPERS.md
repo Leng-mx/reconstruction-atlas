@@ -4,7 +4,7 @@
 
 <!-- BEGIN TIMELINE PAPERS -->
 
-**1,513 papers and accepted presentations across 19 venues in 2023–2027 (2026-12-05).**
+**1,617 papers and accepted presentations across 19 venues in 2023–2027 (2026-12-07).**
 
 <details><summary>2023 · 1 paper</summary>
 
@@ -12,7 +12,7 @@
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
-| SIGGRAPH | [3D Gaussian Splatting for Real-Time Radiance Field Rendering](<https://doi.org/10.1145/3592433>) | [Code](https://github.com/graphdeco-inria/gaussian-splatting) | 24,655 |
+| SIGGRAPH | [3D Gaussian Splatting for Real-Time Radiance Field Rendering](<https://doi.org/10.1145/3592433>) | [Code](https://github.com/graphdeco-inria/gaussian-splatting) | 24,668 |
 
 #### Fixed-model priors (0)
 
@@ -24,7 +24,7 @@
 
 </details>
 
-<details><summary>2024 · 242 papers</summary>
+<details><summary>2024 · 244 papers</summary>
 
 #### Per-scene optimization (174)
 
@@ -53,20 +53,20 @@
 | CVPR | [3D Geometry-Aware Deformable Gaussian Splatting for Dynamic View Synthesis](<https://openaccess.thecvf.com/content/CVPR2024/html/Lu_3D_Geometry-Aware_Deformable_Gaussian_Splatting_for_Dynamic_View_Synthesis_CVPR_2024_paper.html>) | [Code](https://github.com/zhichengLuxx/GaGS) | 22 |
 | CVPR | [3DGS-Avatar: Animatable Avatars via Deformable 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2024/html/Qian_3DGS-Avatar_Animatable_Avatars_via_Deformable_3D_Gaussian_Splatting_CVPR_2024_paper.html>) | [Code](https://github.com/mikeqzy/3dgs-avatar-release) | 447 |
 | CVPR | [3DGStream: On-the-Fly Training of 3D Gaussians for Efficient Streaming of Photo-Realistic Free-Viewpoint Videos](<https://openaccess.thecvf.com/content/CVPR2024/html/Sun_3DGStream_On-the-Fly_Training_of_3D_Gaussians_for_Efficient_Streaming_of_CVPR_2024_paper.html>) | [Code](https://github.com/SJoJoK/3DGStream) | 471 |
-| CVPR | [4D Gaussian Splatting for Real-Time Dynamic Scene Rendering](<https://openaccess.thecvf.com/content/CVPR2024/html/Wu_4D_Gaussian_Splatting_for_Real-Time_Dynamic_Scene_Rendering_CVPR_2024_paper.html>) | [Code](https://github.com/hustvl/4DGaussians) | 4,059 |
+| CVPR | [4D Gaussian Splatting for Real-Time Dynamic Scene Rendering](<https://openaccess.thecvf.com/content/CVPR2024/html/Wu_4D_Gaussian_Splatting_for_Real-Time_Dynamic_Scene_Rendering_CVPR_2024_paper.html>) | [Code](https://github.com/hustvl/4DGaussians) | 4,063 |
 | CVPR | [Animatable Gaussians: Learning Pose-dependent Gaussian Maps for High-fidelity Human Avatar Modeling](<https://openaccess.thecvf.com/content/CVPR2024/html/Li_Animatable_Gaussians_Learning_Pose-dependent_Gaussian_Maps_for_High-fidelity_Human_Avatar_CVPR_2024_paper.html>) | [Code](https://github.com/lizhe00/AnimatableGaussians) | 1,104 |
 | CVPR | [ASH: Animatable Gaussian Splats for Efficient and Photoreal Human Rendering](<https://openaccess.thecvf.com/content/CVPR2024/html/Pang_ASH_Animatable_Gaussian_Splats_for_Efficient_and_Photoreal_Human_Rendering_CVPR_2024_paper.html>) | [Code](https://github.com/kv2000/ASH) | 138 |
 | CVPR | [CoGS: Controllable Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2024/html/Yu_CoGS_Controllable_Gaussian_Splatting_CVPR_2024_paper.html>) | [Code](https://github.com/Heng14/CoGS) | 68 |
 | CVPR | [Compact 3D Gaussian Representation for Radiance Field](<https://openaccess.thecvf.com/content/CVPR2024/html/Lee_Compact_3D_Gaussian_Representation_for_Radiance_Field_CVPR_2024_paper.html>) | [Code](https://github.com/maincold2/Compact-3DGS) | 502 |
 | CVPR | [Compressed 3D Gaussian Splatting for Accelerated Novel View Synthesis](<https://openaccess.thecvf.com/content/CVPR2024/html/Niedermayr_Compressed_3D_Gaussian_Splatting_for_Accelerated_Novel_View_Synthesis_CVPR_2024_paper.html>) | [Code](https://github.com/KeKsBoTer/c3dgs) | 404 |
 | CVPR | [Deformable 3D Gaussians for High-Fidelity Monocular Dynamic Scene Reconstruction](<https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Deformable_3D_Gaussians_for_High-Fidelity_Monocular_Dynamic_Scene_Reconstruction_CVPR_2024_paper.html>) | [Code](https://github.com/ingra14m/Deformable-3D-Gaussians) | 1,284 |
-| CVPR | [DrivingGaussian: Composite Gaussian Splatting for Surrounding Dynamic Autonomous Driving Scenes](<https://openaccess.thecvf.com/content/CVPR2024/html/Zhou_DrivingGaussian_Composite_Gaussian_Splatting_for_Surrounding_Dynamic_Autonomous_Driving_Scenes_CVPR_2024_paper.html>) | [Code](https://github.com/VDIGPKU/DrivingGaussian) | 424 |
+| CVPR | [DrivingGaussian: Composite Gaussian Splatting for Surrounding Dynamic Autonomous Driving Scenes](<https://openaccess.thecvf.com/content/CVPR2024/html/Zhou_DrivingGaussian_Composite_Gaussian_Splatting_for_Surrounding_Dynamic_Autonomous_Driving_Scenes_CVPR_2024_paper.html>) | [Code](https://github.com/VDIGPKU/DrivingGaussian) | 425 |
 | CVPR | [FlashAvatar: High-fidelity Head Avatar with Efficient Gaussian Embedding](<https://openaccess.thecvf.com/content/CVPR2024/html/Xiang_FlashAvatar_High-fidelity_Head_Avatar_with_Efficient_Gaussian_Embedding_CVPR_2024_paper.html>) | [Code](https://github.com/USTC3DV/FlashAvatar-code) | 248 |
 | CVPR | [FreGS: 3D Gaussian Splatting with Progressive Frequency Regularization](<https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_FreGS_3D_Gaussian_Splatting_with_Progressive_Frequency_Regularization_CVPR_2024_paper.html>) | — | — |
 | CVPR | [GART: Gaussian Articulated Template Models](<https://openaccess.thecvf.com/content/CVPR2024/html/Lei_GART_Gaussian_Articulated_Template_Models_CVPR_2024_paper.html>) | [Code](https://github.com/JiahuiLei/GART) | 326 |
 | CVPR | [GauHuman: Articulated Gaussian Splatting from Monocular Human Videos](<https://openaccess.thecvf.com/content/CVPR2024/html/Hu_GauHuman_Articulated_Gaussian_Splatting_from_Monocular_Human_Videos_CVPR_2024_paper.html>) | [Code](https://github.com/skhu101/GauHuman) | 425 |
 | CVPR | [Gaussian Head Avatar: Ultra High-fidelity Head Avatar via Dynamic Gaussians](<https://openaccess.thecvf.com/content/CVPR2024/html/Xu_Gaussian_Head_Avatar_Ultra_High-fidelity_Head_Avatar_via_Dynamic_Gaussians_CVPR_2024_paper.html>) | [Code](https://github.com/YuelangX/Gaussian-Head-Avatar) | 875 |
-| CVPR | [Gaussian Splatting SLAM](<https://openaccess.thecvf.com/content/CVPR2024/html/Matsuki_Gaussian_Splatting_SLAM_CVPR_2024_paper.html>) | [Code](https://github.com/muskie82/MonoGS) | 2,200 |
+| CVPR | [Gaussian Splatting SLAM](<https://openaccess.thecvf.com/content/CVPR2024/html/Matsuki_Gaussian_Splatting_SLAM_CVPR_2024_paper.html>) | [Code](https://github.com/muskie82/MonoGS) | 2,202 |
 | CVPR | [Gaussian-Flow: 4D Reconstruction with Dynamic 3D Gaussian Particle](<https://openaccess.thecvf.com/content/CVPR2024/html/Lin_Gaussian-Flow_4D_Reconstruction_with_Dynamic_3D_Gaussian_Particle_CVPR_2024_paper.html>) | [Code](https://github.com/NJU-3DV/Gaussian-Flow) | 87 |
 | CVPR | [GaussianAvatar: Towards Realistic Human Avatar Modeling from a Single Video via Animatable 3D Gaussians](<https://openaccess.thecvf.com/content/CVPR2024/html/Hu_GaussianAvatar_Towards_Realistic_Human_Avatar_Modeling_from_a_Single_Video_CVPR_2024_paper.html>) | [Code](https://github.com/aipixel/GaussianAvatar) | 609 |
 | CVPR | [GaussianAvatars: Photorealistic Head Avatars with Rigged 3D Gaussians](<https://openaccess.thecvf.com/content/CVPR2024/html/Qian_GaussianAvatars_Photorealistic_Head_Avatars_with_Rigged_3D_Gaussians_CVPR_2024_paper.html>) | [Code](https://github.com/ShenhanQian/GaussianAvatars) | 1,083 |
@@ -81,14 +81,14 @@
 | CVPR | [HUGS: Human Gaussian Splats](<https://openaccess.thecvf.com/content/CVPR2024/html/Kocabas_HUGS_Human_Gaussian_Splats_CVPR_2024_paper.html>) | [Code](https://github.com/apple-aiml-research/ml-hugs) | 418 |
 | CVPR | [Human Gaussian Splatting: Real-time Rendering of Animatable Avatars](<https://openaccess.thecvf.com/content/CVPR2024/html/Moreau_Human_Gaussian_Splatting_Real-time_Rendering_of_Animatable_Avatars_CVPR_2024_paper.html>) | — | — |
 | CVPR | [MANUS: Markerless Grasp Capture using Articulated 3D Gaussians](<https://openaccess.thecvf.com/content/CVPR2024/html/Pokhariya_MANUS_Markerless_Grasp_Capture_using_Articulated_3D_Gaussians_CVPR_2024_paper.html>) | — | — |
-| CVPR | [Mip-Splatting: Alias-free 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2024/html/Yu_Mip-Splatting_Alias-free_3D_Gaussian_Splatting_CVPR_2024_paper.html>) | [Code](https://github.com/autonomousvision/mip-splatting) | 1,493 |
+| CVPR | [Mip-Splatting: Alias-free 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2024/html/Yu_Mip-Splatting_Alias-free_3D_Gaussian_Splatting_CVPR_2024_paper.html>) | [Code](https://github.com/autonomousvision/mip-splatting) | 1,494 |
 | CVPR | [Multi-Scale 3D Gaussian Splatting for Anti-Aliased Rendering](<https://openaccess.thecvf.com/content/CVPR2024/html/Yan_Multi-Scale_3D_Gaussian_Splatting_for_Anti-Aliased_Rendering_CVPR_2024_paper.html>) | [Code](https://github.com/JokerYan/MS-GS) | 41 |
 | CVPR | [Neural Parametric Gaussians for Monocular Non-Rigid Object Reconstruction](<https://openaccess.thecvf.com/content/CVPR2024/html/Das_Neural_Parametric_Gaussians_for_Monocular_Non-Rigid_Object_Reconstruction_CVPR_2024_paper.html>) | [Code](https://github.com/DevikalyanDas/npgs) | 26 |
 | CVPR | [Relightable Gaussian Codec Avatars](<https://openaccess.thecvf.com/content/CVPR2024/html/Saito_Relightable_Gaussian_Codec_Avatars_CVPR_2024_paper.html>) | [Code](https://github.com/shunsukesaito/rgca) | 41 |
 | CVPR | [SC-GS: Sparse-Controlled Gaussian Splatting for Editable Dynamic Scenes](<https://openaccess.thecvf.com/content/CVPR2024/html/Huang_SC-GS_Sparse-Controlled_Gaussian_Splatting_for_Editable_Dynamic_Scenes_CVPR_2024_paper.html>) | [Code](https://github.com/CVMI-Lab/SC-GS) | 660 |
 | CVPR | [Scaffold-GS: Structured 3D Gaussians for View-Adaptive Rendering](<https://openaccess.thecvf.com/content/CVPR2024/html/Lu_Scaffold-GS_Structured_3D_Gaussians_for_View-Adaptive_Rendering_CVPR_2024_paper.html>) | [Code](https://github.com/city-super/Scaffold-GS) | 1,295 |
 | CVPR | [Spacetime Gaussian Feature Splatting for Real-Time Dynamic View Synthesis](<https://openaccess.thecvf.com/content/CVPR2024/html/Li_Spacetime_Gaussian_Feature_Splatting_for_Real-Time_Dynamic_View_Synthesis_CVPR_2024_paper.html>) | [Code](https://github.com/oppo-us-research/SpacetimeGaussians) | 845 |
-| CVPR | [SplaTAM: Splat Track & Map 3D Gaussians for Dense RGB-D SLAM](<https://openaccess.thecvf.com/content/CVPR2024/html/Keetha_SplaTAM_Splat_Track__Map_3D_Gaussians_for_Dense_RGB-D_CVPR_2024_paper.html>) | [Code](https://github.com/spla-tam/SplaTAM) | 2,230 |
+| CVPR | [SplaTAM: Splat Track & Map 3D Gaussians for Dense RGB-D SLAM](<https://openaccess.thecvf.com/content/CVPR2024/html/Keetha_SplaTAM_Splat_Track__Map_3D_Gaussians_for_Dense_RGB-D_CVPR_2024_paper.html>) | [Code](https://github.com/spla-tam/SplaTAM) | 2,231 |
 | CVPR | [SplattingAvatar: Realistic Real-Time Human Avatars with Mesh-Embedded Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2024/html/Shao_SplattingAvatar_Realistic_Real-Time_Human_Avatars_with_Mesh-Embedded_Gaussian_Splatting_CVPR_2024_paper.html>) | [Code](https://github.com/initialneil/SplattingAvatar) | 564 |
 | CVPR | [SuGaR: Surface-Aligned Gaussian Splatting for Efficient 3D Mesh Reconstruction and High-Quality Mesh Rendering](<https://openaccess.thecvf.com/content/CVPR2024/html/Guedon_SuGaR_Surface-Aligned_Gaussian_Splatting_for_Efficient_3D_Mesh_Reconstruction_and_CVPR_2024_paper.html>) | [Code](https://github.com/Anttwo/SuGaR) | 3,584 |
 | CVPR | [VastGaussian: Vast 3D Gaussians for Large Scene Reconstruction](<https://openaccess.thecvf.com/content/CVPR2024/html/Lin_VastGaussian_Vast_3D_Gaussians_for_Large_Scene_Reconstruction_CVPR_2024_paper.html>) | — | — |
@@ -102,8 +102,8 @@
 | ECCV | [BAD-Gaussians: Bundle Adjusted Deblur Gaussian Splatting](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/3633_ECCV_2024_paper.php>) | [Code](https://github.com/WU-CVGL/BAD-Gaussians) | 277 |
 | ECCV | [BAGS: Blur Agnostic Gaussian Splatting through Multi-Scale Kernel Modeling](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10394_ECCV_2024_paper.php>) | [Code](https://github.com/snldmt/BAGS) | 93 |
 | ECCV | [CG-SLAM: Efficient Dense RGB-D SLAM in a Consistent Uncertainty-aware 3D Gaussian Field](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/3580_ECCV_2024_paper.php>) | [Code](https://github.com/hjr37/CG-SLAM) | 125 |
-| ECCV | [CityGaussian: Real-time High-quality Large-Scale Scene Rendering with Gaussians](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/2472_ECCV_2024_paper.php>) | [Code](https://github.com/Linketic/CityGaussian) | 1,294 |
-| ECCV | [Compact 3D Scene Representation via Self-Organizing Gaussian Grids](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/11348_ECCV_2024_paper.php>) | [Code](https://github.com/fraunhoferhhi/Self-Organizing-Gaussians) | 400 |
+| ECCV | [CityGaussian: Real-time High-quality Large-Scale Scene Rendering with Gaussians](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/2472_ECCV_2024_paper.php>) | [Code](https://github.com/Linketic/CityGaussian) | 1,295 |
+| ECCV | [Compact 3D Scene Representation via Self-Organizing Gaussian Grids](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/11348_ECCV_2024_paper.php>) | [Code](https://github.com/fraunhoferhhi/Self-Organizing-Gaussians) | 402 |
 | ECCV | [CompGS: Smaller and Faster Gaussian Splatting with Vector Quantization](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/4735_ECCV_2024_paper.php>) | [Code](https://github.com/UCDvision/compact3d) | 227 |
 | ECCV | [Deblurring 3D Gaussian Splatting](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7539_ECCV_2024_paper.php>) | [Code](https://github.com/benhenryL/Deblurring-3D-Gaussian-Splatting) | 344 |
 | ECCV | [DGD: Dynamic 3D Gaussians Distillation](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/8614_ECCV_2024_paper.php>) | [Code](https://github.com/Isaaclabe/DGD-Dynamic-3D-Gaussians-Distillation) | 70 |
@@ -140,10 +140,10 @@
 | ECCV | [SWinGS: Sliding Windows for Dynamic 3D Gaussian Splatting](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7170_ECCV_2024_paper.php>) | — | — |
 | ECCV | [TalkingGaussian: Structure-Persistent 3D Talking Head Synthesis via Gaussian Splatting](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/1539_ECCV_2024_paper.php>) | [Code](https://github.com/Fictionarry/TalkingGaussian) | 386 |
 | ECCV | [TCLC-GS: Tightly Coupled LiDAR-Camera Gaussian Splatting for Autonomous Driving](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7983_ECCV_2024_paper.php>) | — | — |
-| ECCV | [Thermal3D-GS: Physics-induced 3D Gaussians for Thermal Infrared Novel-view Synthesis](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/3916_ECCV_2024_paper.php>) | [Code](https://github.com/mzzcdf/Thermal3DGS) | 76 |
+| ECCV | [Thermal3D-GS: Physics-induced 3D Gaussians for Thermal Infrared Novel-view Synthesis](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/3916_ECCV_2024_paper.php>) | [Code](https://github.com/mzzcdf/Thermal3DGS) | 77 |
 | ECCV | [Topo4D: Topology-Preserving Gaussian Splatting for High-Fidelity 4D Head Capture](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/4975_ECCV_2024_paper.php>) | [Code](https://github.com/XuanchenLi/Topo4D) | 118 |
 | ECCV | [VersatileGaussian: Real-time Neural Rendering for Versatile Tasks using Gaussian Splatting](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/3032_ECCV_2024_paper.php>) | — | — |
-| ICLR | [Real-time Photorealistic Dynamic Scene Representation and Rendering with 4D Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2024/hash/26230ff5299de0929d03ed3576c3bbf9-Abstract-Conference.html>) | [Code](https://github.com/LogosIntelligenceLab/4d-gaussian-splatting) | 1,063 |
+| ICLR | [Real-time Photorealistic Dynamic Scene Representation and Rendering with 4D Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2024/hash/26230ff5299de0929d03ed3576c3bbf9-Abstract-Conference.html>) | [Code](https://github.com/LogosIntelligenceLab/4d-gaussian-splatting) | 1,064 |
 | ICML | [GaussianPro: 3D Gaussian Splatting with Progressive Propagation](<https://proceedings.mlr.press/v235/cheng24f.html>) | [Code](https://github.com/kcheng1021/GaussianPro) | 848 |
 | ICML | [Superpoint Gaussian Splatting for Real-Time High-Fidelity Dynamic Scene Reconstruction](<https://proceedings.mlr.press/v235/wan24f.html>) | — | — |
 | IROS | [GS-Planner: A Gaussian-Splatting-based Planning Framework for Active High-Fidelity Reconstruction](<https://ieeexplore.ieee.org/document/10801715>) | — | — |
@@ -178,7 +178,7 @@
 | NeurIPS | [Subsurface Scattering for Gaussian Splatting](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/dc72529d604962a86b7730806b6113fa-Abstract-Conference.html>) | [Code](https://github.com/cgtuebingen/SSS-GS) | 172 |
 | NeurIPS | [Template-free Articulated Gaussian Splatting for Real-time Reposable Dynamic View Synthesis](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/7195b4ffa1803de9eb34447032f94234-Abstract-Conference.html>) | [Code](https://github.com/dnvtmf/SK_GS) | 25 |
 | NeurIPS | [Variational Multi-scale Representation for Estimating Uncertainty in 3D Gaussian Splatting](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/a076d0d1ed77364fc57693bdee1958fb-Abstract-Conference.html>) | — | — |
-| SIGGRAPH | [2D Gaussian Splatting for Geometrically Accurate Radiance Fields](<https://doi.org/10.1145/3641519.3657428>) | [Code](https://github.com/hbb1/2d-gaussian-splatting) | 3,352 |
+| SIGGRAPH | [2D Gaussian Splatting for Geometrically Accurate Radiance Fields](<https://doi.org/10.1145/3641519.3657428>) | [Code](https://github.com/hbb1/2d-gaussian-splatting) | 3,353 |
 | SIGGRAPH | [3D Gaussian Blendshapes for Head Avatar Animation](<https://doi.org/10.1145/3641519.3657462>) | — | — |
 | SIGGRAPH | [3D Gaussian Splatting with Deferred Reflection](<https://doi.org/10.1145/3641519.3657456>) | [Code](https://github.com/gapszju/3DGS-DR) | 189 |
 | SIGGRAPH | [4D-Rotor Gaussian Splatting: Towards Efficient Novel View Synthesis for Dynamic Scenes](<https://doi.org/10.1145/3641519.3657463>) | [Code](https://github.com/weify627/4D-Rotor-Gaussians) | 188 |
@@ -186,10 +186,10 @@
 | SIGGRAPH | [LayGA: Layered Gaussian Avatars for Animatable Clothing Transfer](<https://doi.org/10.1145/3641519.3657501>) | — | — |
 | SIGGRAPH | [Modeling Ambient Scene Dynamics for Free-view Synthesis](<https://doi.org/10.1145/3641519.3657488>) | — | — |
 | SIGGRAPH | [MonoGaussianAvatar: Monocular Gaussian Point-based Head Avatar](<https://doi.org/10.1145/3641519.3657499>) | — | — |
-| SIGGRAPH | [RTG-SLAM: Real-time 3D Reconstruction at Scale using Gaussian Splatting](<https://doi.org/10.1145/3641519.3657455>) | [Code](https://github.com/MisEty/RTG-SLAM) | 517 |
+| SIGGRAPH | [RTG-SLAM: Real-time 3D Reconstruction at Scale using Gaussian Splatting](<https://doi.org/10.1145/3641519.3657455>) | [Code](https://github.com/MisEty/RTG-SLAM) | 516 |
 | SIGGRAPH | [ST-4DGS: Spatial-Temporally Consistent 4D Gaussian Splatting for Efficient Dynamic Scene Rendering](<https://doi.org/10.1145/3641519.3657520>) | [Code](https://github.com/wanglids/ST-4DGS) | 85 |
 | SIGGRAPH | [StopThePop: Sorted Gaussian Splatting for View-Consistent Real-time Rendering](<https://doi.org/10.1145/3658187>) | [Code](https://github.com/r4dl/StopThePop) | 255 |
-| SIGGRAPH Asia | [3D Gaussian Ray Tracing: Fast Tracing of Particle Scenes](<https://doi.org/10.1145/3687934>) | [Code](https://github.com/nv-tlabs/3dgrut) | 2,527 |
+| SIGGRAPH Asia | [3D Gaussian Ray Tracing: Fast Tracing of Particle Scenes](<https://doi.org/10.1145/3687934>) | [Code](https://github.com/nv-tlabs/3dgrut) | 2,529 |
 | SIGGRAPH Asia | [3DGSR: Implicit Surface Reconstruction with 3D Gaussian Splatting](<https://doi.org/10.1145/3687952>) | — | — |
 | SIGGRAPH Asia | [AdR-Gaussian: Accelerating Gaussian Splatting with Adaptive Radius](<https://doi.org/10.1145/3680528.3687675>) | [Code](https://github.com/hiroxzwang/adrgaussian) | 71 |
 | SIGGRAPH Asia | [EgoAvatar: Egocentric View-Driven and Photorealistic Full-body Avatars](<https://doi.org/10.1145/3680528.3687631>) | — | — |
@@ -197,7 +197,7 @@
 | SIGGRAPH Asia | [Gaussian Opacity Fields: Efficient Adaptive Surface Reconstruction in Unbounded Scenes](<https://doi.org/10.1145/3687937>) | [Code](https://github.com/autonomousvision/gaussian-opacity-fields) | 1,030 |
 | SIGGRAPH Asia | [GaussianHeads: End-to-End Learning of Drivable Gaussian Head Avatars from Coarse-to-fine Representations](<https://doi.org/10.1145/3687927>) | — | — |
 | SIGGRAPH Asia | [GS³: Efficient Relighting with Triple Gaussian Splatting](<https://doi.org/10.1145/3680528.3687576>) | [Code](https://github.com/gsrelight/gs-relight) | 184 |
-| SIGGRAPH Asia | [LetsGo: Large-Scale Garage Modeling and Rendering via LiDAR-Assisted Gaussian Primitives](<https://doi.org/10.1145/3687762>) | [Code](https://github.com/zhaofuq/LOD-3DGS) | 549 |
+| SIGGRAPH Asia | [LetsGo: Large-Scale Garage Modeling and Rendering via LiDAR-Assisted Gaussian Primitives](<https://doi.org/10.1145/3687762>) | [Code](https://github.com/zhaofuq/LOD-3DGS) | 550 |
 | SIGGRAPH Asia | [NPGA: Neural Parametric Gaussian Avatars](<https://doi.org/10.1145/3680528.3687689>) | — | — |
 | SIGGRAPH Asia | [OLAT Gaussians for Generic Relightable Appearance Acquisition](<https://doi.org/10.1145/3680528.3687671>) | [Code](https://github.com/Musinghead/olat-gs) | 7 |
 | SIGGRAPH Asia | [Representing Long Volumetric Video with Temporal Gaussian Hierarchy](<https://doi.org/10.1145/3687919>) | — | — |
@@ -205,14 +205,14 @@
 | SIGGRAPH Asia | [Taming 3DGS: High-Quality Radiance Fields with Limited Resources](<https://doi.org/10.1145/3680528.3687694>) | [Code](https://github.com/humansensinglab/taming-3dgs) | 370 |
 | SIGGRAPH Asia | [V³: Viewing Volumetric Videos on Mobiles via Streamable 2D Dynamic Gaussians](<https://doi.org/10.1145/3687935>) | — | — |
 
-#### Fixed-model priors (41)
+#### Fixed-model priors (43)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
 | ACM MM | [GS³LAM: Gaussian Semantic Splatting SLAM](<https://doi.org/10.1145/3664647.3680739>) | [Code](https://github.com/lif314/GS3LAM) | 104 |
 | BMVC | [Drone-assisted Road Gaussian Splatting with Cross-view Uncertainty](<https://bmvc2024.org/proceedings/452/>) | [Code](https://github.com/SainingZhang/UC-GS) | 110 |
 | BMVC | [Self-Evolving Depth-Supervised 3D Gaussian Splatting from Rendered Stereo Pairs](<https://bmvc2024.org/proceedings/895/>) | [Code](https://github.com/sadrasafa/StereoGS) | 25 |
-| CVPR | [COLMAP-Free 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2024/html/Fu_COLMAP-Free_3D_Gaussian_Splatting_CVPR_2024_paper.html>) | [Code](https://github.com/NVlabs/CF-3DGS) | 798 |
+| CVPR | [COLMAP-Free 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2024/html/Fu_COLMAP-Free_3D_Gaussian_Splatting_CVPR_2024_paper.html>) | [Code](https://github.com/NVlabs/CF-3DGS) | 799 |
 | CVPR | [DNGaussian: Optimizing Sparse-View 3D Gaussian Radiance Fields with Global-Local Depth Normalization](<https://openaccess.thecvf.com/content/CVPR2024/html/Li_DNGaussian_Optimizing_Sparse-View_3D_Gaussian_Radiance_Fields_with_Global-Local_Depth_CVPR_2024_paper.html>) | [Code](https://github.com/Fictionarry/DNGaussian) | 370 |
 | CVPR | [Guess The Unseen: Dynamic 3D Scene Reconstruction from Partial 2D Glimpses](<https://openaccess.thecvf.com/content/CVPR2024/html/Lee_Guess_The_Unseen_Dynamic_3D_Scene_Reconstruction_from_Partial_2D_CVPR_2024_paper.html>) | [Code](https://github.com/snuvclab/gtu) | 70 |
 | CoRL | [Cloth-Splatting: 3D Cloth State Estimation from RGB Supervision](<https://proceedings.mlr.press/v270/longhini25a.html>) | [Code](https://github.com/KTH-RPL/cloth-splatting) | 36 |
@@ -221,13 +221,15 @@
 | CoRL | [Splat-MOVER: Multi-Stage, Open-Vocabulary Robotic Manipulation via Editable Gaussian Splatting](<https://proceedings.mlr.press/v270/shorinwa25a.html>) | [Code](https://github.com/StanfordMSL/Splat-MOVER) | 48 |
 | ECCV | [CoherentGS: Sparse Novel View Synthesis with Coherent 3D Gaussians](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/4306_ECCV_2024_paper.php>) | [Code](https://github.com/avinashpaliwal/CoherentGS) | 37 |
 | ECCV | [CoR-GS: Sparse-View 3D Gaussian Splatting via Co-Regularization](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/139_ECCV_2024_paper.php>) | [Code](https://github.com/jiaw-z/CoR-GS) | 144 |
+| ECCV | [Deceptive-NeRF/3DGS: Diffusion-Generated Pseudo-observations for High-Quality Sparse-View Reconstruction](<https://link.springer.com/chapter/10.1007/978-3-031-72640-8_19>) | [Code](https://github.com/DarlingHang/deceptive-nerf) | 20 |
 | ECCV | [FSGS: Real-Time Few-shot View Synthesis using Gaussian Splatting](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/5583_ECCV_2024_paper.php>) | [Code](https://github.com/VITA-Group/FSGS) | 548 |
 | ECCV | [GeoGaussian: Geometry-aware Gaussian Splatting for Scene Rendering](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/5218_ECCV_2024_paper.php>) | [Code](https://github.com/yanyan-li/GeoGaussian) | 229 |
 | ECCV | [GS2Mesh: Surface Reconstruction from Gaussian Splatting via Novel Stereo Views](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/12486_ECCV_2024_paper.php>) | [Code](https://github.com/yanivw12/gs2mesh) | 375 |
+| ECCV | [High-Resolution and Few-Shot View Synthesis from Asymmetric Dual-Lens Inputs](<https://link.springer.com/chapter/10.1007/978-3-031-72646-0_13>) | [Code](https://github.com/XrKang/DL-GS) | 5 |
 | ECCV | [MVPGS: Excavating Multi-view Priors for Gaussian Splatting from Sparse Input Views](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/6350_ECCV_2024_paper.php>) | [Code](https://github.com/zezeaaa/MVPGS) | 66 |
 | ECCV | [Street Gaussians: Modeling Dynamic Urban Scenes with Gaussian Splatting](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/9243_ECCV_2024_paper.php>) | [Code](https://github.com/zju3dv/street_gaussians) | 1,429 |
 | ECCV | [VEGS: View Extrapolation of Urban Scenes in 3D Gaussian Splatting using Learned Priors](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7159_ECCV_2024_paper.php>) | [Code](https://github.com/deepshwang/vegs) | 129 |
-| ICLR | [DreamGaussian: Generative Gaussian Splatting for Efficient 3D Content Creation](<https://proceedings.iclr.cc/paper_files/paper/2024/hash/905202e21386913d8eac637c2b50f590-Abstract-Conference.html>) | [Code](https://github.com/dreamgaussian/dreamgaussian) | 4,366 |
+| ICLR | [DreamGaussian: Generative Gaussian Splatting for Efficient 3D Content Creation](<https://proceedings.iclr.cc/paper_files/paper/2024/hash/905202e21386913d8eac637c2b50f590-Abstract-Conference.html>) | [Code](https://github.com/dreamgaussian/dreamgaussian) | 4,365 |
 | IROS | [Language-Embedded Gaussian Splats (LEGS): Incrementally Building Room-Scale Representations with a Mobile Robot](<https://doi.org/10.1109/IROS58592.2024.10802196>) | [Code](https://github.com/uynitsuj/LEGS) | 65 |
 | IROS | [Touch-GS: Visual-Tactile Supervised 3D Gaussian Splatting](<https://doi.org/10.1109/IROS58592.2024.10802412>) | [Code](https://github.com/armlabstanford/Touch-GS) | 72 |
 | NeurIPS | [3DGS-Enhancer: Enhancing Unbounded 3D Gaussian Splatting with View-consistent 2D Diffusion Priors](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/f0b42291ddab77dcb2ef8a3488301b62-Abstract-Conference.html>) | [Code](https://github.com/xiliu8006/3DGS-Enhancer) | 244 |
@@ -237,7 +239,7 @@
 | NeurIPS | [DreamMesh4D: Video-to-4D Generation with Sparse-Controlled Gaussian-Mesh Hybrid Representation](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/25f7be9694d7b32d5cc670927b8091e1-Abstract-Conference.html>) | [Code](https://github.com/WU-CVGL/DreamMesh4D) | 122 |
 | NeurIPS | [Expressive Gaussian Human Avatars from Monocular RGB Video](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/0a85f2414e354f9d61ffea5705a8bbf4-Abstract-Conference.html>) | [Code](https://github.com/evahuman/EVA_Official) | 64 |
 | NeurIPS | [FewViewGS: Gaussian Splatting with Few View Matching and Multi-stage Training](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/e6209a02394269f14c29e049f4e05c42-Abstract-Conference.html>) | — | — |
-| NeurIPS | [Learning Interaction-aware 3D Gaussian Splatting for One-shot Hand Avatars](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/19c9708f31ec44b5b1cbd67f91d05d95-Abstract-Conference.html>) | [Code](https://github.com/XuanHuang0/GuassianHand) | 17 |
+| NeurIPS | [Learning Interaction-aware 3D Gaussian Splatting for One-shot Hand Avatars](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/19c9708f31ec44b5b1cbd67f91d05d95-Abstract-Conference.html>) | [Code](https://github.com/XuanHuang0/GuassianHand) | 18 |
 | NeurIPS | [MotionGS: Exploring Explicit Motion Guidance for Deformable 3D Gaussian Splatting](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/b88318174aad2cc174a4e05ab6bfad80-Abstract-Conference.html>) | [Code](https://github.com/RuijieZhu94/MotionGS) | 163 |
 | NeurIPS | [Structure Consistent Gaussian Splatting with Matching Prior for Few-shot Novel View Synthesis](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/b09df3a10e26204136540ca59bc5a646-Abstract-Conference.html>) | [Code](https://github.com/prstrive/SCGaussian) | 78 |
 | NeurIPS | [VCR-GauS: View Consistent Depth-Normal Regularizer for Gaussian Surface Reconstruction](<https://proceedings.neurips.cc/paper_files/paper/2024/hash/fc9f83d9925e6885e8f1ae1e17b3c44b-Abstract-Conference.html>) | [Code](https://github.com/HLinChen/VCR-GauS) | 170 |
@@ -247,7 +249,7 @@
 | SIGGRAPH | [A Hierarchical 3D Gaussian Representation for Real-Time Rendering of Very Large Datasets](<https://doi.org/10.1145/3658160>) | [Code](https://github.com/graphdeco-inria/hierarchical-3d-gaussians) | 1,484 |
 | SIGGRAPH | [High-quality Surface Reconstruction using Gaussian Surfels](<https://doi.org/10.1145/3641519.3657441>) | [Code](https://github.com/turandai/gaussian_surfels) | 687 |
 | SIGGRAPH Asia | [Dynamic Gaussian Marbles for Novel View Synthesis of Casual Monocular Videos](<https://doi.org/10.1145/3680528.3687681>) | [Code](https://github.com/coltonstearns/dynamic-gaussian-marbles) | 183 |
-| SIGGRAPH Asia | [GaussianObject: High-Quality 3D Object Reconstruction from Four Views with Gaussian Splatting](<https://doi.org/10.1145/3687759>) | [Code](https://github.com/chensjtu/GaussianObject) | 1,198 |
+| SIGGRAPH Asia | [GaussianObject: High-Quality 3D Object Reconstruction from Four Views with Gaussian Splatting](<https://doi.org/10.1145/3687759>) | [Code](https://github.com/chensjtu/GaussianObject) | 1,199 |
 | SIGGRAPH Asia | [Pano2Room: Novel View Synthesis from a Single Indoor Panorama](<https://doi.org/10.1145/3680528.3687616>) | [Code](https://github.com/TrickyGo/Pano2Room) | 159 |
 | SIGGRAPH Asia | [URAvatar: Universal Relightable Gaussian Codec Avatars](<https://doi.org/10.1145/3680528.3687653>) | — | — |
 
@@ -256,9 +258,9 @@
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
 | BMVC | [Feature Splatting for Better Novel View Synthesis with Low Overlap](<https://bmvc2024.org/proceedings/207/>) | [Code](https://github.com/tberriel/FeatSplat) | 15 |
-| CVPR | [GPS-Gaussian: Generalizable Pixel-wise 3D Gaussian Splatting for Real-time Human Novel View Synthesis](<https://openaccess.thecvf.com/content/CVPR2024/html/Zheng_GPS-Gaussian_Generalizable_Pixel-wise_3D_Gaussian_Splatting_for_Real-time_Human_Novel_CVPR_2024_paper.html>) | [Code](https://github.com/aipixel/GPS-Gaussian) | 632 |
+| CVPR | [GPS-Gaussian: Generalizable Pixel-wise 3D Gaussian Splatting for Real-time Human Novel View Synthesis](<https://openaccess.thecvf.com/content/CVPR2024/html/Zheng_GPS-Gaussian_Generalizable_Pixel-wise_3D_Gaussian_Splatting_for_Real-time_Human_Novel_CVPR_2024_paper.html>) | [Code](https://github.com/aipixel/GPS-Gaussian) | 633 |
 | CVPR | [pixelSplat: 3D Gaussian Splats from Image Pairs for Scalable Generalizable 3D Reconstruction](<https://openaccess.thecvf.com/content/CVPR2024/html/Charatan_pixelSplat_3D_Gaussian_Splats_from_Image_Pairs_for_Scalable_Generalizable_CVPR_2024_paper.html>) | [Code](https://github.com/dcharatan/pixelsplat) | 1,289 |
-| CVPR | [Splatter Image: Ultra-Fast Single-View 3D Reconstruction](<https://openaccess.thecvf.com/content/CVPR2024/html/Szymanowicz_Splatter_Image_Ultra-Fast_Single-View_3D_Reconstruction_CVPR_2024_paper.html>) | [Code](https://github.com/szymanowiczs/splatter-image) | 1,117 |
+| CVPR | [Splatter Image: Ultra-Fast Single-View 3D Reconstruction](<https://openaccess.thecvf.com/content/CVPR2024/html/Szymanowicz_Splatter_Image_Ultra-Fast_Single-View_3D_Reconstruction_CVPR_2024_paper.html>) | [Code](https://github.com/szymanowiczs/splatter-image) | 1,118 |
 | CVPR | [Triplane Meets Gaussian Splatting: Fast and Generalizable Single-View 3D Reconstruction with Transformers](<https://openaccess.thecvf.com/content/CVPR2024/html/Zou_Triplane_Meets_Gaussian_Splatting_Fast_and_Generalizable_Single-View_3D_Reconstruction_CVPR_2024_paper.html>) | [Code](https://github.com/VAST-AI-Research/TriplaneGaussian) | 927 |
 | ECCV | [G3R: Gradient Guided Generalizable Reconstruction](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/992_ECCV_2024_paper.php>) | — | — |
 | ECCV | [Generalizable Human Gaussians for Sparse View Synthesis](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10096_ECCV_2024_paper.php>) | — | — |
@@ -268,7 +270,7 @@
 | ECCV | [GSD: View-Guided Gaussian Splatting Diffusion for 3D Reconstruction](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10117_ECCV_2024_paper.php>) | — | — |
 | ECCV | [latentSplat: Autoencoding Variational Gaussians for Fast Generalizable 3D Reconstruction](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/11950_ECCV_2024_paper.php>) | [Code](https://github.com/Chrixtar/latentsplat) | 242 |
 | ECCV | [LGM: Large Multi-View Gaussian Model for High-Resolution 3D Content Creation](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/465_ECCV_2024_paper.php>) | [Code](https://github.com/3DTopia/LGM) | 2,127 |
-| ECCV | [MVSGaussian: Fast Generalizable Gaussian Splatting Reconstruction from Multi-View Stereo](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/2662_ECCV_2024_paper.php>) | [Code](https://github.com/TQTQliu/MVSGaussian) | 568 |
+| ECCV | [MVSGaussian: Fast Generalizable Gaussian Splatting Reconstruction from Multi-View Stereo](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/2662_ECCV_2024_paper.php>) | [Code](https://github.com/TQTQliu/MVSGaussian) | 569 |
 | ECCV | [MVSplat: Efficient 3D Gaussian Splatting from Sparse Multi-View Images](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/3187_ECCV_2024_paper.php>) | [Code](https://github.com/donydchen/mvsplat) | 1,329 |
 | ECCV | [PFGS: High Fidelity Point Cloud Rendering via Feature Splatting](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10987_ECCV_2024_paper.php>) | [Code](https://github.com/Mercerai/PFGS) | 42 |
 | ICML | [EvGGS: A Collaborative Learning Framework for Event-based Generalizable Gaussian Splatting](<https://proceedings.mlr.press/v235/wang24w.html>) | [Code](https://github.com/Mercerai/EvGGS) | 38 |
@@ -285,9 +287,9 @@
 
 </details>
 
-<details><summary>2025 · 539 papers</summary>
+<details><summary>2025 · 577 papers</summary>
 
-#### Per-scene optimization (333)
+#### Per-scene optimization (340)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
@@ -332,12 +334,13 @@
 | BMVC | [Part Segmentation and Motion Estimation for Articulated Objects with Dynamic 3D Gaussians](<https://bmvc2025.bmva.org/proceedings/12/>) | — | — |
 | BMVC | [Temporally Compressed 3D Gaussian Splatting for Dynamic Scenes](<https://bmvc2025.bmva.org/proceedings/543/>) | [Code](https://github.com/saqibjaved1/TC3DGS) | 13 |
 | CVPR | [3D-HGS: 3D Half-Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Li_3D-HGS_3D_Half-Gaussian_Splatting_CVPR_2025_paper.html>) | — | — |
-| CVPR | [3DGUT: Enabling Distorted Cameras and Secondary Rays in Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Wu_3DGUT_Enabling_Distorted_Cameras_and_Secondary_Rays_in_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/nv-tlabs/3dgrut) | 2,527 |
+| CVPR | [3DGUT: Enabling Distorted Cameras and Secondary Rays in Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Wu_3DGUT_Enabling_Distorted_Cameras_and_Secondary_Rays_in_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/nv-tlabs/3dgrut) | 2,529 |
 | CVPR | [ActiveGAMER: Active GAussian Mapping through Efficient Rendering](<https://openaccess.thecvf.com/content/CVPR2025/html/Chen_ActiveGAMER_Active_GAussian_Mapping_through_Efficient_Rendering_CVPR_2025_paper.html>) | [Code](https://github.com/oppo-us-research/ActiveGAMER) | 47 |
 | CVPR | [ArticulatedGS: Self-supervised Digital Twin Modeling of Articulated Objects using 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Guo_ArticulatedGS_Self-supervised_Digital_Twin_Modeling_of_Articulated_Objects_using_3D_CVPR_2025_paper.html>) | — | — |
 | CVPR | [BARD-GS: Blur-Aware Reconstruction of Dynamic Scenes via Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Lu_BARD-GS_Blur-Aware_Reconstruction_of_Dynamic_Scenes_via_Gaussian_Splatting_CVPR_2025_paper.html>) | — | — |
 | CVPR | [BIGS: Bimanual Category-agnostic Interaction Reconstruction from Monocular Videos via 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/On_BIGS_Bimanual_Category-agnostic_Interaction_Reconstruction_from_Monocular_Videos_via_3D_CVPR_2025_paper.html>) | [Code](https://github.com/On-JungWoan/BIGS) | 40 |
-| CVPR | [CoCoGaussian: Leveraging Circle of Confusion for Gaussian Splatting from Defocused Images](<https://openaccess.thecvf.com/content/CVPR2025/html/Lee_CoCoGaussian_Leveraging_Circle_of_Confusion_for_Gaussian_Splatting_from_Defocused_CVPR_2025_paper.html>) | [Code](https://github.com/Jho-Yonsei/CoCoGaussian) | 49 |
+| CVPR | [Blurred LiDAR for Sharper 3D: Robust Handheld 3D Scanning with Diffuse LiDAR and RGB](<https://openaccess.thecvf.com/content/CVPR2025/html/Behari_Blurred_LiDAR_for_Sharper_3D_Robust_Handheld_3D_Scanning_with_CVPR_2025_paper.html>) | — | — |
+| CVPR | [CoCoGaussian: Leveraging Circle of Confusion for Gaussian Splatting from Defocused Images](<https://openaccess.thecvf.com/content/CVPR2025/html/Lee_CoCoGaussian_Leveraging_Circle_of_Confusion_for_Gaussian_Splatting_from_Defocused_CVPR_2025_paper.html>) | [Code](https://github.com/Jho-Yonsei/CoCoGaussian) | 48 |
 | CVPR | [CoMapGS: Covisibility Map-based Gaussian Splatting for Sparse Novel View Synthesis](<https://openaccess.thecvf.com/content/CVPR2025/html/Jang_CoMapGS_Covisibility_Map-based_Gaussian_Splatting_for_Sparse_Novel_View_Synthesis_CVPR_2025_paper.html>) | — | — |
 | CVPR | [Creating Your Editable 3D Photorealistic Avatar with Tetrahedron-constrained Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Liu_Creating_Your_Editable_3D_Photorealistic_Avatar_with_Tetrahedron-constrained_Gaussian_Splatting_CVPR_2025_paper.html>) | — | — |
 | CVPR | [DashGaussian: Optimizing 3D Gaussian Splatting in 200 Seconds](<https://openaccess.thecvf.com/content/CVPR2025/html/Chen_DashGaussian_Optimizing_3D_Gaussian_Splatting_in_200_Seconds_CVPR_2025_paper.html>) | [Code](https://github.com/YouyuChen0207/DashGaussian) | 156 |
@@ -354,12 +357,13 @@
 | CVPR | [FlashGS: Efficient 3D Gaussian Splatting for Large-scale and High-resolution Rendering](<https://openaccess.thecvf.com/content/CVPR2025/html/Feng_FlashGS_Efficient_3D_Gaussian_Splatting_for_Large-scale_and_High-resolution_Rendering_CVPR_2025_paper.html>) | [Code](https://github.com/InternLandMark/FlashGS) | 230 |
 | CVPR | [FlexGS: Train Once, Deploy Everywhere with Many-in-One Flexible 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Liu_FlexGS_Train_Once_Deploy_Everywhere_with_Many-in-One_Flexible_3D_Gaussian_CVPR_2025_paper.html>) | [Code](https://github.com/LiuHengyu321/FlexGS) | 50 |
 | CVPR | [FreeTimeGS: Free Gaussian Primitives at Anytime Anywhere for Dynamic Scene Reconstruction](<https://openaccess.thecvf.com/content/CVPR2025/html/Wang_FreeTimeGS_Free_Gaussian_Primitives_at_Anytime_Anywhere_for_Dynamic_Scene_CVPR_2025_paper.html>) | — | — |
-| CVPR | [GaussHDR: High Dynamic Range Gaussian Splatting via Learning Unified 3D and 2D Local Tone Mapping](<https://openaccess.thecvf.com/content/CVPR2025/html/Liu_GaussHDR_High_Dynamic_Range_Gaussian_Splatting_via_Learning_Unified_3D_CVPR_2025_paper.html>) | [Code](https://github.com/LiuJF1226/GaussHDR) | 51 |
+| CVPR | [GaussHDR: High Dynamic Range Gaussian Splatting via Learning Unified 3D and 2D Local Tone Mapping](<https://openaccess.thecvf.com/content/CVPR2025/html/Liu_GaussHDR_High_Dynamic_Range_Gaussian_Splatting_via_Learning_Unified_3D_CVPR_2025_paper.html>) | [Code](https://github.com/LiuJF1226/GaussHDR) | 52 |
 | CVPR | [Gaussian Eigen Models for Human Heads](<https://openaccess.thecvf.com/content/CVPR2025/html/Zielonka_Gaussian_Eigen_Models_for_Human_Heads_CVPR_2025_paper.html>) | [Code](https://github.com/Zielon/GEM) | 57 |
-| CVPR | [Gaussian Splatting for Efficient Satellite Image Photogrammetry](<https://openaccess.thecvf.com/content/CVPR2025/html/Aira_Gaussian_Splatting_for_Efficient_Satellite_Image_Photogrammetry_CVPR_2025_paper.html>) | [Code](https://github.com/mezzelfo/EOGS) | 57 |
+| CVPR | [Gaussian Splatting for Efficient Satellite Image Photogrammetry](<https://openaccess.thecvf.com/content/CVPR2025/html/Aira_Gaussian_Splatting_for_Efficient_Satellite_Image_Photogrammetry_CVPR_2025_paper.html>) | [Code](https://github.com/mezzelfo/EOGS) | 58 |
 | CVPR | [GaussianSpa: An "Optimizing-Sparsifying" Simplification Framework for Compact and High-Quality 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_GaussianSpa_An_Optimizing-Sparsifying_Simplification_Framework_for_Compact_and_High-Quality_3D_CVPR_2025_paper.html>) | [Code](https://github.com/noodle-lab/GaussianSpa) | 106 |
 | CVPR | [GaussianUDF: Inferring Unsigned Distance Functions through 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Li_GaussianUDF_Inferring_Unsigned_Distance_Functions_through_3D_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/lisj575/GaussianUDF) | 52 |
 | CVPR | [GauSTAR: Gaussian Surface Tracking and Reconstruction](<https://openaccess.thecvf.com/content/CVPR2025/html/Zheng_GauSTAR_Gaussian_Surface_Tracking_and_Reconstruction_CVPR_2025_paper.html>) | [Code](https://github.com/eth-ait/GauSTAR) | 100 |
+| CVPR | [Geometry Field Splatting with Gaussian Surfels](<https://openaccess.thecvf.com/content/CVPR2025/html/Jiang_Geometry_Field_Splatting_with_Gaussian_Surfels_CVPR_2025_paper.html>) | [Code](https://github.com/RaymondJiangkw/GFSGS) | 75 |
 | CVPR | [GIFStream: 4D Gaussian-based Immersive Video with Feature Stream](<https://openaccess.thecvf.com/content/CVPR2025/html/Li_GIFStream_4D_Gaussian-based_Immersive_Video_with_Feature_Stream_CVPR_2025_paper.html>) | — | — |
 | CVPR | [GPAvatar: High-fidelity Head Avatars by Learning Efficient Gaussian Projections](<https://openaccess.thecvf.com/content/CVPR2025/html/Feng_GPAvatar_High-fidelity_Head_Avatars_by_Learning_Efficient_Gaussian_Projections_CVPR_2025_paper.html>) | — | — |
 | CVPR | [Hardware-Rasterized Ray-Based Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Bulo_Hardware-Rasterized_Ray-Based_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/facebookresearch/vkraygs) | 79 |
@@ -384,7 +388,7 @@
 | CVPR | [ODHSR: Online Dense 3D Reconstruction of Humans and Scenes from Monocular Videos](<https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_ODHSR_Online_Dense_3D_Reconstruction_of_Humans_and_Scenes_from_CVPR_2025_paper.html>) | [Code](https://github.com/eth-ait/ODHSR) | 45 |
 | CVPR | [PGC: Physics-Based Gaussian Cloth from a Single Pose](<https://openaccess.thecvf.com/content/CVPR2025/html/Guo_PGC_Physics-Based_Gaussian_Cloth_from_a_Single_Pose_CVPR_2025_paper.html>) | — | — |
 | CVPR | [POp-GS: Next Best View in 3D-Gaussian Splatting with P-Optimality](<https://openaccess.thecvf.com/content/CVPR2025/html/Wilson_POp-GS_Next_Best_View_in_3D-Gaussian_Splatting_with_P-Optimality_CVPR_2025_paper.html>) | — | — |
-| CVPR | [PUP 3D-GS: Principled Uncertainty Pruning for 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Hanson_PUP_3D-GS_Principled_Uncertainty_Pruning_for_3D_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/j-alex-hanson/gaussian-splatting-pup) | 160 |
+| CVPR | [PUP 3D-GS: Principled Uncertainty Pruning for 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Hanson_PUP_3D-GS_Principled_Uncertainty_Pruning_for_3D_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/j-alex-hanson/gaussian-splatting-pup) | 161 |
 | CVPR | [Ref-GS: Directional Factorization for 2D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_Ref-GS_Directional_Factorization_for_2D_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/YoujiaZhang/Ref-GS) | 101 |
 | CVPR | [RNG: Relightable Neural Gaussians](<https://openaccess.thecvf.com/content/CVPR2025/html/Fan_RNG_Relightable_Neural_Gaussians_CVPR_2025_paper.html>) | [Code](https://github.com/sssssy/RNG_release) | 39 |
 | CVPR | [Seeing A 3D World in A Grain of Sand](<https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_Seeing_A_3D_World_in_A_Grain_of_Sand_CVPR_2025_paper.html>) | — | — |
@@ -393,13 +397,14 @@
 | CVPR | [SpecTRe-GS: Modeling Highly Specular Surfaces with Reflected Nearby Objects by Tracing Rays in 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Tang_SpecTRe-GS_Modeling_Highly_Specular_Surfaces_with_Reflected_Nearby_Objects_by_CVPR_2025_paper.html>) | — | — |
 | CVPR | [SpectroMotion: Dynamic 3D Reconstruction of Specular Scenes](<https://openaccess.thecvf.com/content/CVPR2025/html/Fan_SpectroMotion_Dynamic_3D_Reconstruction_of_Specular_Scenes_CVPR_2025_paper.html>) | [Code](https://github.com/cdfan0627/SpectroMotion) | 9 |
 | CVPR | [Speedy-Splat: Fast 3D Gaussian Splatting with Sparse Pixels and Sparse Primitives](<https://openaccess.thecvf.com/content/CVPR2025/html/Hanson_Speedy-Splat_Fast_3D_Gaussian_Splatting_with_Sparse_Pixels_and_Sparse_CVPR_2025_paper.html>) | [Code](https://github.com/j-alex-hanson/speedy-splat) | 365 |
-| CVPR | [SplatAD: Real-Time Lidar and Camera Rendering with 3D Gaussian Splatting for Autonomous Driving](<https://openaccess.thecvf.com/content/CVPR2025/html/Hess_SplatAD_Real-Time_Lidar_and_Camera_Rendering_with_3D_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/carlinds/splatad) | 442 |
+| CVPR | [SplatAD: Real-Time Lidar and Camera Rendering with 3D Gaussian Splatting for Autonomous Driving](<https://openaccess.thecvf.com/content/CVPR2025/html/Hess_SplatAD_Real-Time_Lidar_and_Camera_Rendering_with_3D_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/carlinds/splatad) | 443 |
 | CVPR | [SplatFlow: Self-Supervised Dynamic Gaussian Splatting in Neural Motion Flow Field for Autonomous Driving](<https://openaccess.thecvf.com/content/CVPR2025/html/Sun_SplatFlow_Self-Supervised_Dynamic_Gaussian_Splatting_in_Neural_Motion_Flow_Field_CVPR_2025_paper.html>) | — | — |
 | CVPR | [SplineGS: Robust Motion-Adaptive Spline for Real-Time Dynamic 3D Gaussians from Monocular Video](<https://openaccess.thecvf.com/content/CVPR2025/html/Park_SplineGS_Robust_Motion-Adaptive_Spline_for_Real-Time_Dynamic_3D_Gaussians_from_CVPR_2025_paper.html>) | [Code](https://github.com/KAIST-VICLab/SplineGS) | 201 |
 | CVPR | [Steepest Descent Density Control for Compact 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Wang_Steepest_Descent_Density_Control_for_Compact_3D_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/facebookresearch/SteepGS) | 112 |
 | CVPR | [SVG-IR: Spatially-Varying Gaussian Splatting for Inverse Rendering](<https://openaccess.thecvf.com/content/CVPR2025/html/Sun_SVG-IR_Spatially-Varying_Gaussian_Splatting_for_Inverse_Rendering_CVPR_2025_paper.html>) | [Code](https://github.com/learner-shx/SVG-IR) | 44 |
 | CVPR | [TaoAvatar: Real-Time Lifelike Full-Body Talking Avatars for Augmented Reality via 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Chen_TaoAvatar_Real-Time_Lifelike_Full-Body_Talking_Avatars_for_Augmented_Reality_via_CVPR_2025_paper.html>) | — | — |
 | CVPR | [Textured Gaussians for Enhanced 3D Scene Appearance Modeling](<https://openaccess.thecvf.com/content/CVPR2025/html/Chao_Textured_Gaussians_for_Enhanced_3D_Scene_Appearance_Modeling_CVPR_2025_paper.html>) | [Code](https://github.com/bchao1/textured_gaussians) | 111 |
+| CVPR | [Thin-Shell-SfT: Fine-Grained Monocular Non-rigid 3D Surface Tracking with Neural Deformation Fields](<https://openaccess.thecvf.com/content/CVPR2025/html/Kairanda_Thin-Shell-SfT_Fine-Grained_Monocular_Non-rigid_3D_Surface_Tracking_with_Neural_Deformation_CVPR_2025_paper.html>) | — | — |
 | CVPR | [Time of the Flight of the Gaussians: Optimizing Depth Indirectly in Dynamic Radiance Fields](<https://openaccess.thecvf.com/content/CVPR2025/html/Li_Time_of_the_Flight_of_the_Gaussians_Optimizing_Depth_Indirectly_CVPR_2025_paper.html>) | [Code](https://github.com/brownvc/gftorf) | 11 |
 | CVPR | [USP-Gaussian: Unifying Spike-based Image Reconstruction, Pose Correction and Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Chen_USP-Gaussian_Unifying_Spike-based_Image_Reconstruction_Pose_Correction_and_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/chenkang455/USP-Gaussian) | 30 |
 | CVPR | [Volumetrically Consistent 3D Gaussian Rasterization](<https://openaccess.thecvf.com/content/CVPR2025/html/Talegaonkar_Volumetrically_Consistent_3D_Gaussian_Rasterization_CVPR_2025_paper.html>) | [Code](https://github.com/chinmay0301ucsd/Vol3DGS) | 99 |
@@ -423,6 +428,7 @@
 | ICCV | [CoMoGaussian: Continuous Motion-Aware Gaussian Splatting from Motion-Blurred Images](<https://openaccess.thecvf.com/content/ICCV2025/html/Lee_CoMoGaussian_Continuous_Motion-Aware_Gaussian_Splatting_from_Motion-Blurred_Images_ICCV_2025_paper.html>) | [Code](https://github.com/Jho-Yonsei/CoMoGaussian) | 58 |
 | ICCV | [ContraGS: Codebook-Condensed and Trainable Gaussian Splatting for Fast, Memory-Efficient Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Durvasula_ContraGS_Codebook-Condensed_and_Trainable_Gaussian_Splatting_for_Fast_Memory-Efficient_Reconstruction_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Curve-Aware Gaussian Splatting for 3D Parametric Curve Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Gao_Curve-Aware_Gaussian_Splatting_for_3D_Parametric_Curve_Reconstruction_ICCV_2025_paper.html>) | — | — |
+| ICCV | [DASH: 4D Hash Encoding with Self-Supervised Decomposition for Real-Time Dynamic Scene Rendering](<https://openaccess.thecvf.com/content/ICCV2025/html/Chen_DASH_4D_Hash_Encoding_with_Self-Supervised_Decomposition_for_Real-Time_Dynamic_ICCV_2025_paper.html>) | [Code](https://github.com/chenj02/DASH) | 31 |
 | ICCV | [DeGauss: Dynamic-Static Decomposition with Gaussian Splatting for Distractor-free 3D Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Wang_DeGauss_Dynamic-Static_Decomposition_with_Gaussian_Splatting_for_Distractor-free_3D_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/BatFaceWayne/DeGauss) | 83 |
 | ICCV | [Discretized Gaussian Representation for Tomographic Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Wu_Discretized_Gaussian_Representation_for_Tomographic_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/wskingdom/DGR) | 24 |
 | ICCV | [DyGS-SLAM: Real-Time Accurate Localization and Gaussian Reconstruction for Dynamic Scenes](<https://openaccess.thecvf.com/content/ICCV2025/html/Hu_DyGS-SLAM_Real-Time_Accurate_Localization_and_Gaussian_Reconstruction_for_Dynamic_Scenes_ICCV_2025_paper.html>) | — | — |
@@ -445,17 +451,18 @@
 | ICCV | [InsideOut: Integrated RGB-Radiative Gaussian Splatting for Comprehensive 3D Object Representation](<https://openaccess.thecvf.com/content/ICCV2025/html/Lee_InsideOut_Integrated_RGB-Radiative_Gaussian_Splatting_for_Comprehensive_3D_Object_Representation_ICCV_2025_paper.html>) | — | — |
 | ICCV | [InteractAvatar: Modeling Hand-Face Interaction in Photorealistic Avatars with Deformable Gaussians](<https://openaccess.thecvf.com/content/ICCV2025/html/Chen_InteractAvatar_Modeling_Hand-Face_Interaction_in_Photorealistic_Avatars_with_Deformable_Gaussians_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Joint Semantic and Rendering Enhancements in 3D Gaussian Modeling with Anisotropic Local Encoding](<https://openaccess.thecvf.com/content/ICCV2025/html/He_Joint_Semantic_and_Rendering_Enhancements_in_3D_Gaussian_Modeling_with_ICCV_2025_paper.html>) | — | — |
+| ICCV | [LocalDyGS: Multi-view Global Dynamic Scene Modeling via Adaptive Local Implicit Feature Decoupling](<https://openaccess.thecvf.com/content/ICCV2025/html/Wu_LocalDyGS_Multi-view_Global_Dynamic_Scene_Modeling_via_Adaptive_Local_Implicit_ICCV_2025_paper.html>) | — | — |
 | ICCV | [MaGS: Reconstructing and Simulating Dynamic 3D Objects with Mesh-adsorbed Gaussian Splatting](<https://openaccess.thecvf.com/content/ICCV2025/html/Ma_MaGS_Reconstructing_and_Simulating_Dynamic_3D_Objects_with_Mesh-adsorbed_Gaussian_ICCV_2025_paper.html>) | [Code](https://github.com/wcwac/MaGS) | 104 |
 | ICCV | [MEGA: Memory-Efficient 4D Gaussian Splatting for Dynamic Scenes](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_MEGA_Memory-Efficient_4D_Gaussian_Splatting_for_Dynamic_Scenes_ICCV_2025_paper.html>) | [Code](https://github.com/Xinjie-Q/MEGA) | 60 |
 | ICCV | [MGSR: 2D/3D Mutual-boosted Gaussian Splatting for High-fidelity Surface Reconstruction under Various Light Conditions](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_MGSR_2D3D_Mutual-boosted_Gaussian_Splatting_for_High-fidelity_Surface_Reconstruction_under_ICCV_2025_paper.html>) | [Code](https://github.com/TsingyuanChou/MGSR) | 26 |
 | ICCV | [Momentum-GS: Momentum Gaussian Self-Distillation for High-Quality Large Scene Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Fan_Momentum-GS_Momentum_Gaussian_Self-Distillation_for_High-Quality_Large_Scene_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/Jixuan-Fan/Momentum-GS) | 174 |
 | ICCV | [NeRF Is a Valuable Assistant for 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Neural Shell Texture Splatting: More Details and Fewer Primitives](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_Neural_Shell_Texture_Splatting_More_Details_and_Fewer_Primitives_ICCV_2025_paper.html>) | — | — |
-| ICCV | [ObjectGS: Object-aware Scene Reconstruction and Scene Understanding via Gaussian Splatting](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhu_ObjectGS_Object-aware_Scene_Reconstruction_and_Scene_Understanding_via_Gaussian_Splatting_ICCV_2025_paper.html>) | [Code](https://github.com/RuijieZhu94/ObjectGS) | 150 |
+| ICCV | [ObjectGS: Object-aware Scene Reconstruction and Scene Understanding via Gaussian Splatting](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhu_ObjectGS_Object-aware_Scene_Reconstruction_and_Scene_Understanding_via_Gaussian_Splatting_ICCV_2025_paper.html>) | [Code](https://github.com/RuijieZhu94/ObjectGS) | 151 |
 | ICCV | [OccluGaussian: Occlusion-Aware Gaussian Splatting for Large Scene Reconstruction and Rendering](<https://openaccess.thecvf.com/content/ICCV2025/html/Liu_OccluGaussian_Occlusion-Aware_Gaussian_Splatting_for_Large_Scene_Reconstruction_and_Rendering_ICCV_2025_paper.html>) | [Code](https://github.com/OccluGaussian/OccluGaussian) | 14 |
 | ICCV | [OCSplats: Observation Completeness Quantification and Label Noise Separation in 3DGS](<https://openaccess.thecvf.com/content/ICCV2025/html/Ling_OCSplats_Observation_Completeness_Quantification_and_Label_Noise_Separation_in_3DGS_ICCV_2025_paper.html>) | [Code](https://github.com/HanLingsgjk/OCSplats) | 3 |
 | ICCV | [Outdoor Monocular SLAM with Global Scale-Consistent 3D Gaussian Pointmaps](<https://openaccess.thecvf.com/content/ICCV2025/html/Cheng_Outdoor_Monocular_SLAM_with_Global_Scale-Consistent_3D_Gaussian_Pointmaps_ICCV_2025_paper.html>) | [Code](https://github.com/3DAgentWorld/S3PO-GS) | 137 |
-| ICCV | [PhysTwin: Physics-Informed Reconstruction and Simulation of Deformable Objects from Videos](<https://openaccess.thecvf.com/content/ICCV2025/html/Jiang_PhysTwin_Physics-Informed_Reconstruction_and_Simulation_of_Deformable_Objects_from_Videos_ICCV_2025_paper.html>) | [Code](https://github.com/Jianghanxiao/PhysTwin) | 497 |
+| ICCV | [PhysTwin: Physics-Informed Reconstruction and Simulation of Deformable Objects from Videos](<https://openaccess.thecvf.com/content/ICCV2025/html/Jiang_PhysTwin_Physics-Informed_Reconstruction_and_Simulation_of_Deformable_Objects_from_Videos_ICCV_2025_paper.html>) | [Code](https://github.com/Jianghanxiao/PhysTwin) | 498 |
 | ICCV | [PolGS: Polarimetric Gaussian Splatting for Fast Reflective Surface Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Han_PolGS_Polarimetric_Gaussian_Splatting_for_Fast_Reflective_Surface_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/PRIS-CV/PolGS) | 28 |
 | ICCV | [Proactive Scene Decomposition and Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Li_Proactive_Scene_Decomposition_and_Reconstruction_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Quadratic Gaussian Splatting: High Quality Surface Reconstruction with Second-order Geometric Primitives](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_Quadratic_Gaussian_Splatting_High_Quality_Surface_Reconstruction_with_Second-order_Geometric_ICCV_2025_paper.html>) | [Code](https://github.com/will-zzy/QGS) | 192 |
@@ -469,7 +476,9 @@
 | ICCV | [SEHDR: Single-Exposure HDR Novel View Synthesis via 3D Gaussian Bracketing](<https://openaccess.thecvf.com/content/ICCV2025/html/Li_SEHDR_Single-Exposure_HDR_Novel_View_Synthesis_via_3D_Gaussian_Bracketing_ICCV_2025_paper.html>) | [Code](https://github.com/yiyulics/SeHDR) | 6 |
 | ICCV | [Self-Calibrating Gaussian Splatting for Large Field-of-View Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Deng_Self-Calibrating_Gaussian_Splatting_for_Large_Field-of-View_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/denghilbert/Self-Cali-GS) | 151 |
 | ICCV | [Self-Ensembling Gaussian Splatting for Few-Shot Novel View Synthesis](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhao_Self-Ensembling_Gaussian_Splatting_for_Few-Shot_Novel_View_Synthesis_ICCV_2025_paper.html>) | [Code](https://github.com/sailor-z/SE-GS) | 46 |
+| ICCV | [Self-supervised Learning of Hybrid Part-aware 3D Representations of 2D Gaussians and Superquadrics](<https://openaccess.thecvf.com/content/ICCV2025/html/Gao_Self-supervised_Learning_of_Hybrid_Part-aware_3D_Representations_of_2D_Gaussians_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Sequential Gaussian Avatars with Hierarchical Motion Context](<https://openaccess.thecvf.com/content/ICCV2025/html/Xu_Sequential_Gaussian_Avatars_with_Hierarchical_Motion_Context_ICCV_2025_paper.html>) | [Code](https://github.com/zezeaaa/SeqAvatar) | 22 |
+| ICCV | [SketchSplat: 3D Edge Reconstruction via Differentiable Multi-view Sketch Splatting](<https://openaccess.thecvf.com/content/ICCV2025/html/Ying_SketchSplat_3D_Edge_Reconstruction_via_Differentiable_Multi-view_Sketch_Splatting_ICCV_2025_paper.html>) | — | — |
 | ICCV | [SplArt: Articulation Estimation and Part-Level Reconstruction with 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/ICCV2025/html/Lin_SplArt_Articulation_Estimation_and_Part-Level_Reconstruction_with_3D_Gaussian_Splatting_ICCV_2025_paper.html>) | [Code](https://github.com/ripl/splart) | 32 |
 | ICCV | [Splat-based 3D Scene Reconstruction with Extreme Motion-blur](<https://openaccess.thecvf.com/content/ICCV2025/html/Jang_Splat-based_3D_Scene_Reconstruction_with_Extreme_Motion-blur_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Splat-LOAM: Gaussian Splatting LiDAR Odometry and Mapping](<https://openaccess.thecvf.com/content/ICCV2025/html/Giacomini_Splat-LOAM_Gaussian_Splatting_LiDAR_Odometry_and_Mapping_ICCV_2025_paper.html>) | [Code](https://github.com/rvp-group/Splat-LOAM) | 208 |
@@ -506,7 +515,7 @@
 | ICRA | [Deformable Gaussian Splatting for Efficient and High-Fidelity Reconstruction of Surgical Scenes](<https://doi.org/10.1109/icra55743.2025.11128551>) | — | — |
 | ICRA | [DENSER: 3D Gaussian Splatting for Scene Reconstruction of Dynamic Urban Environments](<https://ieeexplore.ieee.org/document/11127771>) | — | — |
 | ICRA | [FGO-SLAM: Enhancing Gaussian SLAM with Globally Consistent Opacity Radiance Field](<https://doi.org/10.1109/icra55743.2025.11128403>) | — | — |
-| ICRA | [Gaussian-LIC: Real-Time Photo-Realistic SLAM with Gaussian Splatting and LiDAR-Inertial-Camera Fusion](<https://doi.org/10.1109/icra55743.2025.11128712>) | [Code](https://github.com/APRIL-ZJU/Gaussian-LIC) | 705 |
+| ICRA | [Gaussian-LIC: Real-Time Photo-Realistic SLAM with Gaussian Splatting and LiDAR-Inertial-Camera Fusion](<https://doi.org/10.1109/icra55743.2025.11128712>) | [Code](https://github.com/APRIL-ZJU/Gaussian-LIC) | 707 |
 | ICRA | [Hash-GS: Anchor-Based 3D Gaussian Splatting with Multi-Resolution Hash Encoding for Efficient Scene Reconstruction](<https://ieeexplore.ieee.org/document/11128324>) | — | — |
 | ICRA | [HGS-Planner: Hierarchical Planning Framework for Active Scene Reconstruction Using 3D Gaussian Splatting](<https://ieeexplore.ieee.org/document/11127649>) | — | — |
 | ICRA | [Large-Scale Gaussian Splatting SLAM](<https://doi.org/10.1109/icra55743.2025.11128359>) | [Code](https://github.com/lsg-slam/LSG-SLAM) | 57 |
@@ -536,7 +545,7 @@
 | IROS | [GPGS: Geometric Priors for 3D Gaussian Splatting in Structural Environments](<https://doi.org/10.1109/iros60139.2025.11247045>) | — | — |
 | IROS | [GS-SDF: LiDAR-Augmented Gaussian Splatting and Neural SDF for Geometrically Consistent Rendering and Reconstruction](<https://doi.org/10.1109/iros60139.2025.11246239>) | [Code](https://github.com/hku-mars/GS-SDF) | 552 |
 | IROS (program) | [LI-GS: Gaussian Splatting with LiDAR Incorporated for Accurate Large-Scale Reconstruction](<https://ras.papercept.net/conferences/conferences/IROS25/program/IROS25_ContentListWeb_3.html#thct18_05>) | — | — |
-| IROS (program) | [LiV-GS: LiDAR-Vision Integration for 3D Gaussian Splatting SLAM in Outdoor Environments](<https://ras.papercept.net/conferences/conferences/IROS25/program/IROS25_ContentListWeb_3.html#thdt18_07>) | — | — |
+| IROS (program) | [LiV-GS: LiDAR-Vision Integration for 3D Gaussian Splatting SLAM in Outdoor Environments](<https://ras.papercept.net/conferences/conferences/IROS25/program/IROS25_ContentListWeb_3.html#thdt18_07>) | [Code](https://github.com/IAMXII/LiV-GS) | 3 |
 | IROS | [LOG-SLAM: Large-Scale Outdoor Gaussian SLAM for Dense Mapping and Loop Closure in Kilometer-Scale Scene Reconstruction](<https://ieeexplore.ieee.org/document/11246421>) | — | — |
 | IROS | [MAD-GS: 3D Gaussian Splatting for Motion and Defocus Images in Robotic Vision](<https://doi.org/10.1109/iros60139.2025.11247629>) | — | — |
 | IROS | [MeGS-SLAM: Memory Efficient Gaussian Splatting SLAM with Graph Signal Processing](<https://doi.org/10.1109/iros60139.2025.11246063>) | — | — |
@@ -609,13 +618,13 @@
 | SIGGRAPH Asia | [EGG-Fusion: Efficient 3D Reconstruction with Geometry-aware Gaussian Surfel on the Fly](<https://doi.org/10.1145/3757377.3763878>) | [Code](https://github.com/panxkun/eggfusion) | 96 |
 | SIGGRAPH Asia | [Inverse Radiative Transport for Infrared Scenes with Gaussian Primitives](<https://doi.org/10.1145/3757377.3763938>) | [Code](https://github.com/desmondlzy/higs) | 7 |
 | SIGGRAPH Asia | [JumpingGS: Level-jump 3D Gaussian Representation for Delicate Textures in Aerial Large-scale Scene Rendering](<https://doi.org/10.1145/3763347>) | — | — |
-| SIGGRAPH Asia | [MILo: Mesh-In-the-Loop Gaussian Splatting for Detailed and Efficient Surface Reconstruction](<https://doi.org/10.1145/3763339>) | [Code](https://github.com/Anttwo/MILo) | 553 |
+| SIGGRAPH Asia | [MILo: Mesh-In-the-Loop Gaussian Splatting for Detailed and Efficient Surface Reconstruction](<https://doi.org/10.1145/3763339>) | [Code](https://github.com/Anttwo/MILo) | 554 |
 | SIGGRAPH Asia | [Neural Texture Splatting: Expressive 3D Gaussian Splatting for View Synthesis, Geometry, and Dynamic Reconstruction](<https://doi.org/10.1145/3757377.3763957>) | [Code](https://github.com/19reborn/neural-texture-splatting) | 38 |
 | SIGGRAPH Asia | [SOF: Sorted Opacity Fields for Fast Unbounded Surface Reconstruction](<https://doi.org/10.1145/3757377.3763933>) | [Code](https://github.com/r4dl/SOF) | 24 |
 | SIGGRAPH Asia | [Spectral-GS: Taming 3D Gaussian Splatting with Spectral Entropy](<https://doi.org/10.1145/3757377.3763907>) | — | — |
 | SIGGRAPH Asia | [Topology-Aware Optimization of Gaussian Primitives for Human-Centric Volumetric Videos](<https://doi.org/10.1145/3757377.3763975>) | — | — |
 | WACV | [Adaptive and Temporally Consistent Gaussian Surfels for Multi-View Dynamic Reconstruction](<https://openaccess.thecvf.com/content/WACV2025/html/Chen_Adaptive_and_Temporally_Consistent_Gaussian_Surfels_for_Multi-View_Dynamic_Reconstruction_WACV_2025_paper.html>) | [Code](https://github.com/fraunhoferhhi/AT-GS) | 91 |
-| WACV | [EdgeGaussians - 3D Edge Mapping via Gaussian Splatting](<https://openaccess.thecvf.com/content/WACV2025/html/Chelani_EdgeGaussians_-_3D_Edge_Mapping_via_Gaussian_Splatting_WACV_2025_paper.html>) | [Code](https://github.com/kunalchelani/EdgeGaussians) | 111 |
+| WACV | [EdgeGaussians - 3D Edge Mapping via Gaussian Splatting](<https://openaccess.thecvf.com/content/WACV2025/html/Chelani_EdgeGaussians_-_3D_Edge_Mapping_via_Gaussian_Splatting_WACV_2025_paper.html>) | [Code](https://github.com/kunalchelani/EdgeGaussians) | 112 |
 | WACV | [ELMGS: Enhancing Memory and Computation Scalability through Compression for 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/WACV2025/html/Ali_ELMGS_Enhancing_Memory_and_Computation_Scalability_through_Compression_for_3D_WACV_2025_paper.html>) | — | — |
 | WACV | [GauFRe: Gaussian Deformation Fields for Real-Time Dynamic Novel View Synthesis](<https://openaccess.thecvf.com/content/WACV2025/html/Liang_GauFRe_Gaussian_Deformation_Fields_for_Real-Time_Dynamic_Novel_View_Synthesis_WACV_2025_paper.html>) | [Code](https://github.com/brownvc/GauFRe) | 20 |
 | WACV | [GStex: Per-Primitive Texturing of 2D Gaussian Splatting for Decoupled Appearance and Geometry Modeling](<https://openaccess.thecvf.com/content/WACV2025/html/Rong_GStex_Per-Primitive_Texturing_of_2D_Gaussian_Splatting_for_Decoupled_Appearance_WACV_2025_paper.html>) | [Code](https://github.com/victor-rong/GStex) | 112 |
@@ -625,12 +634,12 @@
 | WACV | [RayGauss: Volumetric Gaussian-Based Ray Casting for Photorealistic Novel View Synthesis](<https://openaccess.thecvf.com/content/WACV2025/html/Blanc_RayGauss_Volumetric_Gaussian-Based_Ray_Casting_for_Photorealistic_Novel_View_Synthesis_WACV_2025_paper.html>) | — | — |
 | WACV | [SplatFace: Gaussian Splat Face Reconstruction Leveraging an Optimizable Surface](<https://openaccess.thecvf.com/content/WACV2025/html/Luo_SplatFace_Gaussian_Splat_Face_Reconstruction_Leveraging_an_Optimizable_Surface_WACV_2025_paper.html>) | — | — |
 
-#### Fixed-model priors (146)
+#### Fixed-model priors (167)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
 | 3DV | [360-GS: Layout-guided Panoramic Gaussian Splatting For Indoor Roaming](<https://doi.org/10.1109/3dv66043.2025.00101>) | [Code](https://github.com/LeoDarcy/360GS) | 108 |
-| 3DV | [AGS-Mesh: Adaptive Gaussian Splatting and Meshing with Geometric Priors for Indoor Room Reconstruction Using Smartphones](<https://doi.org/10.1109/3dv66043.2025.00104>) | [Code](https://github.com/XuqianRen/AGS_Mesh) | 133 |
+| 3DV | [AGS-Mesh: Adaptive Gaussian Splatting and Meshing with Geometric Priors for Indoor Room Reconstruction Using Smartphones](<https://doi.org/10.1109/3dv66043.2025.00104>) | [Code](https://github.com/XuqianRen/AGS_Mesh) | 134 |
 | 3DV | [DynOMo: Online Point Tracking by Dynamic Online Monocular Gaussian Reconstruction](<https://doi.org/10.1109/3dv66043.2025.00098>) | — | — |
 | 3DV | [EgoGaussian: Dynamic Scene Understanding from Egocentric Video with 3D Gaussian Splatting](<https://doi.org/10.1109/3dv66043.2025.00105>) | [Code](https://github.com/zdwww/EgoGaussian) | 71 |
 | 3DV | [LoopSplat: Loop Closure by Registering 3D Gaussian Splats](<https://doi.org/10.1109/3dv66043.2025.00020>) | [Code](https://github.com/GradientSpaces/LoopSplat) | 404 |
@@ -654,12 +663,14 @@
 | BMVC | [MuDG: Taming Multi-modal Diffusion with Gaussian Splatting for Urban Scene Reconstruction](<https://bmvc2025.bmva.org/proceedings/628/>) | [Code](https://github.com/heiheishuang/MuDG) | 101 |
 | BMVC | [RUSplatting: Robust 3D Gaussian Splatting for Sparse-View Underwater Scene Reconstruction](<https://bmvc2025.bmva.org/proceedings/367/>) | [Code](https://github.com/theflash987/RUSplatting) | 19 |
 | CVPR | [4D-Fly: Fast 4D Reconstruction from a Single Monocular Video](<https://openaccess.thecvf.com/content/CVPR2025/html/Wu_4D-Fly_Fast_4D_Reconstruction_from_a_Single_Monocular_Video_CVPR_2025_paper.html>) | — | — |
+| CVPR | [CAT4D: Create Anything in 4D with Multi-View Video Diffusion Models](<https://openaccess.thecvf.com/content/CVPR2025/html/Wu_CAT4D_Create_Anything_in_4D_with_Multi-View_Video_Diffusion_Models_CVPR_2025_paper.html>) | — | — |
 | CVPR | [DiET-GS: Diffusion Prior and Event Stream-Assisted Motion Deblurring 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Lee_DiET-GS_Diffusion_Prior_and_Event_Stream-Assisted_Motion_Deblurring_3D_Gaussian_CVPR_2025_paper.html>) | [Code](https://github.com/DiET-GS/DiET-GS) | 59 |
-| CVPR | [DIFIX3D+: Improving 3D Reconstructions with Single-Step Diffusion Models](<https://openaccess.thecvf.com/content/CVPR2025/html/Wu_DIFIX3D_Improving_3D_Reconstructions_with_Single-Step_Diffusion_Models_CVPR_2025_paper.html>) | [Code](https://github.com/nv-tlabs/Difix3D) | 1,332 |
+| CVPR | [DIFIX3D+: Improving 3D Reconstructions with Single-Step Diffusion Models](<https://openaccess.thecvf.com/content/CVPR2025/html/Wu_DIFIX3D_Improving_3D_Reconstructions_with_Single-Step_Diffusion_Models_CVPR_2025_paper.html>) | [Code](https://github.com/nv-tlabs/Difix3D) | 1,333 |
 | CVPR | [Disco4D: Disentangled 4D Human Generation and Animation from a Single Image](<https://openaccess.thecvf.com/content/CVPR2025/html/Pang_Disco4D_Disentangled_4D_Human_Generation_and_Animation_from_a_Single_CVPR_2025_paper.html>) | [Code](https://github.com/disco-4d/Disco4D) | 36 |
 | CVPR | [DriveDreamer4D: World Models Are Effective Data Machines for 4D Driving Scene Representation](<https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_DriveDreamer4D_World_Models_Are_Effective_Data_Machines_for_4D_Driving_CVPR_2025_paper.html>) | [Code](https://github.com/GigaAI-research/DriveDreamer4D) | 334 |
 | CVPR | [DroneSplat: 3D Gaussian Splatting for Robust 3D Reconstruction from In-the-Wild Drone Imagery](<https://openaccess.thecvf.com/content/CVPR2025/html/Tang_DroneSplat_3D_Gaussian_Splatting_for_Robust_3D_Reconstruction_from_In-the-Wild_CVPR_2025_paper.html>) | [Code](https://github.com/BITyia/DroneSplat) | 167 |
 | CVPR | [EVPGS: Enhanced View Prior Guidance for Splatting-based Extrapolated View Synthesis](<https://openaccess.thecvf.com/content/CVPR2025/html/Li_EVPGS_Enhanced_View_Prior_Guidance_for_Splatting-based_Extrapolated_View_Synthesis_CVPR_2025_paper.html>) | — | — |
+| CVPR | [Exploiting Deblurring Networks for Radiance Fields](<https://openaccess.thecvf.com/content/CVPR2025/html/Choi_Exploiting_Deblurring_Networks_for_Radiance_Fields_CVPR_2025_paper.html>) | — | — |
 | CVPR | [Feat2GS: Probing Visual Foundation Models with Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Chen_Feat2GS_Probing_Visual_Foundation_Models_with_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/fanegg/Feat2GS) | 235 |
 | CVPR | [FlexDrive: Toward Trajectory Flexibility in Driving Scene Gaussian Splatting Reconstruction and Rendering](<https://openaccess.thecvf.com/content/CVPR2025/html/Zhou_FlexDrive_Toward_Trajectory_Flexibility_in_Driving_Scene_Gaussian_Splatting_Reconstruction_CVPR_2025_paper.html>) | [Code](https://github.com/zhou745/FlexDrive) | 2 |
 | CVPR | [Free360: Layered Gaussian Splatting for Unbounded 360-Degree View Synthesis from Extremely Sparse and Unposed Views](<https://openaccess.thecvf.com/content/CVPR2025/html/Bao_Free360_Layered_Gaussian_Splatting_for_Unbounded_360-Degree_View_Synthesis_from_CVPR_2025_paper.html>) | [Code](https://github.com/chobao/Free360) | 49 |
@@ -670,52 +681,69 @@
 | CVPR | [GS-2DGS: Geometrically Supervised 2DGS for Reflective Object Reconstruction](<https://openaccess.thecvf.com/content/CVPR2025/html/Tong_GS-2DGS_Geometrically_Supervised_2DGS_for_Reflective_Object_Reconstruction_CVPR_2025_paper.html>) | [Code](https://github.com/hirotong/GS2DGS) | 12 |
 | CVPR | [Horizon-GS: Unified 3D Gaussian Splatting for Large-Scale Aerial-to-Ground Scenes](<https://openaccess.thecvf.com/content/CVPR2025/html/Jiang_Horizon-GS_Unified_3D_Gaussian_Splatting_for_Large-Scale_Aerial-to-Ground_Scenes_CVPR_2025_paper.html>) | [Code](https://github.com/Sage-PhysicalAI/HorizonGS) | 169 |
 | CVPR | [IndoorGS: Geometric Cues Guided Gaussian Splatting for Indoor Scene Reconstruction](<https://openaccess.thecvf.com/content/CVPR2025/html/Ruan_IndoorGS_Geometric_Cues_Guided_Gaussian_Splatting_for_Indoor_Scene_Reconstruction_CVPR_2025_paper.html>) | — | — |
+| CVPR | [Instant Gaussian Stream: Fast and Generalizable Streaming of Dynamic Scene Reconstruction via Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Yan_Instant_Gaussian_Stream_Fast_and_Generalizable_Streaming_of_Dynamic_Scene_CVPR_2025_paper.html>) | [Code](https://github.com/yjb6/IGS) | 115 |
+| CVPR | [MAGiC-SLAM: Multi-Agent Gaussian Globally Consistent SLAM](<https://openaccess.thecvf.com/content/CVPR2025/html/Yugay_MAGiC-SLAM_Multi-Agent_Gaussian_Globally_Consistent__SLAM_CVPR_2025_paper.html>) | [Code](https://github.com/VladimirYugay/MAGiC-SLAM) | 343 |
+| CVPR | [MAtCha Gaussians: Atlas of Charts for High-Quality Geometry and Photorealism From Sparse Views](<https://openaccess.thecvf.com/content/CVPR2025/html/Guedon_MAtCha_Gaussians_Atlas_of_Charts_for_High-Quality_Geometry_and_Photorealism_CVPR_2025_paper.html>) | [Code](https://github.com/Anttwo/MAtCha) | 297 |
 | CVPR | [MoSca: Dynamic Gaussian Fusion from Casual Videos via 4D Motion Scaffolds](<https://openaccess.thecvf.com/content/CVPR2025/html/Lei_MoSca_Dynamic_Gaussian_Fusion_from_Casual_Videos_via_4D_Motion_CVPR_2025_paper.html>) | [Code](https://github.com/JiahuiLei/MoSca) | 394 |
 | CVPR | [NexusGS: Sparse View Synthesis with Epipolar Depth Priors in 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Zheng_NexusGS_Sparse_View_Synthesis_with_Epipolar_Depth_Priors_in_3D_CVPR_2025_paper.html>) | [Code](https://github.com/USMizuki/NexusGS) | 74 |
 | CVPR | [ReconDreamer: Crafting World Models for Driving Scene Reconstruction via Online Restoration](<https://openaccess.thecvf.com/content/CVPR2025/html/Ni_ReconDreamer_Crafting_World_Models_for_Driving_Scene_Reconstruction_via_Online_CVPR_2025_paper.html>) | [Code](https://github.com/GigaAI-research/ReconDreamer) | 230 |
 | CVPR | [RestorGS: Depth-aware Gaussian Splatting for Efficient 3D Scene Restoration](<https://openaccess.thecvf.com/content/CVPR2025/html/Qiao_RestorGS_Depth-aware_Gaussian_Splatting_for_Efficient_3D_Scene_Restoration_CVPR_2025_paper.html>) | — | — |
+| CVPR | [RigGS: Rigging of 3D Gaussians for Modeling Articulated Objects in Videos](<https://openaccess.thecvf.com/content/CVPR2025/html/Yao_RigGS_Rigging_of_3D_Gaussians_for_Modeling_Articulated_Objects_in_CVPR_2025_paper.html>) | [Code](https://github.com/yaoyx689/RigGS) | 100 |
 | CVPR | [Robust Multi-Object 4D Generation for In-the-wild Videos](<https://openaccess.thecvf.com/content/CVPR2025/html/Chu_Robust_Multi-Object_4D_Generation_for_In-the-wild_Videos_CVPR_2025_paper.html>) | — | — |
+| CVPR | [S2Gaussian: Sparse-View Super-Resolution 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Wan_S2Gaussian_Sparse-View_Super-Resolution_3D_Gaussian_Splatting_CVPR_2025_paper.html>) | — | — |
 | CVPR | [Scene4U: Hierarchical Layered 3D Scene Reconstruction from Single Panoramic Image for Your Immerse Exploration](<https://openaccess.thecvf.com/content/CVPR2025/html/Huang_Scene4U_Hierarchical_Layered_3D_Scene_Reconstruction_from_Single_Panoramic_Image_CVPR_2025_paper.html>) | — | — |
 | CVPR | [SfM-Free 3D Gaussian Splatting via Hierarchical Training](<https://openaccess.thecvf.com/content/CVPR2025/html/Ji_SfM-Free_3D_Gaussian_Splatting_via_Hierarchical_Training_CVPR_2025_paper.html>) | [Code](https://github.com/jibo27/3DGS_Hierarchical_Training) | 78 |
+| CVPR | [SinGS: Animatable Single-Image Human Gaussian Splats with Kinematic Priors](<https://openaccess.thecvf.com/content/CVPR2025/html/Wu_SinGS_Animatable_Single-Image_Human_Gaussian_Splats_with_Kinematic_Priors_CVPR_2025_paper.html>) | — | — |
 | CVPR | [SPARS3R: Semantic Prior Alignment and Regularization for Sparse 3D Reconstruction](<https://openaccess.thecvf.com/content/CVPR2025/html/Tang_SPARS3R_Semantic_Prior_Alignment_and_Regularization_for_Sparse_3D_Reconstruction_CVPR_2025_paper.html>) | — | — |
 | CVPR | [Sparse2DGS: Geometry-Prioritized Gaussian Splatting for Surface Reconstruction from Sparse Views](<https://openaccess.thecvf.com/content/CVPR2025/html/Wu_Sparse2DGS_Geometry-Prioritized_Gaussian_Splatting_for_Surface_Reconstruction_from_Sparse_Views_CVPR_2025_paper.html>) | [Code](https://github.com/Wuuu3511/Sparse2DGS) | 74 |
 | CVPR | [SPC-GS: Gaussian Splatting with Semantic-Prompt Consistency for Indoor Open-World Free-view Synthesis from Sparse Inputs](<https://openaccess.thecvf.com/content/CVPR2025/html/Liao_SPC-GS_Gaussian_Splatting_with_Semantic-Prompt_Consistency_for_Indoor_Open-World_Free-view_CVPR_2025_paper.html>) | [Code](https://github.com/gbliao/SPC-GS) | 21 |
 | CVPR | [Synthetic Prior for Few-Shot Drivable Head Avatar Inversion](<https://openaccess.thecvf.com/content/CVPR2025/html/Zielonka_Synthetic_Prior_for_Few-Shot_Drivable_Head_Avatar_Inversion_CVPR_2025_paper.html>) | — | — |
 | CVPR | [Taming Video Diffusion Prior with Scene-Grounding Guidance for 3D Gaussian Splatting from Sparse Inputs](<https://openaccess.thecvf.com/content/CVPR2025/html/Zhong_Taming_Video_Diffusion_Prior_with_Scene-Grounding_Guidance_for_3D_Gaussian_CVPR_2025_paper.html>) | [Code](https://github.com/zhongyingji/guidedvd-3dgs) | 145 |
+| CVPR | [Vid2Avatar-Pro: Authentic Avatar from Videos in the Wild via Universal Prior](<https://openaccess.thecvf.com/content/CVPR2025/html/Guo_Vid2Avatar-Pro_Authentic_Avatar_from_Videos_in_the_Wild_via_Universal_CVPR_2025_paper.html>) | — | — |
+| CVPR | [WildGS-SLAM: Monocular Gaussian Splatting SLAM in Dynamic Environments](<https://openaccess.thecvf.com/content/CVPR2025/html/Zheng_WildGS-SLAM_Monocular_Gaussian_Splatting_SLAM_in_Dynamic_Environments_CVPR_2025_paper.html>) | [Code](https://github.com/GradientSpaces/WildGS-SLAM) | 662 |
 | CoRL | [SIREN: Semantic, Initialization-Free Registration of Multi-Robot Gaussian Splatting Maps](<https://proceedings.mlr.press/v305/shorinwa25a.html>) | — | — |
 | ICCV | [3D Gaussian Map with Open-Set Semantic Grouping for Vision-Language Navigation](<https://openaccess.thecvf.com/content/ICCV2025/html/Gao_3D_Gaussian_Map_with_Open-Set_Semantic_Grouping_for_Vision-Language_Navigation_ICCV_2025_paper.html>) | — | — |
 | ICCV | [CityGS-X: A Scalable Architecture for Efficient and Geometrically Accurate Large-Scale Scene Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Gao_CityGS-X_A_Scalable_Architecture_for_Efficient_and_Geometrically_Accurate_Large-Scale_ICCV_2025_paper.html>) | [Code](https://github.com/gyy456/CityGS-X) | 185 |
 | ICCV | [CoDa-4DGS: Dynamic Gaussian Splatting with Context and Deformation Awareness for Autonomous Driving](<https://openaccess.thecvf.com/content/ICCV2025/html/Song_CoDa-4DGS_Dynamic_Gaussian_Splatting_with_Context_and_Deformation_Awareness_for_ICCV_2025_paper.html>) | [Code](https://github.com/Chenwei-Liang/CoDa-4DGS) | 46 |
 | ICCV | [DepR: Depth Guided Single-view Scene Reconstruction with Instance-level Diffusion](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhao_DepR_Depth_Guided_Single-view_Scene_Reconstruction_with_Instance-level_Diffusion_ICCV_2025_paper.html>) | — | — |
+| ICCV | [Driving View Synthesis on Free-form Trajectories with Generative Prior](<https://openaccess.thecvf.com/content/ICCV2025/html/Yang_Driving_View_Synthesis_on_Free-form_Trajectories_with_Generative_Prior_ICCV_2025_paper.html>) | — | — |
 | ICCV | [ExploreGS: Explorable 3D Scene Reconstruction with Virtual Camera Samplings and Diffusion Priors](<https://openaccess.thecvf.com/content/ICCV2025/html/Kim_ExploreGS_Explorable_3D_Scene_Reconstruction_with_Virtual_Camera_Samplings_and_ICCV_2025_paper.html>) | [Code](https://github.com/minsu1206/ExploreGS) | 64 |
+| ICCV | [Expressive Talking Human from Single-Image with Imperfect Priors](<https://openaccess.thecvf.com/content/ICCV2025/html/Xiang_Expressive_Talking_Human_from_Single-Image_with_Imperfect_Priors_ICCV_2025_paper.html>) | — | — |
 | ICCV | [FlowR: Flowing from Sparse to Dense 3D Reconstructions](<https://openaccess.thecvf.com/content/ICCV2025/html/Fischer_FlowR_Flowing_from_Sparse_to_Dense_3D_Reconstructions_ICCV_2025_paper.html>) | [Code](https://github.com/tobiasfshr/flowr) | 119 |
 | ICCV | [GS-ID: Illumination Decomposition on Gaussian Splatting via Adaptive Light Aggregation and Diffusion-Guided Material Priors](<https://openaccess.thecvf.com/content/ICCV2025/html/Du_GS-ID_Illumination_Decomposition_on_Gaussian_Splatting_via_Adaptive_Light_Aggregation_ICCV_2025_paper.html>) | — | — |
 | ICCV | [HairCUP: Hair Compositional Universal Prior for 3D Gaussian Avatars](<https://openaccess.thecvf.com/content/ICCV2025/html/Kim_HairCUP_Hair_Compositional_Universal_Prior_for_3D_Gaussian_Avatars_ICCV_2025_paper.html>) | — | — |
+| ICCV | [Leveraging 2D Priors and SDF Guidance for Urban Scene Rendering](<https://openaccess.thecvf.com/content/ICCV2025/html/Tourani_Leveraging_2D_Priors_and_SDF_Guidance_for_Urban_Scene_Rendering_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Liberated-GS: 3D Gaussian Splatting Independent from SfM Point Clouds](<https://openaccess.thecvf.com/content/ICCV2025/html/Pan_Liberated-GS_3D_Gaussian_Splatting_Independent_from_SfM_Point_Clouds_ICCV_2025_paper.html>) | — | — |
 | ICCV | [LongSplat: Robust Unposed 3D Gaussian Splatting for Casual Long Videos](<https://openaccess.thecvf.com/content/ICCV2025/html/Lin_LongSplat_Robust_Unposed_3D_Gaussian_Splatting_for_Casual_Long_Videos_ICCV_2025_paper.html>) | [Code](https://github.com/NVlabs/LongSplat) | 820 |
 | ICCV | [MagicHOI: Leveraging 3D Priors for Accurate Hand-object Reconstruction from Short Monocular Video Clips](<https://openaccess.thecvf.com/content/ICCV2025/html/Wang_MagicHOI_Leveraging_3D_Priors_for_Accurate_Hand-object_Reconstruction_from_Short_ICCV_2025_paper.html>) | — | — |
 | ICCV | [MoGA: 3D Generative Avatar Prior for Monocular Gaussian Avatar Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Dong_MoGA_3D_Generative_Avatar_Prior_for_Monocular_Gaussian_Avatar_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/zj-dong/MoGA) | 49 |
+| ICCV | [MonoMobility: Zero-Shot 3D Mobility Analysis from Monocular Videos](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhou_MonoMobility_Zero-Shot_3D_Mobility_Analysis_from_Monocular_Videos_ICCV_2025_paper.html>) | — | — |
+| ICCV | [Not All Frame Features Are Equal: Video-to-4D Generation via Decoupling Dynamic-Static Features](<https://openaccess.thecvf.com/content/ICCV2025/html/Yang_Not_All_Frame_Features_Are_Equal_Video-to-4D_Generation_via_Decoupling_ICCV_2025_paper.html>) | [Code](https://github.com/LiyingCV/DS4D) | 2 |
 | ICCV | [PCR-GS: COLMAP-Free 3D Gaussian Splatting via Pose Co-Regularizations](<https://openaccess.thecvf.com/content/ICCV2025/html/Wei_PCR-GS_COLMAP-Free_3D_Gaussian_Splatting_via_Pose_Co-Regularizations_ICCV_2025_paper.html>) | — | — |
+| ICCV | [PERSONA: Personalized Whole-Body 3D Avatar with Pose-Driven Deformations from a Single Image](<https://openaccess.thecvf.com/content/ICCV2025/html/Sim_PERSONA_Personalized_Whole-Body_3D_Avatar_with_Pose-Driven_Deformations_from_a_ICCV_2025_paper.html>) | — | — |
+| ICCV | [PseudoMapTrainer: Learning Online Mapping without HD Maps](<https://openaccess.thecvf.com/content/ICCV2025/html/Lowens_PseudoMapTrainer_Learning_Online_Mapping_without_HD_Maps_ICCV_2025_paper.html>) | [Code](https://github.com/boschresearch/PseudoMapTrainer) | 53 |
 | ICCV | [QuickSplat: Fast 3D Surface Reconstruction via Learned Gaussian Initialization](<https://openaccess.thecvf.com/content/ICCV2025/html/Liu_QuickSplat_Fast_3D_Surface_Reconstruction_via_Learned_Gaussian_Initialization_ICCV_2025_paper.html>) | [Code](https://github.com/liu115/QuickSplat) | 25 |
+| ICCV | [ReconDreamer++: Harmonizing Generative and Reconstructive Models for Driving Scene Representation](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhao_ReconDreamer_Harmonizing_Generative_and_Reconstructive_Models_for_Driving_Scene_Representation_ICCV_2025_paper.html>) | — | — |
 | ICCV | [RegGS: Unposed Sparse Views Gaussian Splatting with 3DGS Registration](<https://openaccess.thecvf.com/content/ICCV2025/html/Cheng_RegGS_Unposed_Sparse_Views_Gaussian_Splatting_with_3DGS_Registration_ICCV_2025_paper.html>) | [Code](https://github.com/3DAgentWorld/RegGS) | 61 |
 | ICCV | [RGE-GS: Reward-Guided Expansive Driving Scene Reconstruction via Diffusion Priors](<https://openaccess.thecvf.com/content/ICCV2025/html/Du_RGE-GS_Reward-Guided_Expansive_Driving_Scene_Reconstruction_via_Diffusion_Priors_ICCV_2025_paper.html>) | [Code](https://github.com/CN-ADLab/RGE-GS) | 27 |
 | ICCV | [RI3D: Few-Shot Gaussian Splatting With Repair and Inpainting Diffusion Priors](<https://openaccess.thecvf.com/content/ICCV2025/html/Paliwal_RI3D_Few-Shot_Gaussian_Splatting_With_Repair_and_Inpainting_Diffusion_Priors_ICCV_2025_paper.html>) | [Code](https://github.com/avinashpaliwal/RI3D) | 80 |
 | ICCV | [RogSplat: Robust Gaussian Splatting via Generative Priors](<https://openaccess.thecvf.com/content/ICCV2025/html/Kong_RogSplat_Robust_Gaussian_Splatting_via_Generative_Priors_ICCV_2025_paper.html>) | [Code](https://github.com/iSEE-Laboratory/RoGSplat) | 52 |
 | ICCV | [S3R-GS: Streamlining the Pipeline for Large-Scale Street Scene Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Zheng_S3R-GS_Streamlining_the_Pipeline_for_Large-Scale_Street_Scene_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/Tom-zgt/S3R-GS) | 2 |
 | ICCV | [Shape of Motion: 4D Reconstruction from a Single Video](<https://openaccess.thecvf.com/content/ICCV2025/html/Wang_Shape_of_Motion_4D_Reconstruction_from_a_Single_Video_ICCV_2025_paper.html>) | [Code](https://github.com/vye16/shape-of-motion) | 1,319 |
+| ICCV | [Sparfels: Fast Reconstruction from Sparse Unposed Imagery](<https://openaccess.thecvf.com/content/ICCV2025/html/Jena_Sparfels_Fast_Reconstruction_from_Sparse_Unposed_Imagery_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Street Gaussians without 3D Object Tracker](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_Street_Gaussians_without_3D_Object_Tracker_ICCV_2025_paper.html>) | — | — |
 | ICCV | [SurfaceSplat: Connecting Surface Reconstruction and Gaussian Splatting](<https://openaccess.thecvf.com/content/ICCV2025/html/Gao_SurfaceSplat_Connecting_Surface_Reconstruction_and_Gaussian_Splatting_ICCV_2025_paper.html>) | [Code](https://github.com/aim-uofa/SurfaceSplat) | 61 |
 | ICCV | [VistaDream: Sampling multiview consistent images for single-view scene reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Wang_VistaDream_Sampling_multiview_consistent_images_for_single-view_scene_reconstruction_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Vivid4D: Improving 4D Reconstruction from Monocular Video by Video Inpainting](<https://openaccess.thecvf.com/content/ICCV2025/html/Huang_Vivid4D_Improving_4D_Reconstruction_from_Monocular_Video_by_Video_Inpainting_ICCV_2025_paper.html>) | — | — |
 | ICLR | [3D StreetUnveiler with Semantic-aware 2DGS - a simple baseline](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/1fc6c343d8dbb4c369ab6e04225f5a65-Abstract-Conference.html>) | [Code](https://github.com/DavidXu-JJ/StreetUnveiler) | 127 |
 | ICLR | [Building Interactable Replicas of Complex Articulated Objects via Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/c2ae6a5b08e85fb96e31ff7dba83d6c1-Abstract-Conference.html>) | [Code](https://github.com/YuLiu-LY/ArtGS) | 86 |
-| ICLR | [CityGaussianV2: Efficient and Geometrically Accurate Reconstruction for Large-Scale Scenes](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/d218ec74edbfc494fa7d7a253951c603-Abstract-Conference.html>) | [Code](https://github.com/Linketic/CityGaussian) | 1,294 |
+| ICLR | [CityGaussianV2: Efficient and Geometrically Accurate Reconstruction for Large-Scale Scenes](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/d218ec74edbfc494fa7d7a253951c603-Abstract-Conference.html>) | [Code](https://github.com/Linketic/CityGaussian) | 1,295 |
 | ICLR | [Flow Distillation Sampling: Regularizing 3D Gaussians with Pre-trained Matching Priors](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/623307df18da128262aaf394cdcfb235-Abstract-Conference.html>) | [Code](https://github.com/NJU-3DV/FDS) | 66 |
 | ICLR | [Gaussian Head & Shoulders: High Fidelity Neural Upper Body Avatars with Anchor Gaussian Guided Texture Warping](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/65b4102ccd3b5c5e251db7ccb8816efd-Abstract-Conference.html>) | [Code](https://github.com/ChikaYan/Gaussian-HS) | 10 |
 | ICLR | [Graph-Guided Scene Reconstruction from Images with 3D Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/7a8e7fd295aa04eac4b470ae27f8785c-Abstract-Conference.html>) | [Code](https://github.com/3DAgentWorld/GraphGS) | 71 |
 | ICLR | [HQGS: High-Quality Novel View Synthesis with Gaussian Splatting in Degraded Scenes](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/4a69d58b1a64fd931ef72cd93b71dcbe-Abstract-Conference.html>) | [Code](https://github.com/linxin0/HQGS) | 13 |
 | ICLR | [MoDGS: Dynamic Gaussian Splatting from Casually-captured Monocular Videos with Depth Priors](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/f14b26a1333cb9d27c6dcc7334496c57-Abstract-Conference.html>) | [Code](https://github.com/Mobiuslqm/MoDGS) | 178 |
-| ICLR | [OmniRe: Omni Urban Scene Reconstruction](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/d4938496368e1c5806138bea8837595c-Abstract-Conference.html>) | [Code](https://github.com/ziyc/drivestudio) | 1,306 |
+| ICLR | [OmniRe: Omni Urban Scene Reconstruction](<https://proceedings.iclr.cc/paper_files/paper/2025/hash/d4938496368e1c5806138bea8837595c-Abstract-Conference.html>) | [Code](https://github.com/ziyc/drivestudio) | 1,308 |
 | ICRA | [AutoSplat: Constrained Gaussian Splatting for Autonomous Driving Scene Reconstruction](<https://ieeexplore.ieee.org/document/11127564>) | — | — |
 | ICRA | [DGS-SLAM: A Visual Dense SLAM Based on Gaussian Splatting in Dynamic Environments](<https://ieeexplore.ieee.org/document/11128821>) | [Code](https://github.com/kmk97/DGS-SLAM) | 68 |
 | ICRA | [Dy3DGS-SLAM: Monocular 3DGS-SLAM System for Dynamic Environments](<https://doi.org/10.1109/icra55743.2025.11127324>) | — | — |
@@ -729,13 +757,15 @@
 | ICRA | [OpenGS-SLAM: Open-Set Dense Semantic SLAM with 3D Gaussian Splatting for Object-Level Scene Understanding](<https://ieeexplore.ieee.org/document/11127983>) | [Code](https://github.com/simjiahao/OpenGS-SLAM) | 0 |
 | ICRA | [Persistent Object Gaussian Splat (POGS) for Tracking Human and Robot Manipulation of Irregularly Shaped Objects](<https://doi.org/10.1109/icra55743.2025.11127328>) | [Code](https://github.com/uynitsuj/POGS) | 55 |
 | ICRA | [SAP-SLAM: Semantic-Assisted Perception SLAM with 3D Gaussian Splatting](<https://ieeexplore.ieee.org/document/11127553>) | — | — |
-| ICRA | [TranSplat: Surface Embedding-Guided 3D Gaussian Splatting for Transparent Object Manipulation](<https://ieeexplore.ieee.org/document/11127360>) | [Code](https://github.com/jeongyun0609/TranSplat) | 42 |
+| ICRA | [TranSplat: Surface Embedding-Guided 3D Gaussian Splatting for Transparent Object Manipulation](<https://ieeexplore.ieee.org/document/11127360>) | [Code](https://github.com/jeongyun0609/TranSplat) | 41 |
 | ICRA | [WeatherGS: 3D Scene Reconstruction in Adverse Weather Conditions Via Gaussian Splatting](<https://doi.org/10.1109/icra55743.2025.11128699>) | [Code](https://github.com/Jumponthemoon/WeatherGS) | 81 |
 | IJCAI | [2D Gaussian Splatting for Outdoor Scene Decomposition and Relighting](<https://ijcai.org/proceedings/2025/111>) | — | — |
 | IJCAI | [Hybrid Mesh-Gaussian Representation for Efficient Indoor Scene Reconstruction](<https://ijcai.org/proceedings/2025/128>) | — | — |
 | IROS | [A Robust Stereo Splatting SLAM System with Inertial-Legged Fusion](<https://doi.org/10.1109/iros60139.2025.11246491>) | — | — |
 | IROS | [DPR-Splat: Depth and Pose Refinement with Sparse-View 3D Gaussian Splatting for Novel View Synthesis](<https://doi.org/10.1109/iros60139.2025.11247717>) | — | — |
 | IROS | [DynamicGSG: Dynamic 3D Gaussian Scene Graphs for Environment Adaptation](<https://doi.org/10.1109/iros60139.2025.11246569>) | [Code](https://github.com/GeLuzhou/Dynamic-GSG) | 89 |
+| IROS | [Enhancing Single Image to 3D Generation using Gaussian Splatting and Hybrid Diffusion Priors](<https://doi.org/10.1109/IROS60139.2025.11246657>) | — | — |
+| IROS | [GaussianPU: Color Point Cloud Upsampling via 3D Gaussian Splatting](<https://doi.org/10.1109/IROS60139.2025.11247681>) | — | — |
 | IROS | [Go-SLAM: Grounded Object Segmentation and Localization with Gaussian Splatting SLAM](<https://doi.org/10.1109/iros60139.2025.11246048>) | — | — |
 | IROS | [MPDG-SLAM: Motion Probability-Based 3DGS-SLAM in Dynamic Environment](<https://doi.org/10.1109/iros60139.2025.11247059>) | — | — |
 | IROS | [OpenGS-Fusion: Open-Vocabulary Dense Mapping with Hybrid 3D Gaussian Splatting for Refined Object-Level Understanding](<https://ieeexplore.ieee.org/document/11247378>) | [Code](https://github.com/YOUNG-bit/OpenGS-Fusion) | 77 |
@@ -752,7 +782,7 @@
 | NeurIPS | [EF-3DGS: Event-Aided Free-Trajectory 3D Gaussian Splatting](<https://proceedings.neurips.cc/paper_files/paper/2025/hash/7cdc4122c4d12cc80a62e6a6af555f5a-Abstract-Conference.html>) | — | — |
 | NeurIPS | [Eve3D: Elevating Vision Models for Enhanced 3D Surface Reconstruction via Gaussian Splatting](<https://proceedings.neurips.cc/paper_files/paper/2025/hash/620b1d297ec140b9fa10c48de1ad9ba0-Abstract-Conference.html>) | — | — |
 | NeurIPS | [HAIF-GS: Hierarchical and Induced Flow-Guided Gaussian Splatting for Dynamic Scene](<https://proceedings.neurips.cc/paper_files/paper/2025/hash/b690b88de1cd9694e356b021bc643ba1-Abstract-Conference.html>) | — | — |
-| NeurIPS | [Instant4D: 4D Gaussian Splatting in Minutes](<https://proceedings.neurips.cc/paper_files/paper/2025/hash/2b0e14abd8128e6bf98b6b0bec1cfcbf-Abstract-Conference.html>) | [Code](https://github.com/Zhanpeng1202/Instant4D) | 201 |
+| NeurIPS | [Instant4D: 4D Gaussian Splatting in Minutes](<https://proceedings.neurips.cc/paper_files/paper/2025/hash/2b0e14abd8128e6bf98b6b0bec1cfcbf-Abstract-Conference.html>) | [Code](https://github.com/Zhanpeng1202/Instant4D) | 202 |
 | NeurIPS | [MPMAvatar: Learning 3D Gaussian Avatars with Accurate and Robust Physics-Based Dynamics](<https://proceedings.neurips.cc/paper_files/paper/2025/hash/ccdfe117c6729267c1595cdf0a587da8-Abstract-Conference.html>) | [Code](https://github.com/cmin-lee/MPMAvatar) | 87 |
 | NeurIPS | [MS-GS: Multi-Appearance Sparse-View 3D Gaussian Splatting in the Wild](<https://proceedings.neurips.cc/paper_files/paper/2025/hash/58d451ce195db5729b0386a35c74405a-Abstract-Conference.html>) | — | — |
 | NeurIPS | [NopeRoomGS: Indoor 3D Gaussian Splatting Optimization without Camera Pose Input](<https://proceedings.neurips.cc/paper_files/paper/2025/hash/464012c83279e19be4cd42c25f341c92-Abstract-Conference.html>) | — | — |
@@ -776,7 +806,7 @@
 | WACV | [SGD: Street View Synthesis with Gaussian Splatting and Diffusion Prior](<https://openaccess.thecvf.com/content/WACV2025/html/Yu_SGD_Street_View_Synthesis_with_Gaussian_Splatting_and_Diffusion_Prior_WACV_2025_paper.html>) | — | — |
 | WACV | [UW-GS: Distractor-Aware 3D Gaussian Splatting for Enhanced Underwater Scene Reconstruction](<https://openaccess.thecvf.com/content/WACV2025/html/Wang_UW-GS_Distractor-Aware_3D_Gaussian_Splatting_for_Enhanced_Underwater_Scene_Reconstruction_WACV_2025_paper.html>) | [Code](https://github.com/WangHaoran16/UW-GS) | 42 |
 
-#### Feed-forward prediction (60)
+#### Feed-forward prediction (70)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
@@ -793,27 +823,37 @@
 | BMVC | [OptSplat: Recurrent Optimization for Generalizable Reconstruction and Novel View Renderings](<https://bmvc2025.bmva.org/proceedings/540/>) | — | — |
 | BMVC | [{C}³-GS: Learning Context-aware, Cross-dimension, Cross-scale Feature for Generalizable Gaussian Splatting](<https://bmvc2025.bmva.org/proceedings/787/>) | [Code](https://github.com/YuhsiHu/C3-GS) | 11 |
 | CVPR | [AniGS: Animatable Gaussian Avatar from a Single Image with Inconsistent Gaussian Reconstruction](<https://openaccess.thecvf.com/content/CVPR2025/html/Qiu_AniGS_Animatable_Gaussian_Avatar_from_a_Single_Image_with_Inconsistent_CVPR_2025_paper.html>) | [Code](https://github.com/aigc3d/AniGS) | 457 |
-| CVPR | [DepthSplat: Connecting Gaussian Splatting and Depth](<https://openaccess.thecvf.com/content/CVPR2025/html/Xu_DepthSplat_Connecting_Gaussian_Splatting_and_Depth_CVPR_2025_paper.html>) | [Code](https://github.com/cvg/depthsplat) | 1,288 |
+| CVPR | [DepthSplat: Connecting Gaussian Splatting and Depth](<https://openaccess.thecvf.com/content/CVPR2025/html/Xu_DepthSplat_Connecting_Gaussian_Splatting_and_Depth_CVPR_2025_paper.html>) | [Code](https://github.com/cvg/depthsplat) | 1,290 |
 | CVPR | [EigenGS Representation: From Eigenspace to Gaussian Image Space](<https://openaccess.thecvf.com/content/CVPR2025/html/Tai_EigenGS_Representation_From_Eigenspace_to_Gaussian_Image_Space_CVPR_2025_paper.html>) | — | — |
 | CVPR | [EVolSplat: Efficient Volume-based Gaussian Splatting for Urban View Synthesis](<https://openaccess.thecvf.com/content/CVPR2025/html/Miao_EVolSplat_Efficient_Volume-based_Gaussian_Splatting_for_Urban_View_Synthesis_CVPR_2025_paper.html>) | [Code](https://github.com/Miaosheng1/EVolSplat) | 93 |
 | CVPR | [GBC-Splat: Generalizable Gaussian-Based Clothed Human Digitalization under Sparse RGB Cameras](<https://openaccess.thecvf.com/content/CVPR2025/html/Tu_GBC-Splat_Generalizable_Gaussian-Based_Clothed_Human_Digitalization_under_Sparse_RGB_Cameras_CVPR_2025_paper.html>) | — | — |
 | CVPR | [Generative Densification: Learning to Densify Gaussians for High-Fidelity Generalizable 3D Reconstruction](<https://openaccess.thecvf.com/content/CVPR2025/html/Nam_Generative_Densification_Learning_to_Densify_Gaussians_for_High-Fidelity_Generalizable_3D_CVPR_2025_paper.html>) | [Code](https://github.com/stnamjef/GenerativeDensification) | 96 |
 | CVPR | [High-fidelity 3D Object Generation from Single Image with RGBN-Volume Gaussian Reconstruction Model](<https://openaccess.thecvf.com/content/CVPR2025/html/Shen_High-fidelity_3D_Object_Generation_from_Single_Image_with_RGBN-Volume_Gaussian_CVPR_2025_paper.html>) | — | — |
 | CVPR | [LeanGaussian: Breaking Pixel or Point Cloud Correspondence in Modeling 3D Gaussians](<https://openaccess.thecvf.com/content/CVPR2025/html/Wu_LeanGaussian_Breaking_Pixel_or_Point_Cloud_Correspondence_in_Modeling_3D_CVPR_2025_paper.html>) | [Code](https://github.com/jwubz123/LeanGaussian) | 3 |
+| CVPR | [Monocular and Generalizable Gaussian Talking Head Animation](<https://openaccess.thecvf.com/content/CVPR2025/html/Gong_Monocular_and_Generalizable_Gaussian_Talking_Head_Animation_CVPR_2025_paper.html>) | — | — |
 | CVPR | [MonoSplat: Generalizable 3D Gaussian Splatting from Monocular Depth Foundation Models](<https://openaccess.thecvf.com/content/CVPR2025/html/Liu_MonoSplat_Generalizable_3D_Gaussian_Splatting_from_Monocular_Depth_Foundation_Models_CVPR_2025_paper.html>) | [Code](https://github.com/CUHK-AIM-Group/MonoSplat) | 74 |
+| CVPR | [MV-DUSt3R+: Single-Stage Scene Reconstruction from Sparse Views In 2 Seconds](<https://openaccess.thecvf.com/content/CVPR2025/html/Tang_MV-DUSt3R_Single-Stage_Scene_Reconstruction_from_Sparse_Views_In_2_Seconds_CVPR_2025_paper.html>) | — | — |
 | CVPR | [OmniSplat: Taming Feed-Forward 3D Gaussian Splatting for Omnidirectional Images with Editable Capabilities](<https://openaccess.thecvf.com/content/CVPR2025/html/Lee_OmniSplat_Taming_Feed-Forward_3D_Gaussian_Splatting_for_Omnidirectional_Images_with_CVPR_2025_paper.html>) | [Code](https://github.com/esw0116/OmniSplat) | 50 |
+| CVPR | [PanSplat: 4K Panorama Synthesis with Feed-Forward Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_PanSplat_4K_Panorama_Synthesis_with_Feed-Forward_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/chengzhag/PanSplat) | 246 |
+| CVPR | [PartRM: Modeling Part-Level Dynamics with Large Cross-State Reconstruction Model](<https://openaccess.thecvf.com/content/CVPR2025/html/Gao_PartRM_Modeling_Part-Level_Dynamics_with_Large_Cross-State_Reconstruction_Model_CVPR_2025_paper.html>) | — | — |
+| CVPR | [Real-time Free-view Human Rendering from Sparse-view RGB Videos using Double Unprojected Textures](<https://openaccess.thecvf.com/content/CVPR2025/html/Sun_Real-time_Free-view_Human_Rendering_from_Sparse-view_RGB_Videos_using_Double_CVPR_2025_paper.html>) | — | — |
+| CVPR | [RoGSplat: Learning Robust Generalizable Human Gaussian Splatting from Sparse Multi-View Images](<https://openaccess.thecvf.com/content/CVPR2025/html/Xiao_RoGSplat_Learning_Robust_Generalizable_Human_Gaussian_Splatting_from_Sparse_Multi-View_CVPR_2025_paper.html>) | — | — |
 | CVPR | [SelfSplat: Pose-Free and 3D Prior-Free Generalizable 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2025/html/Kang_SelfSplat_Pose-Free_and_3D_Prior-Free_Generalizable_3D_Gaussian_Splatting_CVPR_2025_paper.html>) | [Code](https://github.com/Gynjn/selfsplat) | 153 |
+| CVPR | [Sparse Point Cloud Patches Rendering via Splitting 2D Gaussians](<https://openaccess.thecvf.com/content/CVPR2025/html/Ma_Sparse_Point_Cloud_Patches_Rendering_via_Splitting_2D_Gaussians_CVPR_2025_paper.html>) | [Code](https://github.com/murcherful/GauPCRender) | 21 |
 | CVPR | [Splatter-360: Generalizable 360 Gaussian Splatting for Wide-baseline Panoramic Images](<https://openaccess.thecvf.com/content/CVPR2025/html/Chen_Splatter-360_Generalizable_360_Gaussian_Splatting_for_Wide-baseline_Panoramic_Images_CVPR_2025_paper.html>) | [Code](https://github.com/thucz/splatter360) | 179 |
 | ICCV | [A Lesson in Splats: Teacher-Guided Diffusion for 3D Gaussian Splats Generation with 2D Supervision](<https://openaccess.thecvf.com/content/ICCV2025/html/Peng_A_Lesson_in_Splats_Teacher-Guided_Diffusion_for_3D_Gaussian_Splats_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Avat3r: Large Animatable Gaussian Reconstruction Model for High-fidelity 3D Head Avatars](<https://openaccess.thecvf.com/content/ICCV2025/html/Kirschstein_Avat3r_Large_Animatable_Gaussian_Reconstruction_Model_for_High-fidelity_3D_Head_ICCV_2025_paper.html>) | — | — |
-| ICCV | [Baking Gaussian Splatting into Diffusion Denoiser for Fast and Scalable Single-stage Image-to-3D Generation and Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Cai_Baking_Gaussian_Splatting_into_Diffusion_Denoiser_for_Fast_and_Scalable_ICCV_2025_paper.html>) | [Code](https://github.com/caiyuanhao1998/Open-DiffusionGS) | 874 |
+| ICCV | [Baking Gaussian Splatting into Diffusion Denoiser for Fast and Scalable Single-stage Image-to-3D Generation and Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Cai_Baking_Gaussian_Splatting_into_Diffusion_Denoiser_for_Fast_and_Scalable_ICCV_2025_paper.html>) | [Code](https://github.com/caiyuanhao1998/Open-DiffusionGS) | 875 |
 | ICCV | [CATSplat: Context-Aware Transformer with Spatial Guidance for Generalizable 3D Gaussian Splatting from A Single-View Image](<https://openaccess.thecvf.com/content/ICCV2025/html/Roh_CATSplat_Context-Aware_Transformer_with_Spatial_Guidance_for_Generalizable_3D_Gaussian_ICCV_2025_paper.html>) | [Code](https://github.com/kuai-lab/iccv25_CATSplat) | 22 |
+| ICCV | [CHROME: Clothed Human Reconstruction with Occlusion-Resilience and Multiview-Consistency from a Single Image](<https://openaccess.thecvf.com/content/ICCV2025/html/Dutta_CHROME_Clothed_Human_Reconstruction_with_Occlusion-Resilience_and_Multiview-Consistency_from_a_ICCV_2025_paper.html>) | — | — |
+| ICCV | [FaceLift: Learning Generalizable Single Image 3D Face Reconstruction from Synthetic Heads](<https://openaccess.thecvf.com/content/ICCV2025/html/Lyu_FaceLift_Learning_Generalizable_Single_Image_3D_Face_Reconstruction_from_Synthetic_ICCV_2025_paper.html>) | — | — |
 | ICCV | [FreeSplatter: Pose-free Gaussian Splatting for Sparse-view 3D Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Xu_FreeSplatter_Pose-free_Gaussian_Splatting_for_Sparse-view_3D_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/TencentARC/FreeSplatter) | 261 |
 | ICCV | [GSRecon: Efficient Generalizable Gaussian Splatting for Surface Reconstruction from Sparse Views](<https://openaccess.thecvf.com/content/ICCV2025/html/Yang_GSRecon_Efficient_Generalizable_Gaussian_Splatting_for_Surface_Reconstruction_from_Sparse_ICCV_2025_paper.html>) | [Code](https://github.com/hyangwinter/GSRecon) | 0 |
-| ICCV | [GUAVA: Generalizable Upper Body 3D Gaussian Avatar](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_GUAVA_Generalizable_Upper_Body_3D_Gaussian_Avatar_ICCV_2025_paper.html>) | [Code](https://github.com/Pixel-Talk/GUAVA) | 240 |
+| ICCV | [GUAVA: Generalizable Upper Body 3D Gaussian Avatar](<https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_GUAVA_Generalizable_Upper_Body_3D_Gaussian_Avatar_ICCV_2025_paper.html>) | [Code](https://github.com/Pixel-Talk/GUAVA) | 241 |
 | ICCV | [H3R: Hybrid Multi-view Correspondence for Generalizable 3D Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Jia_H3R_Hybrid_Multi-view_Correspondence_for_Generalizable_3D_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/JiaHeng-DLUT/H3R) | 1 |
 | ICCV | [Hi-Gaussian: Hierarchical Gaussians under Normalized Spherical Projection for Single-View 3D Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Xie_Hi-Gaussian_Hierarchical_Gaussians_under_Normalized_Spherical_Projection_for_Single-View_3D_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Learning Efficient and Generalizable Human Representation with Human Gaussian Model](<https://openaccess.thecvf.com/content/ICCV2025/html/Liu_Learning_Efficient_and_Generalizable_Human_Representation_with_Human_Gaussian_Model_ICCV_2025_paper.html>) | — | — |
+| ICCV | [LHM: Large Animatable Human Reconstruction Model for Single Image to 3D in Seconds](<https://openaccess.thecvf.com/content/ICCV2025/html/Qiu_LHM_Large_Animatable_Human_Reconstruction_Model_for_Single_Image_to_ICCV_2025_paper.html>) | — | — |
 | ICCV | [Long-LRM: Long-sequence Large Reconstruction Model for Wide-coverage Gaussian Splats](<https://openaccess.thecvf.com/content/ICCV2025/html/Ziwen_Long-LRM_Long-sequence_Large_Reconstruction_Model_for_Wide-coverage_Gaussian_Splats_ICCV_2025_paper.html>) | [Code](https://github.com/arthurhero/Long-LRM) | 246 |
 | ICCV | [MuGS: Multi-Baseline Generalizable Gaussian Splatting Reconstruction](<https://openaccess.thecvf.com/content/ICCV2025/html/Lou_MuGS_Multi-Baseline_Generalizable_Gaussian_Splatting_Reconstruction_ICCV_2025_paper.html>) | [Code](https://github.com/EuclidLou/MuGS) | 4 |
 | ICCV | [No Pose at All: Self-Supervised Pose-Free 3D Gaussian Splatting from Sparse Views](<https://openaccess.thecvf.com/content/ICCV2025/html/Huang_No_Pose_at_All_Self-Supervised_Pose-Free_3D_Gaussian_Splatting_from_ICCV_2025_paper.html>) | [Code](https://github.com/ranrhuang/SPFSplat) | 157 |
@@ -843,22 +883,27 @@
 
 </details>
 
-<details><summary>2026 · 689 papers</summary>
+<details><summary>2026 · 752 papers</summary>
 
-#### Per-scene optimization (406)
+#### Per-scene optimization (428)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
 | 3DV | [3D Scene Change Modeling with Consistent Multi-View Aggregation](<https://doi.org/10.1109/3dv69130.2026.00061>) | — | — |
 | 3DV | [ConeGS: Error-Guided Densification Using Pixel Cones for Improved Reconstruction with Fewer Primitives](<https://doi.org/10.1109/3dv69130.2026.00099>) | [Code](https://github.com/baranowskibrt/conegs) | 22 |
 | 3DV | [Frequency-Aware Gaussian Splatting Decomposition](<https://doi.org/10.1109/3dv69130.2026.00112>) | [Code](https://github.com/yishailavi/nerfstudio_lap) | 27 |
+| 3DV | [GaussianArt: Unified Modeling of Geometry and Motion for Articulated Objects](<https://doi.org/10.1109/3DV69130.2026.00043>) | [Code](https://github.com/shenlc19/GaussianArt) | 60 |
+| 3DV | [GRADRobot: Geometry-Aware Rendering with Articulation and Diffusion for Robot Modeling](<https://doi.org/10.1109/3DV69130.2026.00125>) | [Code](https://github.com/liyunlooong/GRADRobot) | 0 |
 | 3DV | [GRMM: Real-Time High-Fidelity Gaussian Morphable Head Model with Learned Residuals](<https://doi.org/10.1109/3dv69130.2026.00162>) | — | — |
+| 3DV | [Improving Multi-View Reconstruction via Texture-Guided Gaussian-Mesh Joint Optimization](<https://doi.org/10.1109/3DV69130.2026.00106>) | [Code](https://github.com/zhejia01/TexGuided-GS2Mesh) | 9 |
 | 3DV | [Matrix-free Second-order Optimization of Gaussian Splats with Residual Sampling](<https://doi.org/10.1109/3dv69130.2026.00009>) | — | — |
 | 3DV | [Next Best View Selections for Semantic and Dynamic 3D Gaussian Splatting](<https://doi.org/10.1109/3dv69130.2026.00181>) | — | — |
 | 3DV | [RGS-DR: Deferred Reflections and Residual Shading in 2D Gaussian Splatting](<https://doi.org/10.1109/3dv69130.2026.00100>) | [Code](https://github.com/gkouros/RGS-DR) | 7 |
 | 3DV | [SCIGaussian-D: Dynamic Scene Reconstruction from a Single Snapshot Compressive Image](<https://doi.org/10.1109/3dv69130.2026.00114>) | — | — |
 | 3DV | [SmokeSeer: 3D Gaussian Splatting for Smoke Removal and Scene Reconstruction](<https://doi.org/10.1109/3dv69130.2026.00055>) | — | — |
+| 3DV | [TexAvatars: Hybrid Texel-3D Representations for Stable Rigging of Photorealistic Gaussian Head Avatars](<https://doi.org/10.1109/3DV69130.2026.00182>) | [Code](https://github.com/summertight/TexAvatars_repo) | 25 |
 | 3DV | [TextureSplat: Per-Primitive Texture Mapping for Reflective Gaussian Splatting](<https://doi.org/10.1109/3dv69130.2026.00121>) | [Code](https://github.com/maeyounes/TextureSplat) | 16 |
+| 3DV | [Towards Enhanced Sparse-View Tomographic Reconstruction Using 3D Gaussian Splatting](<https://doi.org/10.1109/3DV69130.2026.00122>) | — | — |
 | 3DV | [UniGaussian: Driving Scene Reconstruction from Multiple Camera Models via Unified Gaussian Representations](<https://doi.org/10.1109/3dv69130.2026.00164>) | — | — |
 | AAAI | [4D Scaffold Gaussian Splatting with Dynamic-Aware Anchor Growing for Efficient and High-Fidelity Dynamic Scene Reconstruction](<https://doi.org/10.1609/aaai.v40i5.37332>) | [Code](https://github.com/raikuma/4D-Scaffold-GS) | 36 |
 | AAAI | [AquaSplatting: A Hybrid 3D Representation for Robust Underwater Scene Reconstruction via Dual-Branch Rendering](<https://doi.org/10.1609/aaai.v40i6.42487>) | — | — |
@@ -881,13 +926,16 @@
 | AAAI | [Opt3DGS: Optimizing 3D Gaussian Splatting with Adaptive Exploration and Curvature-Aware Exploitation](<https://doi.org/10.1609/aaai.v40i7.37438>) | — | — |
 | AAAI | [Pano-GS: Perception-Aware Gaussian Optimization with Gradient Consistency and Multi-Criteria Densification for High-Quality Rendering](<https://doi.org/10.1609/aaai.v40i5.37354>) | — | — |
 | AAAI | [PATexGS: Perceptual-Adaptive Texture Scheduling for Visual Coherence in Textured Gaussian Splatting](<https://doi.org/10.1609/aaai.v40i12.37999>) | — | — |
+| AAAI | [PCGS: Progressive Compression of 3D Gaussian Splatting](<https://doi.org/10.1609/aaai.v40i4.37304>) | — | — |
 | AAAI | [Physics-Informed Deformable Gaussian Splatting: Towards Unified Constitutive Laws for Time-Evolving Material Field](<https://doi.org/10.1609/aaai.v40i6.42474>) | [Code](https://github.com/SCAILab-USTC/Physics-Informed-Deformable-Gaussian-Splatting) | 56 |
+| AAAI | [Plug-and-Play Optimization for 3D Gaussian Splatting Compression: Distribution Regularization, Probabilistic Pruning and Detail Compensation](<https://doi.org/10.1609/aaai.v40i4.37222>) | — | — |
 | AAAI | [PMGS: Reconstruction of Projectile Motion Across Large Spatiotemporal Spans via 3D Gaussian Splatting](<https://doi.org/10.1609/aaai.v40i14.38128>) | — | — |
 | AAAI | [PointSLAM++: Robust Dense Neural Gaussian Point Cloud-based SLAM](<https://doi.org/10.1609/aaai.v40i12.37991>) | — | — |
 | AAAI | [Pushing Rendering Boundaries: Hard Gaussian Splatting](<https://doi.org/10.1609/aaai.v40i14.38116>) | — | — |
 | AAAI | [Reconstruction Using the Invisible: Intuition from NIR and Metadata for Enhanced 3D Gaussian Splatting](<https://doi.org/10.1609/aaai.v40i4.37259>) | — | — |
 | AAAI | [Scene Experts: Specializing in 3D Gaussian Splatting with Adaptive Decomposition](<https://doi.org/10.1609/aaai.v40i5.37407>) | — | — |
 | AAAI | [StreamSTGS: Streaming Spatial and Temporal Gaussian Grids for Real-Time Free-Viewpoint Video](<https://doi.org/10.1609/aaai.v40i7.37482>) | [Code](https://github.com/kkkzh/StreamSTGS) | 16 |
+| AAAI | [SymGS: Leveraging Reflective Symmetries for 3DGS Compression](<https://doi.org/10.1609/aaai.v40i6.42449>) | — | — |
 | AAAI | [Through the Water: Refractive Gaussian Splatting for Water Surface Scenes](<https://doi.org/10.1609/aaai.v40i14.38197>) | — | — |
 | AAAI | [TileGS: Adaptive Gaussian Densification Through Tile-Guided Perceptual Analysis](<https://doi.org/10.1609/aaai.v40i12.37997>) | — | — |
 | AAAI | [TSPE-GS: Probabilistic Depth Extraction for Semi-Transparent Surface Reconstruction via 3D Gaussian Splatting](<https://doi.org/10.1609/aaai.v40i14.38130>) | [Code](https://github.com/nortonii/TSPE-GS) | 8 |
@@ -916,7 +964,6 @@
 | ACM MM | [ThermalGaussian-X: RGB and Thermal Alignment via 3D Gaussian Splatting](<https://doi.org/10.1145/3767308.3835431>) | — | — |
 | ACM MM | [TR-GS: High-Fidelity Sparse-View CT Volumetric Rendering via t-Distribution Gaussian Splatting and Ray-Confidence Modeling](<https://doi.org/10.1145/3767308.3835527>) | [Code](https://github.com/zd-X/TR-GS) | 4 |
 | ACM MM | [Uncertainty-Aware Consensus 3D Gaussian Splatting for High-Fidelity Lensless Novel View Synthesis](<https://doi.org/10.1145/3767308.3834947>) | — | — |
-| BMVC | [Camera-Agnostic Pruning of 3D Gaussian Splats via Descriptor-Based Beta Evidence](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00089.html>) | — | — |
 | BMVC | [CompSplat: Compression-aware 3D Gaussian Splatting for Real-world Video](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00731.html>) | [Code](https://github.com/hojunking/CompSplat) | 3 |
 | BMVC | [IESC-4DGS: Interpretable and Self-Corrective 4D Gaussian Splatting for Dynamic Street-Scene Reconstruction](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00722.html>) | — | — |
 | BMVC | [LagrangeGS: Non-Conservative Lagrangian System on Dynamic 3D Gaussian Splatting](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00740.html>) | — | — |
@@ -952,10 +999,10 @@
 | CVPR | [Eulerian Gaussian Splatting using Hashed Probability Pyramids](<https://openaccess.thecvf.com/content/CVPR2026/html/Polansky_Eulerian_Gaussian_Splatting_using_Hashed_Probability_Pyramids_CVPR_2026_paper.html>) | [Code](https://github.com/euleriansplatting/eulerian-splatting) | 20 |
 | CVPR | [Event-Based Motion Deblurring Using Task-Oriented 3D Gaussian Event Representations](<https://openaccess.thecvf.com/content/CVPR2026/html/Xue_Event-Based_Motion_Deblurring_Using_Task-Oriented_3D_Gaussian_Event_Representations_CVPR_2026_paper.html>) | — | — |
 | CVPR | [Exact-GS: Mathematically Rigorous and Accurate 3D Gaussian Splatting for 3D X-ray Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Exact-GS_Mathematically_Rigorous_and_Accurate_3D_Gaussian_Splatting_for_3D_CVPR_2026_paper.html>) | [Code](https://github.com/brucee1323/Exact-GS) | 20 |
-| CVPR | [Faster-GS: Analyzing and Improving Gaussian Splatting Optimization](<https://openaccess.thecvf.com/content/CVPR2026/html/Hahlbohm_Faster-GS_Analyzing_and_Improving_Gaussian_Splatting_Optimization_CVPR_2026_paper.html>) | [Code](https://github.com/nerficg-project/faster-gaussian-splatting) | 289 |
+| CVPR | [Faster-GS: Analyzing and Improving Gaussian Splatting Optimization](<https://openaccess.thecvf.com/content/CVPR2026/html/Hahlbohm_Faster-GS_Analyzing_and_Improving_Gaussian_Splatting_Optimization_CVPR_2026_paper.html>) | [Code](https://github.com/nerficg-project/faster-gaussian-splatting) | 290 |
 | CVPR | [FastEventDGS: Deformable Gaussian Splatting for Fast Dynamic Scenes from a Single Event Camera](<https://openaccess.thecvf.com/content/CVPR2026/html/Dai_FastEventDGS_Deformable_Gaussian_Splatting_for_Fast_Dynamic_Scenes_from_a_CVPR_2026_paper.html>) | — | — |
 | CVPR | [FastGS: Training 3D Gaussian Splatting in 100 Seconds](<https://openaccess.thecvf.com/content/CVPR2026/html/Ren_FastGS_Training_3D_Gaussian_Splatting_in_100_Seconds_CVPR_2026_paper.html>) | [Code](https://github.com/fastgs/FastGS) | 1,325 |
-| CVPR | [FilterGS: Traversal-Free Parallel Filtering and Adaptive Shrinking for Large-Scale LoD 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Wang_FilterGS_Traversal-Free_Parallel_Filtering_and_Adaptive_Shrinking_for_Large-Scale_LoD_CVPR_2026_paper.html>) | [Code](https://github.com/xenon-w/FilterGS) | 47 |
+| CVPR | [FilterGS: Traversal-Free Parallel Filtering and Adaptive Shrinking for Large-Scale LoD 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Wang_FilterGS_Traversal-Free_Parallel_Filtering_and_Adaptive_Shrinking_for_Large-Scale_LoD_CVPR_2026_paper.html>) | [Code](https://github.com/xenon-w/FilterGS) | 48 |
 | CVPR | [Flow4DGS-SLAM: Optical Flow-Guided 4D Gaussian Splatting SLAM](<https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Flow4DGS-SLAM_Optical_Flow-Guided_4D_Gaussian_Splatting_SLAM_CVPR_2026_paper.html>) | [Code](https://github.com/wangys16/Flow4DGS-SLAM) | 89 |
 | CVPR | [FluidGaussian: Propagating Simulation-Based Uncertainty Toward Functionally-Intelligent 3D Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Liu_FluidGaussian_Propagating_Simulation-Based_Uncertainty_Toward_Functionally-Intelligent_3D_Reconstruction_CVPR_2026_paper.html>) | [Code](https://github.com/delta-lab-ai/FluidGaussian) | 7 |
 | CVPR | [Gaussian Mapping for Evolving Scenes](<https://openaccess.thecvf.com/content/CVPR2026/html/Yugay_Gaussian_Mapping_for_Evolving_Scenes_CVPR_2026_paper.html>) | [Code](https://github.com/VladimirYugay/GaME) | 63 |
@@ -981,6 +1028,7 @@
 | CVPR | [MotionScale: Reconstructing Appearance, Geometry, and Motion of Dynamic Scenes with Scalable 4D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_MotionScale_Reconstructing_Appearance_Geometry_and_Motion_of_Dynamic_Scenes_with_CVPR_2026_paper.html>) | — | — |
 | CVPR | [MSCD-GS: Motion-Separated Cooperative Deblurring Dynamic Reconstruction via Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Liao_MSCD-GS_Motion-Separated_Cooperative_Deblurring_Dynamic_Reconstruction_via_Gaussian_Splatting_CVPR_2026_paper.html>) | — | — |
 | CVPR | [Neural Gabor Splatting: Enhanced Gaussian Splatting with Neural Gabor for High-frequency Surface Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Watanabe_Neural_Gabor_Splatting_Enhanced_Gaussian_Splatting_with_Neural_Gabor_for_CVPR_2026_paper.html>) | [Code](https://github.com/haato-w/neural-gabor-splatting) | 64 |
+| CVPR | [NimbusGS: Unified 3D Scene Reconstruction under Hybrid Weather](<https://openaccess.thecvf.com/content/CVPR2026/html/Li_NimbusGS_Unified_3D_Scene_Reconstruction_under_Hybrid_Weather_CVPR_2026_paper.html>) | [Code](https://github.com/lyy-ovo/NimbusGS) | 7 |
 | CVPR | [No Calibration, No Depth, No Problem: Cross-Sensor View Synthesis with 3D Consistency](<https://openaccess.thecvf.com/content/CVPR2026/html/Wu_No_Calibration_No_Depth_No_Problem_Cross-Sensor_View_Synthesis_with_CVPR_2026_paper.html>) | [Code](https://github.com/choyingw/3D-RGBX) | 23 |
 | CVPR | [ODGS-SLAM: Omnidirectional Gaussian Splatting SLAM](<https://openaccess.thecvf.com/content/CVPR2026/html/Spiss_ODGS-SLAM_Omnidirectional_Gaussian_Splatting_SLAM_CVPR_2026_paper.html>) | — | — |
 | CVPR | [OnlinePG: Online Open-Vocabulary Panoptic Mapping with 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhai_OnlinePG_Online_Open-Vocabulary_Panoptic_Mapping_with_3D_Gaussian_Splatting_CVPR_2026_paper.html>) | — | — |
@@ -992,8 +1040,10 @@
 | CVPR | [PhysHead: Simulation-Ready Gaussian Head Avatars](<https://openaccess.thecvf.com/content/CVPR2026/html/Kabadayi_PhysHead_Simulation-Ready_Gaussian_Head_Avatars_CVPR_2026_paper.html>) | [Code](https://github.com/bernakabadayi/physhead) | 51 |
 | CVPR | [PhysHO: Physics-Based Dynamic 3D Gaussian Human and Object from Monocular Video](<https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_PhysHO_Physics-Based_Dynamic_3D_Gaussian_Human_and_Object_from_Monocular_CVPR_2026_paper.html>) | — | — |
 | CVPR | [Physically Inspired Gaussian Splatting for HDR Novel View Synthesis](<https://openaccess.thecvf.com/content/CVPR2026/html/Zeng_Physically_Inspired_Gaussian_Splatting_for_HDR_Novel_View_Synthesis_CVPR_2026_paper.html>) | [Code](https://github.com/ZeldaM1/PhysHDR-GS) | 15 |
-| CVPR | [PhysIR-Splat: Physically Consistent Thermal Infrared Radiative Transfer in 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Gao_PhysIR-Splat_Physically_Consistent_Thermal_Infrared_Radiative_Transfer_in_3D_Gaussian_CVPR_2026_paper.html>) | [Code](https://github.com/JingyuanGao0919/physir-splat) | 20 |
+| CVPR | [PhysIR-Splat: Physically Consistent Thermal Infrared Radiative Transfer in 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Gao_PhysIR-Splat_Physically_Consistent_Thermal_Infrared_Radiative_Transfer_in_3D_Gaussian_CVPR_2026_paper.html>) | [Code](https://github.com/JingyuanGao0919/physir-splat) | 21 |
+| CVPR | [Plug-and-Play PDE Optimization for 3D Gaussian Splatting: Toward High-Quality Rendering and Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Mo_Plug-and-Play_PDE_Optimization_for_3D_Gaussian_Splatting_Toward_High-Quality_Rendering_CVPR_2026_paper.html>) | — | — |
 | CVPR | [PolarGuide-GSDR: 3D Gaussian Splatting Driven by Polarization Priors and Deferred Reflection for Real-World Reflective Scenes](<https://openaccess.thecvf.com/content/CVPR2026/html/Shan_PolarGuide-GSDR_3D_Gaussian_Splatting_Driven_by_Polarization_Priors_and_Deferred_CVPR_2026_paper.html>) | — | — |
+| CVPR | [PoseGaussian: 6D Pose Estimation for Unseen Objects via Sparse-View Object-Level 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Shi_PoseGaussian_6D_Pose_Estimation_for_Unseen_Objects_via_Sparse-View_Object-Level_CVPR_2026_paper.html>) | — | — |
 | CVPR | [ProgressiveAvatars: Progressive Animatable 3D Gaussian Avatars](<https://openaccess.thecvf.com/content/CVPR2026/html/Song_ProgressiveAvatars_Progressive_Animatable_3D_Gaussian_Avatars_CVPR_2026_paper.html>) | — | — |
 | CVPR | [Proxy-GS: Unified Occlusion Priors for Training and Inference in Structured 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Gao_Proxy-GS_Unified_Occlusion_Priors_for_Training_and_Inference_in_Structured_CVPR_2026_paper.html>) | [Code](https://github.com/Visionary-Laboratory/Proxy-GS) | 150 |
 | CVPR | [Prune Wisely, Reconstruct Sharply: Compact 3D Gaussian Splatting via Adaptive Pruning and Difference-of-Gaussian Primitives](<https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Prune_Wisely_Reconstruct_Sharply_Compact_3D_Gaussian_Splatting_via_Adaptive_CVPR_2026_paper.html>) | — | — |
@@ -1010,7 +1060,7 @@
 | CVPR | [Speeding Up the Learning of 3D Gaussians with Much Shorter Gaussian Lists](<https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Speeding_Up_the_Learning_of_3D_Gaussians_with_Much_Shorter_CVPR_2026_paper.html>) | [Code](https://github.com/MachinePerceptionLab/ShorterSplatting) | 23 |
 | CVPR | [Spherical Voronoi: Directional Appearance as a Differentiable Partition of the Sphere](<https://openaccess.thecvf.com/content/CVPR2026/html/Di_Sario_Spherical_Voronoi_Directional_Appearance_as_a_Differentiable_Partition_of_the_CVPR_2026_paper.html>) | — | — |
 | CVPR | [Splat-Based Metal Artifact Reduction in Cone-Beam CT via Compact Attenuation Modeling](<https://openaccess.thecvf.com/content/CVPR2026/html/Choi_Splat-Based_Metal_Artifact_Reduction_in_Cone-Beam_CT_via_Compact_Attenuation_CVPR_2026_paper.html>) | — | — |
-| CVPR | [STAvatar: Soft Binding and Temporal Density Control for Monocular 3D Head Avatars Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_STAvatar_Soft_Binding_and_Temporal_Density_Control_for_Monocular_3D_CVPR_2026_paper.html>) | [Code](https://github.com/JiankuoZhao/STAvatar) | 33 |
+| CVPR | [STAvatar: Soft Binding and Temporal Density Control for Monocular 3D Head Avatars Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_STAvatar_Soft_Binding_and_Temporal_Density_Control_for_Monocular_3D_CVPR_2026_paper.html>) | [Code](https://github.com/JiankuoZhao/STAvatar) | 34 |
 | CVPR | [Stochastic Ray Tracing for the Reconstruction of 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Xu_Stochastic_Ray_Tracing_for_the_Reconstruction_of_3D_Gaussian_Splatting_CVPR_2026_paper.html>) | [Code](https://github.com/XuPaya/Stoch3DGS) | 30 |
 | CVPR | [SunFaded: Illumination-Aware Gaussian Splatting for Dark Scenes with Camera-Mounted Active Lighting](<https://openaccess.thecvf.com/content/CVPR2026/html/Chang_SunFaded_Illumination-Aware_Gaussian_Splatting_for_Dark_Scenes_with_Camera-Mounted_Active_CVPR_2026_paper.html>) | — | — |
 | CVPR | [SV-GS: Sparse View 4D Reconstruction with Skeleton-Driven Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Chao_SV-GS_Sparse_View_4D_Reconstruction_with_Skeleton-Driven_Gaussian_Splatting_CVPR_2026_paper.html>) | — | — |
@@ -1022,10 +1072,12 @@
 | CVPR | [VAD-GS: Visibility-Aware Densification for 3D Gaussian Splatting in Dynamic Urban Scenes](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_VAD-GS_Visibility-Aware_Densification_for_3D_Gaussian_Splatting_in_Dynamic_Urban_CVPR_2026_paper.html>) | [Code](https://github.com/YikangZhang1641/VAD-GS) | 34 |
 | CVPR | [VarSplat: Uncertainty-aware 3D Gaussian Splatting for Robust RGB-D SLAM](<https://openaccess.thecvf.com/content/CVPR2026/html/Tran_VarSplat_Uncertainty-aware_3D_Gaussian_Splatting_for_Robust_RGB-D_SLAM_CVPR_2026_paper.html>) | [Code](https://github.com/anhthuan1999/varsplat) | 38 |
 | CoRL (program) | [RoMo-GS: Efficient Online 3D Gaussian Splatting for Robot Mapping via Exposure-Integrated Motion Blur](<https://openreview.net/forum?id=1j0Hw81jY9>) | — | — |
+| ECCV | [Active View Selection with Perturbed Gaussian Ensemble for Tomographic Reconstruction](<https://link.springer.com/chapter/10.1007/978-3-032-37235-2_24>) | — | — |
 | ECCV | [ActiveStructure: Plane Scene Graph-Guided Active 3D Gaussian Splatting](<https://doi.org/10.1007/978-3-032-37393-9_24>) | — | — |
 | ECCV | [City-Level 3D Surface Reconstruction with Viewpoint Orientation Partitioning and Scene Completion](<https://doi.org/10.1007/978-3-032-36987-1_29>) | [Code](https://github.com/hanl2010/VOP-GS) | 14 |
 | ECCV | [Confidence-Based Mesh Extraction from 3D Gaussians](<https://doi.org/10.1007/978-3-032-37435-6_17>) | [Code](https://github.com/r4dl/CoMe) | 139 |
 | ECCV | [Cube-Splat: High-Fidelity 360° Gaussian Splatting SLAM via Cubemap Factorization and Adjoint-Consistent Optimization](<https://doi.org/10.1007/978-3-032-37255-0_12>) | [Code](https://github.com/guoxf304/CubeSplat) | 9 |
+| ECCV | [DefenseSplat: Enhancing the Robustness of 3D Gaussian Splatting via Frequency-Aware Filtering](<https://link.springer.com/chapter/10.1007/978-3-032-37086-0_35>) | [Code](https://github.com/yrqiao/DefenseSplat) | 2 |
 | ECCV | [Denoising-GS: Gaussian Splatting with Spatial-aware Denoising](<https://doi.org/10.1007/978-3-032-37211-6_30>) | — | — |
 | ECCV | [Director: Instance-aware Gaussian Splatting for Dynamic Scene Modeling and Understanding](<https://doi.org/10.1007/978-3-032-37447-9_7>) | — | — |
 | ECCV | [DLGStream: Dynamic Language-embedded Guassian Splatting for Open-vocabulary Enabled Free-viewpoint Video Streaming](<https://doi.org/10.1007/978-3-032-37016-7_12>) | [Code](https://github.com/kkkzh/DLGStream) | 5 |
@@ -1040,6 +1092,7 @@
 | ECCV | [From Blobs to Spokes: High-Fidelity Surface Reconstruction via Oriented Gaussians](<https://doi.org/10.1007/978-3-032-37095-2_4>) | [Code](https://github.com/ant-arktis/GaussianWrappingMesh) | 0 |
 | ECCV | [Gaussians on Fire: High-Frequency Reconstruction of Flames](<https://doi.org/10.1007/978-3-032-37152-2_25>) | — | — |
 | ECCV | [Geometric Probing for Isotropic Optimization Manifold in Sparse-View 3D Gaussian Splatting](<https://doi.org/10.1007/978-3-032-36839-3_5>) | [Code](https://github.com/zyl123456aB/StableGS) | 8 |
+| ECCV | [Geometry-Preserving in 3D Gaussian Splatting for LiDAR-Camera Extrinsic Calibration](<https://link.springer.com/chapter/10.1007/978-3-032-36987-1_22>) | [Code](https://github.com/AIRLABkhu/GeoP-Calib) | 4 |
 | ECCV | [Geometry-Propagated Gaussian Splatting for Aerial Sparse Novel View Synthesis](<https://doi.org/10.1007/978-3-032-37556-8_18>) | — | — |
 | ECCV | [GlassGS: Geometry and Concept-Aware 3D Gaussian Splatting for Reflective Enclosures](<https://doi.org/10.1007/978-3-032-37432-5_7>) | — | — |
 | ECCV | [HandSCS: Structural Coordinate Space for Animatable Hand Gaussian Splatting](<https://doi.org/10.1007/978-3-032-37422-6_7>) | — | — |
@@ -1079,6 +1132,7 @@
 | ECCV | [Targeted Structure Completion for Sparse-View 3D Reconstruction in Autonomous Driving](<https://doi.org/10.1007/978-3-032-37464-6_6>) | — | — |
 | ECCV | [Temporally Aware Densification for Dynamic 3D Gaussian Splatting](<https://doi.org/10.1007/978-3-032-37467-7_4>) | — | — |
 | ECCV | [ThermoGS: Decoupling Physical Surface Attributes for Spatio-Temporal Thermal Field Emulation via 4D Gaussian Splatting](<https://doi.org/10.1007/978-3-032-37429-5_18>) | [Code](https://github.com/NPU-CVPG/ThermoGS) | 12 |
+| ECCV | [TimeWalker: Personalized Neural Space for Lifelong Head Avatars](<https://link.springer.com/chapter/10.1007/978-3-032-36969-7_22>) | — | — |
 | ECCV | [TopoGS: Planar Reconstruction via Topology-Aware 3D Gaussian Splatting](<https://doi.org/10.1007/978-3-032-37167-6_9>) | — | — |
 | ECCV | [Towards Alias-Free 4D Gaussian Representations with Motion-Aware Filtering](<https://doi.org/10.1007/978-3-032-37490-5_27>) | — | — |
 | ECCV | [TRiGS: Temporal Rigid-Body Motion for Scalable 4D Gaussian Splatting](<https://doi.org/10.1007/978-3-032-37595-7_13>) | — | — |
@@ -1098,6 +1152,7 @@
 | ICLR | [Augmented Radiance Field: A General Framework for Enhanced Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/16794d3267a765ac7a907cd71c039136-Abstract-Conference.html>) | — | — |
 | ICLR | [A²TG: Adaptive Anisotropic Textured Gaussians for Efficient 3D Scene Representation](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/6a3036b0b631f32ff509c1d469e335b6-Abstract-Conference.html>) | [Code](https://github.com/Rickyeeeeee/A2TG) | 12 |
 | ICLR | [CLoD-GS: Continuous Level-of-Detail via 3D Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/90134bfef0230e6ec7afa0391396490b-Abstract-Conference.html>) | — | — |
+| ICLR | [CryoSplat: Gaussian Splatting for Cryo-EM Homogeneous Reconstruction](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/5f173562e7662b14fb5c5695f225ea46-Abstract-Conference.html>) | [Code](https://github.com/Chen-Suyi/cryosplat) | 10 |
 | ICLR | [Dynamic Novel View Synthesis in High Dynamic Range](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/28fdc4c3fa25412b7a1f25e6602217c4-Abstract-Conference.html>) | [Code](https://github.com/prinasi/HDR-4DGS) | 7 |
 | ICLR | [D²GS: Depth-and-Density Guided Gaussian Splatting for Stable and Accurate Sparse-View Reconstruction](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/ca2963d1cfb25e93362e86fb427a9524-Abstract-Conference.html>) | [Code](https://github.com/Insta360-Research-Team/DDGS) | 94 |
 | ICLR | [ETGS: Explicit Thermodynamics Gaussian Splatting for Dynamic Thermal Reconstruction](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/befcb9fa78d078b6a06cf6f2ecf3a70d-Abstract-Conference.html>) | [Code](https://github.com/jankin-wang/ETGS) | 5 |
@@ -1108,19 +1163,23 @@
 | ICLR | [MEGS²: Memory-Efficient Gaussian Splatting via Spherical Gaussians and Unified Pruning](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/8142f95bd82ae1693e7afccd034b78be-Abstract-Conference.html>) | [Code](https://github.com/IGL-HKUST/MEGS-2) | 68 |
 | ICLR | [Mobile-GS: Real-time Gaussian Splatting for Mobile Devices](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/298281b9e89197195eb461e68ad20136-Abstract-Conference.html>) | [Code](https://github.com/xiaobiaodu/Mobile-GS) | 372 |
 | ICLR | [MoE-GS: Mixture of Experts for Dynamic Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/6580845ce91a748a9bb09cec079aac1d-Abstract-Conference.html>) | — | — |
-| ICLR | [Mono4DGS-HDR: High Dynamic Range 4D Gaussian Splatting from Alternating-exposure Monocular Videos](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/f539e9461f89a12caea30645605eef51-Abstract-Conference.html>) | [Code](https://github.com/LiuJF1226/Mono4DGS-HDR) | 32 |
+| ICLR | [Mono4DGS-HDR: High Dynamic Range 4D Gaussian Splatting from Alternating-exposure Monocular Videos](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/f539e9461f89a12caea30645605eef51-Abstract-Conference.html>) | [Code](https://github.com/LiuJF1226/Mono4DGS-HDR) | 33 |
 | ICLR | [ODE-GS: Latent ODEs for Dynamic Scene Extrapolation with 3D Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/d6099a36f6c1720438de00c366aa1737-Abstract-Conference.html>) | [Code](https://github.com/preacherwhite/ODE-GS) | 14 |
-| ICLR | [Radiometrically Consistent Gaussian Surfels for Inverse Rendering](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/58cbe393b4254da8966780a40d023c0b-Abstract-Conference.html>) | — | — |
+| ICLR | [Radiometrically Consistent Gaussian Surfels for Inverse Rendering](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/58cbe393b4254da8966780a40d023c0b-Abstract-Conference.html>) | [Code](https://github.com/qbhan/RadioGS-public) | 23 |
 | ICLR | [Secondary Motion-Aware 3D Clothed Gaussian Avatars from Monocular Videos](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/25fbef973f6ec82568de945ae058134a-Abstract-Conference.html>) | — | — |
 | ICLR | [Signal Structure-Aware Gaussian Splatting for Large-Scale Scene Reconstruction](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/f67449c7ab72f441d3a713b046c6818c-Abstract-Conference.html>) | [Code](https://github.com/weiyixue999/Signal_Structure_Aware_Gaussian) | 26 |
 | ICLR | [SSD-GS: Scattering and Shadow Decomposition for Relightable 3D Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/efce28e8ac3a2661e042341f9d7e5a37-Abstract-Conference.html>) | [Code](https://github.com/irisfreesiri/SSD-GS) | 116 |
-| ICLR | [Universal Beta Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/a5976b741e26265ba8a69966f019d854-Abstract-Conference.html>) | [Code](https://github.com/RongLiu-Leo/universal-beta-splatting) | 61 |
+| ICLR | [UltraGauss: Ultrafast Gaussian Reconstruction of 3D Ultrasound Volumes](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/9739fdfbecb84b2cab3ba06f3ee5498b-Abstract-Conference.html>) | — | — |
+| ICLR | [Uncertainty-Aware 3D Reconstruction for Dynamic Underwater Scenes](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/4a8ed79e89791f0c4ac7c44c18dd39a7-Abstract-Conference.html>) | — | — |
+| ICLR | [Universal Beta Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/a5976b741e26265ba8a69966f019d854-Abstract-Conference.html>) | [Code](https://github.com/RongLiu-Leo/universal-beta-splatting) | 62 |
 | ICML | [3DGS²-TR: Scalable Second-Order Trust-Region Method for 3D Gaussian Splatting](<https://proceedings.mlr.press/v306/hsiao26a.html>) | [Code](https://github.com/rogerhh/3dgs2-tr) | 5 |
 | ICML | [Beyond Heuristics: Learnable Density Control for 3D Gaussian Splatting](<https://proceedings.mlr.press/v306/ning26e.html>) | [Code](https://github.com/AaronNZH/LeGS) | 39 |
 | ICML | [CoverPruneGS: Coverage-Preserving Structured Pruning for Compact 3D Gaussian Splatting from Sparse-View Monocular Videos](<https://proceedings.mlr.press/v306/xiao26u.html>) | — | — |
 | ICML | [Creat3r: Confidence Reaggregation for Exploration-aware Active 3D Reconstruction](<https://proceedings.mlr.press/v306/tsai26a.html>) | — | — |
 | ICML | [Expo-GS: Exposure-Aware Signed Distance Function in Gaussian Splatting for High Dynamic Range](<https://proceedings.mlr.press/v306/song26o.html>) | — | — |
+| ICML | [GO-PRE: Goal-Oriented Next-Best-View Selection via Predictive Rendering Entropy for Active 3D Reconstruction](<https://proceedings.mlr.press/v306/song26k.html>) | — | — |
 | ICML | [Improving Explicit Dynamic Gaussian Splatting Optimization via Update Mixture](<https://proceedings.mlr.press/v306/ding26p.html>) | — | — |
+| ICML | [Kinematics-Driven Gaussian Shape Deformation for Blurry Monocular Dynamic Scenes](<https://proceedings.mlr.press/v306/song26i.html>) | — | — |
 | ICML | [PCGS: Deblurring 3D Gaussian Splatting with Patch Comparison](<https://proceedings.mlr.press/v306/li26em.html>) | — | — |
 | ICML | [Revisiting Photometric Ambiguity for Accurate Gaussian-Splatting Surface Reconstruction](<https://proceedings.mlr.press/v306/li26iz.html>) | [Code](https://github.com/Fictionarry/AmbiSuR) | 50 |
 | ICML | [TideGS: Scalable Training of Over One Billion 3D Gaussian Splatting Primitives via Out-of-Core Optimization](<https://proceedings.mlr.press/v306/zhong26o.html>) | [Code](https://github.com/sponge-lab/TideGS) | 177 |
@@ -1133,14 +1192,16 @@
 | ICRA (program) | [EiGS: Event-Informed 3D Deblur Reconstruction with Gaussian Splatting](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_5.html#thi1i_416>) | — | — |
 | ICRA | [Frequency-Guided 3D Gaussian Splatting for Challenging Low-Light View Synthesis](<https://doi.org/10.1109/icra57385.2026.11696959>) | — | — |
 | ICRA | [GARO: Geometry-Aware Redundancy Optimization for Real-Time and High-Fidelity Dynamic Gaussian Splatting](<https://doi.org/10.1109/icra57385.2026.11696472>) | — | — |
+| ICRA | [GFreeDet2: Exploiting Gaussian Splatting and Foundation Models for RGB-based Model-free 2D and 6D Detection of Unseen Objects](<https://doi.org/10.1109/ICRA57385.2026.11697449>) | [Code](https://github.com/wangg12/GFreeDet2) | 3 |
 | ICRA | [GS-UVCE: Gaussian Splatting-Driven Unsupervised Visual Consistency Enhancement for Underwater 3D Scene Reconstruction](<https://ieeexplore.ieee.org/document/11696993>) | — | — |
 | ICRA (program) | [Human-In-The-Loop Gaussian Splatting for Robotic Teleoperation](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_4.html#wei2i_429>) | — | — |
 | ICRA | [Informative Object-centric Next Best View for Object-aware 3D Gaussian Splatting in Cluttered Scenes](<https://ieeexplore.ieee.org/document/11697409>) | — | — |
 | ICRA (program) | [LiHi-GS: LiDAR-Supervised Gaussian Splatting for Highway Driving Scene Reconstruction](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_3.html#tui1i_381>) | — | — |
 | ICRA | [LR-SGS: Robust LiDAR-Reflectance-Guided Salient Gaussian Splatting for Self-Driving Scene Reconstruction](<https://doi.org/10.1109/icra57385.2026.11696891>) | — | — |
 | ICRA | [LSADS-Gaussian: Gaussian Splatting for Large-Scale Autonomous Driving Scene Reconstruction](<https://ieeexplore.ieee.org/document/11696189>) | — | — |
-| ICRA | [MCGS-SLAM: A Multi-Camera SLAM Framework Using Gaussian Splatting for High-Fidelity Mapping](<https://doi.org/10.1109/icra57385.2026.11696867>) | [Code](https://github.com/mcgs-slam/mcgs-slam) | 57 |
+| ICRA | [MCGS-SLAM: A Multi-Camera SLAM Framework Using Gaussian Splatting for High-Fidelity Mapping](<https://doi.org/10.1109/icra57385.2026.11696867>) | [Code](https://github.com/mcgs-slam/mcgs-slam) | 58 |
 | ICRA | [MipSLAM: Alias-Free Gaussian Splatting SLAM](<https://doi.org/10.1109/icra57385.2026.11696183>) | [Code](https://github.com/yzli1998/MipSLAM) | 60 |
+| ICRA | [MMD-SLAM: Structure-Enhanced Multi-Meta Gaussian Distribution-Guided Visual SLAM](<https://doi.org/10.1109/ICRA57385.2026.11697390>) | — | — |
 | ICRA | [MotionGS-SLAM: Event-Modulated Gaussian Splatting for Motion-Blur Robust SLAM](<https://ieeexplore.ieee.org/document/11695697>) | — | — |
 | ICRA | [Multi-View Control for Robust 3D Gaussian Splatting](<https://doi.org/10.1109/icra57385.2026.11696387>) | — | — |
 | ICRA | [Nighttime Autonomous Driving Scene Reconstruction with Physically-Based Gaussian Splatting](<https://doi.org/10.1109/icra57385.2026.11697516>) | — | — |
@@ -1152,7 +1213,6 @@
 | ICRA (program) | [RT-GuIDE: Real-Time Gaussian Splatting for Information-Driven Exploration](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_4.html#wei1i_349>) | — | — |
 | ICRA | [S3LAM: Surfel Splatting SLAM for Geometrically Accurate Tracking and Mapping](<https://doi.org/10.1109/icra57385.2026.11696684>) | — | — |
 | ICRA (program) | [SAGA-SLAM: Scale-Adaptive 3D Gaussian Splatting for Visual SLAM](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_3.html#tui1i_19>) | — | — |
-| ICRA (program) | [SonarSplat: Novel View Synthesis of Imaging Sonar Via Gaussian Splatting](<https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_4.html#wei2i_416>) | [Code](https://github.com/umfieldrobotics/sonar_splat) | 36 |
 | ICRA | [SplatCtrl: Perception–Action Coupling via Gaussian Scene Representations and Reactive Robot Control](<https://doi.org/10.1109/ICRA57385.2026.11697029>) | — | — |
 | ICRA | [SplatSDF: Boosting SDF-NeRF Via Architecture-Level Fusion with Gaussian Splats](<https://doi.org/10.1109/icra57385.2026.11697490>) | — | — |
 | ICRA | [SupGS-SLAM: Gaussian Splatting SLAM with Efficient Keyframe Strategy and Supplementary Mapping](<https://doi.org/10.1109/icra57385.2026.11695862>) | — | — |
@@ -1169,12 +1229,12 @@
 | IROS (program) | [AgriGS-SLAM: Orchard Mapping across Seasons Via Multi-View Gaussian Splatting SLAM](<https://2026.ieee-iros.org/program/contributed_talks/#3ec5a7:4981>) | [Code](https://github.com/AIRLab-POLIMI/agri-gs-slam) | 40 |
 | IROS | [Cov-TV: 3D Gaussian Splatting with Covariance-Induced Tensor Voting for Grape Stem Reconstruction in Autonomous Harvesting](<https://doi.org/10.1109/iros61738.2026.11777470>) | — | — |
 | IROS | [CubifyGS: Object-Centric 3D Gaussian Splatting for Lifelong Dynamic Scene Maintenance](<https://doi.org/10.1109/iros61738.2026.11776258>) | — | — |
-| IROS (program) | [DiskChunGS: Large-Scale 3D Gaussian SLAM through Chunk-Based Memory Management](<https://2026.ieee-iros.org/program/contributed_talks/#8fc08d:769>) | — | — |
+| IROS (program) | [DiskChunGS: Large-Scale 3D Gaussian SLAM through Chunk-Based Memory Management](<https://2026.ieee-iros.org/program/contributed_talks/#8fc08d:769>) | [Code](https://github.com/leggedrobotics/DiskChunGS) | 31 |
 | IROS (program) | [Efficient Construction of 3D-Gaussian Clusters and Elevation Maps for Autonomous Mobile Robot Navigation in Non-Planar Environments](<https://2026.ieee-iros.org/program/contributed_talks/#099c07:5011>) | — | — |
 | IROS | [EndoMD-SLAM: Endoscopic Gaussian Splatting SLAM under Optical Degradation with Memory and Static-Transient Decomposition](<https://doi.org/10.1109/iros61738.2026.11777334>) | — | — |
 | IROS | [GEM-SLAM: Geometry-Enhanced Monocular Gaussian Splatting SLAM with Scale Governance and Trust-Region Feedback](<https://doi.org/10.1109/iros61738.2026.11776069>) | — | — |
 | IROS | [Geometry-Aware Online Mapping for 3D Gaussian Splatting SLAM](<https://doi.org/10.1109/iros61738.2026.11777284>) | [Code](https://github.com/cogniboticslab/3dgs_slam) | 4 |
-| IROS (program) | [GSO-SLAM: Bidirectionally Coupled Gaussian Splatting and Direct Visual Odometry](<https://2026.ieee-iros.org/program/contributed_talks/#920772:180>) | — | — |
+| IROS (program) | [GSO-SLAM: Bidirectionally Coupled Gaussian Splatting and Direct Visual Odometry](<https://2026.ieee-iros.org/program/contributed_talks/#920772:180>) | [Code](https://github.com/Lab-of-AI-and-Robotics/GSO-SLAM) | 28 |
 | IROS | [HybridSplat: Underwater Dense SLAM Via Visual-Acoustic Fusion and Physics-Informed 3D Gaussian Splatting](<https://doi.org/10.1109/iros61738.2026.11777184>) | — | — |
 | IROS | [Large-Scale 3D Gaussian Splatting SLAM with GNSS-INS-Visual Fusion](<https://doi.org/10.1109/iros61738.2026.11777422>) | — | — |
 | IROS | [LightSplat: Real-Time High-Fidelity 3D Gaussian SLAM with Loop Closure](<https://doi.org/10.1109/iros61738.2026.11776316>) | — | — |
@@ -1219,6 +1279,7 @@
 | NeurIPS · [Official program](<https://neurips.cc/virtual/2026/poster/155263>) | [RacerGS: Residual-Autoregressive Context for 3D Gaussian Splatting Compression](<https://arxiv.org/abs/2610.34263>) | — | — |
 | NeurIPS (program) | [ReorgGS: Equivalent Distribution Reorganization for 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/151643>) | — | — |
 | NeurIPS (program) | [RPC-GS: Gaussian Splatting with native RPC Rendering for Satellite Imagery](<https://neurips.cc/virtual/2026/poster/155918>) | [Code](https://github.com/wagnva/RPC-GS) | 3 |
+| NeurIPS (program) | [SCION: Scene Composition via Instanced Neural Primitives](<https://neurips.cc/virtual/2026/poster/155121>) | [Code](https://github.com/princeton-computational-imaging/SCION) | 4 |
 | NeurIPS (program) | [Spherical Bayesian Experimental Design for Active View Selection in 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/150195>) | — | — |
 | NeurIPS (program) | [Split Then Select: Moment-Preserving Density Control for Generalized Primitive Splatting](<https://neurips.cc/virtual/2026/poster/155773>) | — | — |
 | NeurIPS (program) | [SynGS: Synergistic Continual Learning and Change Detection with Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/153370>) | — | — |
@@ -1235,7 +1296,7 @@
 | SIGGRAPH | [LagrangianSplats: Divergence-Free Transport of Gaussian Primitives for Fluid Reconstruction](<https://doi.org/10.1145/3799902.3811188>) | [Code](https://github.com/taoningxiao/LagrangianSplats) | 15 |
 | SIGGRAPH | [Learning View-Dependent Splatting Kernels](<https://doi.org/10.1145/3799902.3811064>) | [Code](https://github.com/optkernel/codebase) | 7 |
 | SIGGRAPH | [Non-line-of-sight imaging with arbitrary relay surface geometries via 3D Gaussian Transient Rendering](<https://doi.org/10.1145/3799902.3811137>) | — | — |
-| SIGGRAPH | [Ref-DGS: Reflective Dual Gaussian Splatting](<https://doi.org/10.1145/3799902.3811163>) | [Code](https://github.com/njfan/Ref-DGS) | 18 |
+| SIGGRAPH | [Ref-DGS: Reflective Dual Gaussian Splatting](<https://doi.org/10.1145/3799902.3811163>) | [Code](https://github.com/njfan/Ref-DGS) | 19 |
 | SIGGRAPH Asia | [FocalGS: Adaptive Focal 3D Gaussian Splatting for Continuous Zoom Rendering](<https://doi.org/10.1145/3829340.3842186>) | — | — |
 | SIGGRAPH Asia | [Grounding Gaussian Splatting Geometry with Stochastic Solids](<https://doi.org/10.1145/3829340.3842166>) | [Code](https://github.com/HKUST-SAIL/Gaussian-Splatting-with-Stochastic-Solids) | 440 |
 | SIGGRAPH Asia | [OceanXL: Large-scale Underwater 3D Gaussian Splatting via Block Partitioning and Adaptive Pruning](<https://doi.org/10.1145/3829340.3842316>) | [Code](https://github.com/WangHaoran16/OceanXL-Large-scale-Underwater-3D-Gaussian-Splatting-via-Block-Partitioning-and-Adaptive-Pruning) | 3 |
@@ -1254,27 +1315,40 @@
 | WACV | [SafeguardGS: 3D Gaussian Primitive Pruning While Avoiding Catastrophic Scene Destruction](<https://openaccess.thecvf.com/content/WACV2026/html/Lee_SafeguardGS_3D_Gaussian_Primitive_Pruning_While_Avoiding_Catastrophic_Scene_Destruction_WACV_2026_paper.html>) | — | — |
 | WACV | [Splannequin: Freezing Monocular Mannequin-Challenge Footage with Dual-Detection Splatting](<https://openaccess.thecvf.com/content/WACV2026/html/Chien_Splannequin_Freezing_Monocular_Mannequin-Challenge_Footage_with_Dual-Detection_Splatting_WACV_2026_paper.html>) | — | — |
 | WACV | [Surgical Gaussian Surfels: Highly Accurate Real-time Surgical Scene Rendering using Gaussian Surfels](<https://openaccess.thecvf.com/content/WACV2026/html/Sunmola_Surgical_Gaussian_Surfels_Highly_Accurate_Real-time_Surgical_Scene_Rendering_using_WACV_2026_paper.html>) | [Code](https://github.com/aloma85/SurgicalGaussianSurfels) | 8 |
+| WACV | [TED-4DGS: Temporally Activated and Embedding-based Deformation for 4DGS Compression](<https://openaccess.thecvf.com/content/WACV2026/html/Ho_TED-4DGS_Temporally_Activated_and_Embedding-based_Deformation_for_4DGS_Compression_WACV_2026_paper.html>) | — | — |
 | WACV | [TriaGS: Differentiable Triangulation-Guided Geometric Consistency for 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/WACV2026/html/Tran_TriaGS_Differentiable_Triangulation-Guided_Geometric_Consistency_for_3D_Gaussian_Splatting_WACV_2026_paper.html>) | — | — |
 
-#### Fixed-model priors (142)
+#### Fixed-model priors (169)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
 | 3DV | [Broadening View Synthesis of Dynamic Scenes from Constrained Monocular Videos](<https://doi.org/10.1109/3dv69130.2026.00111>) | — | — |
+| 3DV | [DevilSight: Augmenting Monocular Human Avatar Reconstruction Through a Virtual Perspective](<https://doi.org/10.1109/3DV69130.2026.00142>) | — | — |
 | 3DV | [Diffusion-Denoised Hyperspectral Gaussian Splatting](<https://doi.org/10.1109/3dv69130.2026.00120>) | — | — |
+| 3DV | [DyTact: Capturing Dynamic Contacts in Hand-Object Manipulation](<https://doi.org/10.1109/3DV69130.2026.00068>) | [Code](https://github.com/Oliver-Cong02/DyTact) | 10 |
+| 3DV | [Fillerbuster: Unified Generative Scene Completion Model for Casual Captures](<https://doi.org/10.1109/3DV69130.2026.00057>) | [Code](https://github.com/facebookresearch/fillerbuster) | 118 |
 | 3DV | [FreeFix: Boosting 3D Gaussian Splatting via Fine-Tuning-Free Diffusion Models](<https://doi.org/10.1109/3dv69130.2026.00109>) | [Code](https://github.com/hyzhou404/FreeFix) | 74 |
-| 3DV | [GSFix3D: Diffusion-Guided Repair of Novel Views in Gaussian Splatting](<https://doi.org/10.1109/3dv69130.2026.00105>) | [Code](https://github.com/GSFix3D/GSFix3D) | 216 |
+| 3DV | [GSFix3D: Diffusion-Guided Repair of Novel Views in Gaussian Splatting](<https://doi.org/10.1109/3dv69130.2026.00105>) | [Code](https://github.com/GSFix3D/GSFix3D) | 217 |
+| 3DV | [NeuralFur: Animal Fur Reconstruction from Multi-View Images](<https://doi.org/10.1109/3DV69130.2026.00038>) | [Code](https://github.com/Vanessik/NeuralFur) | 62 |
 | 3DV | [NVC-GS: Monocular Dynamic Scene Reconstruction via Normal-Regularized and Multi-View-Consistent 3D Gaussian Splatting](<https://doi.org/10.1109/3dv69130.2026.00113>) | — | — |
 | 3DV | [Parametric Gaussian Human Model: Generalizable Prior for Efficient and Realistic Human Avatar Modeling](<https://doi.org/10.1109/3dv69130.2026.00079>) | — | — |
+| 3DV | [Splat-based Gradient-Domain Fusion for Seamless View Transition](<https://doi.org/10.1109/3DV69130.2026.00116>) | — | — |
 | 3DV | [SplatFusion: Training-Free 3D Scene Completion from Sparse Views Using Temporal Diffusion Priors and Gaussian Splatting](<https://doi.org/10.1109/3dv69130.2026.00179>) | — | — |
 | 3DV | [Splatography: Sparse multi-view dynamic Gaussian Splatting for film-making challenges](<https://doi.org/10.1109/3dv69130.2026.00102>) | — | — |
 | 3DV | [Tesselation GS: Neural Mesh Gaussians for Robust Monocular Reconstruction of Dynamic Objects](<https://doi.org/10.1109/3dv69130.2026.00103>) | — | — |
+| 3DV | [Uncertainty-Aware 3D Edge Reconstruction with Difference of Gaussians](<https://doi.org/10.1109/3DV69130.2026.00101>) | — | — |
+| 3DV | [VideoLifter: Lifting Videos to 3D with Fast and Efficient Hierarchical Stereo Alignment](<https://doi.org/10.1109/3DV69130.2026.00017>) | [Code](https://github.com/VITA-Group/VideoLifter) | 144 |
+| AAAI | [BulletTime4D: Towards High Spatio-Temporal Resolution Dynamic Scene Rendering via Spike-Guided Stereo Vision](<https://doi.org/10.1609/aaai.v40i4.37263>) | — | — |
 | AAAI | [COSMOS: Coherent SuperGaussian Modeling with Spatial Priors for Sparse-View 3D Splatting](<https://doi.org/10.1609/aaai.v40i7.37446>) | — | — |
 | AAAI | [Cross-temporal 3D Gaussian Splatting for Sparse-view Guided Scene Update](<https://doi.org/10.1609/aaai.v40i4.37217>) | — | — |
 | AAAI | [DentalGS: Pose-Free 3D Gaussian Splatting from Five Intraoral Images for Novel View Synthesis](<https://doi.org/10.1609/aaai.v40i5.37343>) | — | — |
+| AAAI | [DiffNR: Diffusion-Enhanced Neural Representation Optimization for Sparse-View 3D Tomographic Reconstruction](<https://doi.org/10.1609/aaai.v40i11.37871>) | — | — |
+| AAAI | [DipGuava: Disentangling Personalized Gaussian Features for 3D Head Avatars from Monocular Video](<https://doi.org/10.1609/aaai.v40i7.37510>) | — | — |
+| AAAI | [FLAG-4D: Flow-Guided Local-Global Dual-Deformation Model for 4D Reconstruction](<https://doi.org/10.1609/aaai.v40i11.37889>) | — | — |
 | AAAI | [IE-SRGS: An Internal-External Knowledge Fusion Framework for High-Fidelity 3D Gaussian Splatting Super-Resolution](<https://doi.org/10.1609/aaai.v40i5.37398>) | — | — |
 | AAAI | [LiDAR-GS++: Improving LiDAR Gaussian Reconstruction via Diffusion Priors](<https://doi.org/10.1609/aaai.v40i4.37289>) | [Code](https://github.com/cqf7419/LiDAR-GS) | 106 |
 | AAAI | [MGD:Mesh-guided Gaussians with Diffusion Priors for Dynamic Objects Reconstruction from Monocular RGB-D Video](<https://doi.org/10.1609/aaai.v40i13.38088>) | — | — |
+| AAAI | [MonoCloth: Reconstruction and Animation of Cloth-Decoupled Human Avatars from Monocular Videos](<https://doi.org/10.1609/aaai.v40i7.37468>) | — | — |
 | AAAI | [Rethinking Rainy 3D Scene Reconstruction via Perspective Transforming and Brightness Tuning](<https://doi.org/10.1609/aaai.v40i14.38150>) | [Code](https://github.com/QianfengY/REVR-GSNet) | 8 |
 | AAAI | [Sparse4DGS: 4D Gaussian Splatting for Sparse-Frame Dynamic Scene Reconstruction](<https://doi.org/10.1609/aaai.v40i11.37848>) | — | — |
 | AAAI | [SparseSurf: Sparse-View 3D Gaussian Splatting for Surface Reconstruction](<https://doi.org/10.1609/aaai.v40i6.42428>) | [Code](https://github.com/miya-oi/SparseSurf) | 41 |
@@ -1282,12 +1356,15 @@
 | AAAI | [UAV4D: Dynamic Neural Rendering of Human-Centric UAV Imagery Using Gaussian Splatting](<https://doi.org/10.1609/aaai.v40i5.37333>) | — | — |
 | AAAI | [UV-RGS: Relightable 3D Gaussian Splatting from Unposed Views Under Varied Illuminations](<https://doi.org/10.1609/aaai.v40i5.37397>) | — | — |
 | AAAI | [VGGS: VGGT-guided Gaussian Splatting for Efficient and Faithful Sparse-View Surface Reconstruction](<https://doi.org/10.1609/aaai.v40i13.38074>) | [Code](https://github.com/AllenXiangX/VGGS) | 53 |
-| ACM MM | [ArtifactWorld: Scaling 3D Gaussian Splatting Artifact Restoration via Video Generation Models](<https://doi.org/10.1145/3767308.3834951>) | [Code](https://github.com/fyting/ArtifactWorld) | 32 |
+| ACM MM | [ArtifactWorld: Scaling 3D Gaussian Splatting Artifact Restoration via Video Generation Models](<https://doi.org/10.1145/3767308.3834951>) | [Code](https://github.com/fyting/ArtifactWorld) | 34 |
 | ACM MM | [Disentangling Camera Motion and Scene Deformation in Pose-Free Dynamic 3D Gaussian Splatting](<https://doi.org/10.1145/3767308.3835079>) | — | — |
 | ACM MM | [DL-SLAM: Enabling High-Fidelity Gaussian Splatting SLAM in Dynamic Environments based on Dual-Level Probability](<https://doi.org/10.1145/3767308.3835453>) | — | — |
+| ACM MM | [E3-Avatar: Efficient, Expressive and Easy-to-use Monocular Gaussian Avatars Reenactment](<https://doi.org/10.1145/3767308.3835180>) | [Code](https://github.com/Remilia-D4C/E3-Avatar_RELEASE) | 1 |
 | ACM MM | [Filling the Unseen: Holistic Scene Extrapolation via 3D Gaussian Splatting](<https://doi.org/10.1145/3767308.3835425>) | — | — |
 | ACM MM | [HiFiAvatar: Prior-Guided Gaussian Appearance Learning for High-Fidelity Animatable Head Avatars from Monocular Video](<https://doi.org/10.1145/3767308.3835338>) | — | — |
+| ACM MM (program) | [HybridSplat: Fast Reflection-baked Gaussian Tracing using Hybrid Splatting](<https://2026.acmmm.org/site/ACMMM2026_Full_Programme.pdf#page=71>) | [Code](https://github.com/Aetheryne/HybridSplat) | 0 |
 | ACM MM | [MPP-GS: Multi-Granularity Planar Prior Guided Gaussian Splatting for Indoor Scene Reconstruction](<https://doi.org/10.1145/3767308.3836456>) | — | — |
+| ACM MM | [PD-GS: Phoneme-Driven 3DGS for Audio-Driven Talking Heads](<https://doi.org/10.1145/3767308.3835096>) | — | — |
 | ACM MM | [PD-GS: Prior-based Decoupled Optimization for Unbounded Scene Gaussian Splatting](<https://doi.org/10.1145/3767308.3836349>) | — | — |
 | ACM MM | [Skel4D: Reconstructing 4D Objects from Casual Videos with Skeleton-Driven Structured Gaussians and Diffusion Priors](<https://doi.org/10.1145/3767308.3835206>) | — | — |
 | ACM MM | [SplitGaussian: Reconstructing Dynamic Scenes via Visual Geometry Decomposition](<https://doi.org/10.1145/3767308.3835698>) | — | — |
@@ -1295,6 +1372,7 @@
 | BMVC | [3DiffGS: 3D Gaussian Splats from Unposed Images using Ray Diffusion](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_01187.html>) | — | — |
 | BMVC | [AD-GS: Anatomical Density-guided 3D Gaussian Splatting for Sparse-View Dental CBCT Reconstruction](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00246.html>) | [Code](https://github.com/yulinjiaxue/AD-GS-BMVC2026) | 1 |
 | BMVC | [DRGSplat: Depth-Regularised 3D Gaussian Splatting](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00230.html>) | — | — |
+| BMVC | [PePESeg3D: Perception Prior Enhances Multi-Scale Segmentation for 3D Gaussian Splatting](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00579.html>) | [Code](https://github.com/BeCow5X5/PePESeg3D) | 7 |
 | CVPR | [BA-GS: Bayesian Adaptive Gaussian Splatting for SFM-Free 3D Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Ma_BA-GS_Bayesian_Adaptive_Gaussian_Splatting_for_SFM-Free_3D_Reconstruction_CVPR_2026_paper.html>) | — | — |
 | CVPR | [DiffusionHarmonizer: Bridging Neural Reconstruction and Photorealistic Simulation with Online Diffusion Enhancer](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_DiffusionHarmonizer_Bridging_Neural_Reconstruction_and_Photorealistic_Simulation_with_Online_Diffusion_CVPR_2026_paper.html>) | — | — |
 | CVPR | [ELITE: Efficient Gaussian Head Avatar from a Monocular Video via Learned Initialization and Test-time Generative Adaptation](<https://openaccess.thecvf.com/content/CVPR2026/html/Youwang_ELITE_Efficient_Gaussian_Head_Avatar_from_a_Monocular_Video_via_CVPR_2026_paper.html>) | — | — |
@@ -1304,10 +1382,12 @@
 | CVPR | [GaussFusion: Improving 3D Reconstruction in the Wild with A Geometry-Informed Video Generator](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhu_GaussFusion_Improving_3D_Reconstruction_in_the_Wild_with_A_Geometry-Informed_CVPR_2026_paper.html>) | — | — |
 | CVPR | [GaussianZoom: Progressive Zoom-in Generative 3D Gaussian Splatting with Geometric and Semantic Guidance](<https://openaccess.thecvf.com/content/CVPR2026/html/Shi_GaussianZoom_Progressive_Zoom-in_Generative_3D_Gaussian_Splatting_with_Geometric_and_CVPR_2026_paper.html>) | — | — |
 | CVPR | [Generating Humanless Environment Walkthroughs from Egocentric Walking Tour Videos](<https://openaccess.thecvf.com/content/CVPR2026/html/Ham_Generating_Humanless_Environment_Walkthroughs_from_Egocentric_Walking_Tour_Videos_CVPR_2026_paper.html>) | — | — |
+| CVPR | [GeoDiff4D: Geometry-Aware Diffusion for 4D Head Avatar Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Xu_GeoDiff4D_Geometry-Aware_Diffusion_for_4D_Head_Avatar_Reconstruction_CVPR_2026_paper.html>) | — | — |
 | CVPR | [IR-HGP: Physically-Aware Gaussian Inverse Rendering for High-Illumination Scenes via Generative Priors](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_IR-HGP_Physically-Aware_Gaussian_Inverse_Rendering_for_High-Illumination_Scenes_via_Generative_CVPR_2026_paper.html>) | — | — |
 | CVPR | [Learning Explicit Continuous Motion Representation for Dynamic Gaussian Splatting from Monocular Videos](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Learning_Explicit_Continuous_Motion_Representation_for_Dynamic_Gaussian_Splatting_from_CVPR_2026_paper.html>) | [Code](https://github.com/hhhddddddd/se3bsplinegs) | 20 |
 | CVPR | [MAGICIAN: Efficient Long-Term Planning with Imagined Gaussians for Active Mapping](<https://openaccess.thecvf.com/content/CVPR2026/html/Li_MAGICIAN_Efficient_Long-Term_Planning_with_Imagined_Gaussians_for_Active_Mapping_CVPR_2026_paper.html>) | [Code](https://github.com/shiyao-li/MAGICIAN) | 185 |
 | CVPR | [MOSAIC-GS: Monocular Scene Reconstruction via Advanced Initialization for Complex Dynamic Environments](<https://openaccess.thecvf.com/content/CVPR2026/html/Morkva_MOSAIC-GS_Monocular_Scene_Reconstruction_via_Advanced_Initialization_for_Complex_Dynamic_CVPR_2026_paper.html>) | — | — |
+| CVPR | [PackUV: Packed Gaussian UV Maps for 4D Volumetric Video](<https://openaccess.thecvf.com/content/CVPR2026/html/Rai_PackUV_Packed_Gaussian_UV_Maps_for_4D_Volumetric_Video_CVPR_2026_paper.html>) | — | — |
 | CVPR | [Pose-Free Omnidirectional Gaussian Splatting for 360-Degree Videos with Consistent Depth Priors](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhuang_Pose-Free_Omnidirectional_Gaussian_Splatting_for_360-Degree_Videos_with_Consistent_Depth_CVPR_2026_paper.html>) | [Code](https://github.com/zcq15/PFGS360) | 38 |
 | CVPR | [RetimeGS: Continuous-Time Reconstruction of 4D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Wang_RetimeGS_Continuous-Time_Reconstruction_of_4D_Gaussian_Splatting_CVPR_2026_paper.html>) | — | — |
 | CVPR | [SGS-Intrinsic: Semantic-Invariant Gaussian Splatting for Sparse-View Indoor Inverse Rendering](<https://openaccess.thecvf.com/content/CVPR2026/html/Niu_SGS-Intrinsic_Semantic-Invariant_Gaussian_Splatting_for_Sparse-View_Indoor_Inverse_Rendering_CVPR_2026_paper.html>) | [Code](https://github.com/GrumpySloths/SGS_Intrinsic.github.io) | 20 |
@@ -1327,6 +1407,7 @@
 | ECCV | [IndoorSplat: Enhanced Indoor Scene Reconstruction with Structured 2D Gaussian Splatting](<https://doi.org/10.1007/978-3-032-36969-7_33>) | — | — |
 | ECCV | [LiDAR-EVS: Enhance Extrapolated View Synthesis for 3D Gaussian Splatting with Pseudo-LiDAR Supervision](<https://doi.org/10.1007/978-3-032-36987-1_1>) | — | — |
 | ECCV | [Minute4D: Training High-Fidelity 4D Gaussian Splatting in One Minute](<https://doi.org/10.1007/978-3-032-37464-6_7>) | — | — |
+| ECCV | [MotionEditGS: Editing Motion and Appearance of 4D Scenes from Monocular Video via Semantically Anchored Gaussians](<https://link.springer.com/chapter/10.1007/978-3-032-37490-5_18>) | — | — |
 | ECCV | [PriSplat: Propagating Reliable Multi-view Information for Distractor-Free 3DGS](<https://doi.org/10.1007/978-3-032-37174-4_20>) | [Code](https://github.com/yun-seo/PriSplat) | 6 |
 | ECCV | [Progressive Pose-Guided 4D Animal Reconstruction from Monocular Video](<https://doi.org/10.1007/978-3-032-37232-1_11>) | — | — |
 | ECCV | [Racing in Volume with Flow Ensembles](<https://doi.org/10.1007/978-3-032-37041-9_15>) | — | — |
@@ -1337,21 +1418,24 @@
 | ECCV | [Sparse-View Surface Reconstruction using Gaussian Splatting through High-Confidence Depth Propagation with Normal Priors](<https://doi.org/10.1007/978-3-032-37255-0_27>) | — | — |
 | ECCV | [StereoGS: Sparse-View 3D Gaussian Splatting via Stereo Priors](<https://doi.org/10.1007/978-3-032-37393-9_6>) | [Code](https://github.com/StringerYwh00/StereoGS) | 30 |
 | ECCV | [UniFusion: Sparse-View 4D Reconstruction via Unified Spatio-temporal Depth Alignment](<https://doi.org/10.1007/978-3-032-37196-6_28>) | [Code](https://github.com/YongzheLyu/UniFusion) | 8 |
-| ECCV | [VIGS-SLAM: Visual Inertial Gaussian Splatting SLAM](<https://doi.org/10.1007/978-3-032-37261-1_19>) | [Code](https://github.com/cvg/VIGS-SLAM) | 130 |
+| ECCV | [VIGS-SLAM: Visual Inertial Gaussian Splatting SLAM](<https://doi.org/10.1007/978-3-032-37261-1_19>) | [Code](https://github.com/cvg/VIGS-SLAM) | 131 |
 | Eurographics | [OUGS: Active View Selection via Object-aware Uncertainty Estimation in 3DGS](<https://doi.org/10.1111/cgf.70363>) | [Code](https://github.com/Gatsby0916/OUGS) | 18 |
+| ICLR | [ARTDECO: Toward High-Fidelity On-the-Fly Reconstruction with Hierarchical Gaussian Structure and Feed-Forward Guidance](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/a87f2df7c4ab0213c6ea228e7b7f0a4d-Abstract-Conference.html>) | [Code](https://github.com/Sage-PhysicalAI/ARTDECO) | 611 |
 | ICLR | [Beyond Visual Reconstruction Quality: Object Perception-aware 3D Gaussian Splatting for Autonomous Driving](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/5635925cf9d2274f338eb0dd5971e845-Abstract-Conference.html>) | [Code](https://github.com/Shanicky-RenzhiWang/Perception-aware-3DGS) | 1 |
 | ICLR | [G4Splat: Geometry-Guided Gaussian Splatting with Generative Prior](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/e0ac27bf3327c9cb99cc5f548db4f73a-Abstract-Conference.html>) | [Code](https://github.com/DaLi-Jack/G4Splat) | 180 |
 | ICLR | [Mango-GS: Enhancing Spatio-Temporal Consistency in Dynamic Scenes Reconstruction using Multi-Frame Node-Guided 4D Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/ba90e56a74fd77d0ddec033dc199f0fa-Abstract-Conference.html>) | — | — |
 | ICLR | [Open-Set Semantic Gaussian Splatting SLAM with Expandable Representation](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/948552777302d3abf92415b1d7e9de70-Abstract-Conference.html>) | — | — |
+| ICLR | [Path Matters: Unveiling Geometric Implicit Bias via Curvature-Aware Sparse View Optimization](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/cb3b0af7a1a429e02f1458ca44b0935f-Abstract-Conference.html>) | — | — |
 | ICLR | [PD²GS: Part-Level Decoupling and Continuous Deformation of Articulated Objects via Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/14d264a4e6997700bb861ab4af1083c4-Abstract-Conference.html>) | — | — |
 | ICLR | [Uncertainty Matters in Dynamic Gaussian Splatting for Monocular 4D Reconstruction](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/26300457961c3e056ea61c9d3ebec2a4-Abstract-Conference.html>) | [Code](https://github.com/TAMU-Visual-AI/usplat4d) | 42 |
 | ICLR | [UrbanGS: Efficient and Scalable Architecture for Geometrically Accurate Large-Scene Reconstruction](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/108030643e640ac050e0ed5e6aace48f-Abstract-Conference.html>) | — | — |
 | ICML | [3DGS-HPC: Distractor-free 3D Gaussian Splatting with Hybrid Patch-wise Classification](<https://proceedings.mlr.press/v306/chen26dm.html>) | [Code](https://github.com/cnhaox/3DGS-HPC) | 3 |
 | ICML | [De4D-SLAM: Gradient-Isolated Static-Dynamic Decoupling for Monocular SLAM in Dynamic Environments](<https://proceedings.mlr.press/v306/fan26g.html>) | — | — |
 | ICML | [EnerGS: Energy-Based Gaussian Splatting with Partial Geometric Priors](<https://proceedings.mlr.press/v306/song26b.html>) | [Code](https://github.com/ucla-mobility/EnerGS) | 7 |
-| ICML | [GSFixer: Improving 3D Gaussian Splatting with Reference-Guided Video Diffusion Priors](<https://proceedings.mlr.press/v306/yin26m.html>) | [Code](https://github.com/GVCLab/GSFixer) | 208 |
+| ICML | [GSFixer: Improving 3D Gaussian Splatting with Reference-Guided Video Diffusion Priors](<https://proceedings.mlr.press/v306/yin26m.html>) | [Code](https://github.com/GVCLab/GSFixer) | 209 |
 | ICML | [S2GS: Streaming Semantic Gaussian Splatting for Online Scene Understanding and Reconstruction](<https://proceedings.mlr.press/v306/zhang26fn.html>) | — | — |
 | ICRA | [Active Next-Best-View Optimization for Risk-Averse Path Planning](<https://doi.org/10.1109/icra57385.2026.11696764>) | — | — |
+| ICRA | [ActMVS: Active Scene Reconstruction with Monocular Multi-View Stereo](<https://doi.org/10.1109/ICRA57385.2026.11696006>) | [Code](https://github.com/TrickyGo/ActMVS) | 15 |
 | ICRA | [AMG-SLAM: Adaptive Monocular Gaussian SLAM for Efficient Surface Reconstruction](<https://doi.org/10.1109/icra57385.2026.11697405>) | — | — |
 | ICRA | [Diffusion-Guided Generalizable Enhancer for Urban Scene Reconstruction](<https://doi.org/10.1109/icra57385.2026.11696540>) | — | — |
 | ICRA | [GauSem-SLAM: Gaussian Semantic Submaps with Loop Closure for Globally Consistent SLAM](<https://ieeexplore.ieee.org/document/11696589>) | — | — |
@@ -1371,7 +1455,7 @@
 | IROS | [Efficient Detailing and Update of 3D Gaussian Splatting from Feed-Forward Models' Prediction](<https://doi.org/10.1109/iros61738.2026.11777480>) | — | — |
 | IROS | [EventGS: Event-Based 3D Gaussian Splatting SLAM with Diffusion Model](<https://doi.org/10.1109/iros61738.2026.11776374>) | — | — |
 | IROS | [ExtraGS: Enhancing Endoscopic View Extrapolation via Diffusion-Guided 3D Gaussian Splatting](<https://doi.org/10.1109/iros61738.2026.11777351>) | — | — |
-| IROS (program) | [GaussianFlow SLAM: Monocular Gaussian Splatting SLAM Guided by GaussianFlow](<https://2026.ieee-iros.org/program/contributed_talks/#b662e2:4904>) | [Code](https://github.com/url-kaist/gaussianflow-slam) | 24 |
+| IROS (program) | [GaussianFlow SLAM: Monocular Gaussian Splatting SLAM Guided by GaussianFlow](<https://2026.ieee-iros.org/program/contributed_talks/#b662e2:4904>) | [Code](https://github.com/url-kaist/gaussianflow-slam) | 25 |
 | IROS | [GLAM-SLAM: Real-Time Gaussian Large-Scale Mapping Via Flow Densification and Spatial Decomposition](<https://doi.org/10.1109/iros61738.2026.11776066>) | [Code](https://github.com/pmermigkas/GLAM-SLAM) | 10 |
 | IROS | [PanoImager: Geometry-Guided Novel View Synthesis and Reconstruction from Sparse Panoramic Views](<https://doi.org/10.1109/iros61738.2026.11777137>) | — | — |
 | IROS | [RoSe-SLAM: Robust Semantic-Aware Gaussian Splatting SLAM from Dynamic Monocular Videos](<https://doi.org/10.1109/iros61738.2026.11776650>) | — | — |
@@ -1380,34 +1464,42 @@
 | NeurIPS (program) | [Concord-SLAM: Cross-Render Concordance for Boundary-Native Semantic Gaussian SLAM](<https://neurips.cc/virtual/2026/poster/154365>) | — | — |
 | NeurIPS (program) | [Diff3R: Feed-forward 3D Gaussian Splatting with Uncertainty Aware Differentiable Optimization](<https://neurips.cc/virtual/2026/poster/155720>) | — | — |
 | NeurIPS · [Official program](<https://neurips.cc/virtual/2026/poster/151413>) | [MonoPhysics: Estimating Geometry, Appearance, and Physical Parameters from Monocular Videos](<https://arxiv.org/abs/2605.30320>) | [Code](https://github.com/daniel03c1/MonoPhysics) | 2 |
+| NeurIPS (program) | [Pygmalion Effect in Vision: Image-to-Clay Translation for Reflective Geometry Reconstruction](<https://neurips.cc/virtual/2026/poster/150623>) | — | — |
 | NeurIPS (program) | [WaterDescatterGS: Diverse Underwater 3D Scene Reconstruction Using Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/154645>) | — | — |
-| NeurIPS (program) | [World from Motion: Generative Dynamic Gaussian Reconstruction from Monocular Video](<https://neurips.cc/virtual/2026/poster/151279>) | [Code](https://github.com/GradientSpaces/World-from-Motion) | 52 |
+| NeurIPS (program) | [WebSpline: Structure-Informed Splines for Real-Time 3D Gaussians from Monocular Videos](<https://neurips.cc/virtual/2026/poster/151135>) | [Code](https://github.com/KAIST-VICLab/WebSpline) | 3 |
+| NeurIPS (program) | [World from Motion: Generative Dynamic Gaussian Reconstruction from Monocular Video](<https://neurips.cc/virtual/2026/poster/151279>) | [Code](https://github.com/GradientSpaces/World-from-Motion) | 53 |
 | RSS | [FreeOcc: Training-Free Embodied Open-Vocabulary Occupancy Prediction](<https://www.roboticsproceedings.org/rss22/p166.html>) | [Code](https://github.com/the-masses/FreeOcc) | 146 |
-| RSS | [GS-Playground: A High-Throughput Photorealistic Simulator for Vision-Informed Robot Learning](<https://www.roboticsproceedings.org/rss22/p093.html>) | [Code](https://github.com/discoverse-dev/gs_playground) | 514 |
+| RSS | [GS-Playground: A High-Throughput Photorealistic Simulator for Vision-Informed Robot Learning](<https://www.roboticsproceedings.org/rss22/p093.html>) | [Code](https://github.com/discoverse-dev/gs_playground) | 515 |
 | RSS | [Learning to Evolve: Multi-modal Interactive Fields for Robust Humanoid Navigation in Dynamic Environments](<https://www.roboticsproceedings.org/rss22/p023.html>) | — | — |
 | SIGGRAPH | [4D Human-Scene Reconstruction from Low-Overlap Captures](<https://doi.org/10.1145/3799902.3811165>) | [Code](https://github.com/sisyphm/StudioRecon) | 15 |
-| SIGGRAPH | [ArtiFixer: Enhancing and Extending 3D Reconstruction with Auto-Regressive Diffusion Models](<https://doi.org/10.1145/3799902.3811060>) | [Code](https://github.com/nv-tlabs/ArtiFixer) | 731 |
+| SIGGRAPH | [ArtiFixer: Enhancing and Extending 3D Reconstruction with Auto-Regressive Diffusion Models](<https://doi.org/10.1145/3799902.3811060>) | [Code](https://github.com/nv-tlabs/ArtiFixer) | 732 |
 | SIGGRAPH | [Immediate 3D Gaussian Splat Reconstruction of Unordered Input with Global Consistency](<https://doi.org/10.1145/3799902.3811167>) | [Code](https://github.com/graphdeco-inria/i3dgs) | 235 |
 | SIGGRAPH | [MoonSplat: Monocular Online Gaussian Splatting with Sim(3) Global Optimization](<https://doi.org/10.1145/3799902.3811110>) | [Code](https://github.com/TrickyGo/MoonSplat) | 41 |
 | SIGGRAPH | [VidSplat: Gaussian Splatting Reconstruction with Geometry-Guided Video Diffusion Priors](<https://doi.org/10.1145/3799902.3811138>) | [Code](https://github.com/tangjm24/VidSplat) | 54 |
 | SIGGRAPH Asia | [Grasp in Gaussians: Fast Monocular Reconstruction of Dynamic Hand–Object Interactions](<https://doi.org/10.1145/3829340.3842273>) | — | — |
-| SIGGRAPH Asia | [Lift4D: Harmonizing Single-View 3D Estimation for 4D Reconstruction In-the-Wild](<https://doi.org/10.1145/3829340.3842278>) | [Code](https://github.com/yehonathanlitman/Lift4D) | 443 |
-| SIGGRAPH Asia | [M³: Dense Matching Meets Multi-View Foundation Models for Monocular Gaussian Splatting SLAM](<https://doi.org/10.1145/3829340.3842372>) | [Code](https://github.com/Sage-PhysicalAI/M3) | 94 |
+| SIGGRAPH Asia | [Lift4D: Harmonizing Single-View 3D Estimation for 4D Reconstruction In-the-Wild](<https://doi.org/10.1145/3829340.3842278>) | [Code](https://github.com/yehonathanlitman/Lift4D) | 444 |
+| SIGGRAPH Asia | [M³: Dense Matching Meets Multi-View Foundation Models for Monocular Gaussian Splatting SLAM](<https://doi.org/10.1145/3829340.3842372>) | [Code](https://github.com/Sage-PhysicalAI/M3) | 95 |
 | SIGGRAPH Asia | [RealMe: Immersive Volumetric Video from Minimal Captures](<https://doi.org/10.1145/3829340.3842349>) | [Code](https://github.com/zju3dv/RealMe) | 48 |
 | SIGGRAPH Asia | [SkyAnchor: Updating Metric-Scale Aerial 3D Gaussian Scenes from Unposed Ground-View Sequences](<https://doi.org/10.1145/3829340.3842199>) | — | — |
 | SIGGRAPH Asia | [SwitchSplat: Learning Discrete Object States from Casually Captured Scenes](<https://doi.org/10.1145/3829340.3842325>) | [Code](https://github.com/theialab/switchsplat) | 28 |
+| WACV | [3D Superquadric Splatting](<https://openaccess.thecvf.com/content/WACV2026/html/MacSwayne_3D_Superquadric_Splatting_WACV_2026_paper.html>) | — | — |
 | WACV | [EllipssianNet: Image-guided Sampling of 2D Gaussians for Gaussian Splatting](<https://openaccess.thecvf.com/content/WACV2026/html/Kim_EllipssianNet_Image-guided_Sampling_of_2D_Gaussians_for_Gaussian_Splatting_WACV_2026_paper.html>) | — | — |
 | WACV | [GDoFS: Gaussian DoF Separation for Plausible 3D Geometry in Sparse-View 3DGS](<https://openaccess.thecvf.com/content/WACV2026/html/Kim_GDoFS_Gaussian_DoF_Separation_for_Plausible_3D_Geometry_in_Sparse-View_WACV_2026_paper.html>) | — | — |
 | WACV | [LighthouseGS: Indoor Structure-aware 3D Gaussian Splatting for Panorama-Style Mobile Captures](<https://openaccess.thecvf.com/content/WACV2026/html/Han_LighthouseGS_Indoor_Structure-aware_3D_Gaussian_Splatting_for_Panorama-Style_Mobile_Captures_WACV_2026_paper.html>) | — | — |
 | WACV | [OMeGa: Joint Optimization of Explicit Meshes and Gaussian Splats for Robust Scene-Level Surface Reconstruction](<https://openaccess.thecvf.com/content/WACV2026/html/Cao_OMeGa_Joint_Optimization_of_Explicit_Meshes_and_Gaussian_Splats_for_WACV_2026_paper.html>) | [Code](https://github.com/Hao7un/OMeGa) | 13 |
 | WACV | [OracleGS: Grounding Generative Priors for Sparse-View Gaussian Splatting](<https://openaccess.thecvf.com/content/WACV2026/html/Topaloglu_OracleGS_Grounding_Generative_Priors_for_Sparse-View_Gaussian_Splatting_WACV_2026_paper.html>) | [Code](https://github.com/atakan-topaloglu/OracleGS) | 14 |
+| WACV | [RAT4D: Rig and Animate Objects without Surface Templates in 4D](<https://openaccess.thecvf.com/content/WACV2026/html/Dabhi_RAT4D_Rig_and_Animate_Objects_without_Surface_Templates_in_4D_WACV_2026_paper.html>) | — | — |
 | WACV | [SceneShine: Illumination-aware Human Scene Gaussian Re-Splatting from Mobile Device Video](<https://openaccess.thecvf.com/content/WACV2026/html/Ren_SceneShine_Illumination-aware_Human_Scene_Gaussian_Re-Splatting_from_Mobile_Device_Video_WACV_2026_paper.html>) | — | — |
+| WACV | [Spec-Gloss Surfels and Normal-Diffuse Priors for Relightable Glossy Objects](<https://openaccess.thecvf.com/content/WACV2026/html/Kouros_Spec-Gloss_Surfels_and_Normal-Diffuse_Priors_for_Relightable_Glossy_Objects_WACV_2026_paper.html>) | [Code](https://github.com/gkouros/SpecGloss-GS) | 18 |
 
-#### Feed-forward prediction (141)
+#### Feed-forward prediction (155)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
+| 3DV | [Dream, Lift, Animate: From Single Images to Animatable Gaussian Avatars](<https://doi.org/10.1109/3DV69130.2026.00136>) | — | — |
+| 3DV | [GIGA: Generalizable Sparse Image-Driven Gaussian Humans](<https://doi.org/10.1109/3DV69130.2026.00086>) | [Code](https://github.com/antonzub99/giga) | 22 |
 | 3DV | [KaoLRM: Repurposing Pre-trained Large Reconstruction Models for Parametric 3D Face Reconstruction](<https://doi.org/10.1109/3dv69130.2026.00070>) | [Code](https://github.com/CyberAgentAILab/KaoLRM) | 38 |
+| 3DV | [Learning Compact 3D Gaussians via Feed-Forward Point Fusion](<https://doi.org/10.1109/3DV69130.2026.00059>) | — | — |
 | 3DV | [Revisiting Depth Representations for Feed-Forward 3D Gaussian Splatting](<https://doi.org/10.1109/3dv69130.2026.00107>) | [Code](https://github.com/aim-uofa/PM-Loss) | 163 |
 | AAAI | [DcSplat: Dual-Constraint Human Gaussian Splatting with Latent Multi-View Consistency](<https://doi.org/10.1609/aaai.v40i13.38077>) | — | — |
 | AAAI | [LongSplat: Online Generalizable 3D Gaussian Splatting from Long Sequence Images](<https://doi.org/10.1609/aaai.v40i6.42504>) | — | — |
@@ -1424,17 +1516,23 @@
 | BMVC | [Compact Feed-Forward 3D Gaussians via Saliency-Guided Primitive Merging](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00659.html>) | [Code](https://github.com/boschresearch/GaussianMerging) | 0 |
 | BMVC | [FlexSplat: Flexible Feed-Forward 3D Gaussian Splatting without Point Cloud Correspondence](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_01577.html>) | [Code](https://github.com/amir-sbg/FlexSplat) | 8 |
 | BMVC | [Illumination-Adaptive Gaussian Splatting from Sparse Uncalibrated Images in the Wild](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00448.html>) | — | — |
+| BMVC | [LEGAU: Learning Semantic Gaussian Priors for Scalable Category-level Pose Estimation](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00420.html>) | — | — |
 | BMVC | [LOGAussian: Efficient Local Gathering for Online Feed-forward 3DGS](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00399.html>) | — | — |
+| BMVC | [UniFaceTalk: Universal One-Shot 3D Talking-Head Synthesis via Motion-Disentangled Gaussian Splatting](<https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00780.html>) | — | — |
 | CVPR | [4C4D: 4 Camera 4D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_4C4D_4_Camera_4D_Gaussian_Splatting_CVPR_2026_paper.html>) | [Code](https://github.com/yangzf-1023/4C4D) | 179 |
+| CVPR | [4DEquine: Disentangling Motion and Appearance for 4D Equine Reconstruction from Monocular Video](<https://openaccess.thecvf.com/content/CVPR2026/html/Lyu_4DEquine_Disentangling_Motion_and_Appearance_for_4D_Equine_Reconstruction_from_CVPR_2026_paper.html>) | — | — |
 | CVPR | [AnchorSplat: Feed-Forward 3D Gaussian Splatting With 3D Geometric Priors](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_AnchorSplat_Feed-Forward_3D_Gaussian_Splatting_With_3D_Geometric_Priors_CVPR_2026_paper.html>) | [Code](https://github.com/Zhang-Xiaoxue/AnchorSplat) | 37 |
 | CVPR | [AvatarPointillist: AutoRegressive 4D Gaussian Avatarization](<https://openaccess.thecvf.com/content/CVPR2026/html/Liu_AvatarPointillist_AutoRegressive_4D_Gaussian_Avatarization_CVPR_2026_paper.html>) | [Code](https://github.com/KumapowerLIU/AvatarPointillist) | 84 |
 | CVPR | [Cross-View Splatter: Feed-Forward View Synthesis with Georeferenced Images](<https://openaccess.thecvf.com/content/CVPR2026/html/Turkulainen_Cross-View_Splatter_Feed-Forward_View_Synthesis_with_Georeferenced_Images_CVPR_2026_paper.html>) | — | — |
 | CVPR | [CrowdGaussian: Reconstructing High-Fidelity 3D Gaussians for Human Crowd from a Single Image](<https://openaccess.thecvf.com/content/CVPR2026/html/Song_CrowdGaussian_Reconstructing_High-Fidelity_3D_Gaussians_for_Human_Crowd_from_a_CVPR_2026_paper.html>) | — | — |
+| CVPR | [DGGT: Feedforward 4D Reconstruction of Dynamic Driving Scenes using Unposed Images](<https://openaccess.thecvf.com/content/CVPR2026/html/Chen_DGGT_Feedforward_4D_Reconstruction_of_Dynamic_Driving_Scenes_using_Unposed_CVPR_2026_paper.html>) | [Code](https://github.com/xiaomi-research/dggt) | 613 |
 | CVPR | [EcoSplat: Efficiency-controllable Feed-forward 3D Gaussian Splatting from Multi-view Images](<https://openaccess.thecvf.com/content/CVPR2026/html/Bui_EcoSplat_Efficiency-controllable_Feed-forward_3D_Gaussian_Splatting_from_Multi-view_Images_CVPR_2026_paper.html>) | [Code](https://github.com/KAIST-VICLab/EcoSplat) | 69 |
 | CVPR | [EmbodiedSplat: Online Feed-Forward Semantic 3DGS for Open-Vocabulary 3D Scene Understanding](<https://openaccess.thecvf.com/content/CVPR2026/html/Lee_EmbodiedSplat_Online_Feed-Forward_Semantic_3DGS_for_Open-Vocabulary_3D_Scene_Understanding_CVPR_2026_paper.html>) | [Code](https://github.com/0nandon/EmbodiedSplat) | 134 |
 | CVPR | [Feed-forward Gaussian Registration for Head Avatar Creation and Editing](<https://openaccess.thecvf.com/content/CVPR2026/html/Prinzler_Feed-forward_Gaussian_Registration_for_Head_Avatar_Creation_and_Editing_CVPR_2026_paper.html>) | [Code](https://github.com/malteprinzler/match) | 29 |
+| CVPR | [FHAvatar: Fast and High-Fidelity Reconstruction of Face-and-Hair Composable 3D Head Avatar from Few Casual Captures](<https://openaccess.thecvf.com/content/CVPR2026/html/Sun_FHAvatar_Fast_and_High-Fidelity_Reconstruction_of_Face-and-Hair_Composable_3D_Head_CVPR_2026_paper.html>) | — | — |
 | CVPR | [FlexAvatar: Flexible Large Reconstruction Model for Animatable Gaussian Head Avatars with Detailed Deformation](<https://openaccess.thecvf.com/content/CVPR2026/html/Peng_FlexAvatar_Flexible_Large_Reconstruction_Model_for_Animatable_Gaussian_Head_Avatars_CVPR_2026_paper.html>) | — | — |
 | CVPR | [From None to All: Self-Supervised 3D Reconstruction via Novel View Synthesis](<https://openaccess.thecvf.com/content/CVPR2026/html/Huang_From_None_to_All_Self-Supervised_3D_Reconstruction_via_Novel_View_CVPR_2026_paper.html>) | [Code](https://github.com/ranrhuang/NAS3R) | 124 |
+| CVPR | [Generalizable Sparse-View 3D Reconstruction from Unconstrained Images](<https://openaccess.thecvf.com/content/CVPR2026/html/Gupta_Generalizable_Sparse-View_3D_Reconstruction_from_Unconstrained_Images_CVPR_2026_paper.html>) | [Code](https://github.com/Vinayak-VG/GenWildSplat) | 66 |
 | CVPR | [GIFSplat: Generative Prior-Guided Iterative Feed-Forward 3D Gaussian Splatting from Sparse Views](<https://openaccess.thecvf.com/content/CVPR2026/html/Chen_GIFSplat_Generative_Prior-Guided_Iterative_Feed-Forward_3D_Gaussian_Splatting_from_Sparse_CVPR_2026_paper.html>) | — | — |
 | CVPR | [IDESplat: Iterative Depth Probability Estimation for Generalizable 3D Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Long_IDESplat_Iterative_Depth_Probability_Estimation_for_Generalizable_3D_Gaussian_Splatting_CVPR_2026_paper.html>) | [Code](https://github.com/CVL-UESTC/IDESplat) | 46 |
 | CVPR | [iLRM: An Iterative Large 3D Reconstruction Model](<https://openaccess.thecvf.com/content/CVPR2026/html/Kang_iLRM_An_Iterative_Large_3D_Reconstruction_Model_CVPR_2026_paper.html>) | [Code](https://github.com/Gynjn/iLRM) | 136 |
@@ -1456,13 +1554,15 @@
 | CVPR | [TokenSplat: Token-aligned 3D Gaussian Splatting for Feed-forward Pose-free Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Li_TokenSplat_Token-aligned_3D_Gaussian_Splatting_for_Feed-forward_Pose-free_Reconstruction_CVPR_2026_paper.html>) | — | — |
 | CVPR | [Tracking by Predicting 3-D Gaussians Over Time](<https://openaccess.thecvf.com/content/CVPR2026/html/Baranwal_Tracking_by_Predicting_3-D_Gaussians_Over_Time_CVPR_2026_paper.html>) | [Code](https://github.com/tekotan/video-gmae) | 5 |
 | CVPR | [tttLRM: Test-Time Training for Long Context and Autoregressive 3D Reconstruction](<https://openaccess.thecvf.com/content/CVPR2026/html/Wang_tttLRM_Test-Time_Training_for_Long_Context_and_Autoregressive_3D_Reconstruction_CVPR_2026_paper.html>) | [Code](https://github.com/cwchenwang/tttLRM) | 466 |
-| CVPR | [Uni3R: Unified 3D Reconstruction and Semantic Understanding via Generalizable Gaussian Splatting from Unposed Multi-View Images](<https://openaccess.thecvf.com/content/CVPR2026/html/Sun_Uni3R_Unified_3D_Reconstruction_and_Semantic_Understanding_via_Generalizable_Gaussian_CVPR_2026_paper.html>) | [Code](https://github.com/HorizonRobotics/Uni3R) | 222 |
+| CVPR | [Uni3R: Unified 3D Reconstruction and Semantic Understanding via Generalizable Gaussian Splatting from Unposed Multi-View Images](<https://openaccess.thecvf.com/content/CVPR2026/html/Sun_Uni3R_Unified_3D_Reconstruction_and_Semantic_Understanding_via_Generalizable_Gaussian_CVPR_2026_paper.html>) | [Code](https://github.com/HorizonRobotics/Uni3R) | 223 |
 | CVPR | [Z-Order Transformer for Feed-Forward Gaussian Splatting](<https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Z-Order_Transformer_for_Feed-Forward_Gaussian_Splatting_CVPR_2026_paper.html>) | — | — |
+| CVPR | [Zero-Shot Reconstruction of Animatable 3D Avatars with Cloth Dynamics from a Single Image](<https://openaccess.thecvf.com/content/CVPR2026/html/Kwon_Zero-Shot_Reconstruction_of_Animatable_3D_Avatars_with_Cloth_Dynamics_from_CVPR_2026_paper.html>) | — | — |
 | ECCV | [AdaptiveSplat: Texture Aware Controllable 3D Gaussian Allocation for Feed-Forward Reconstruction](<https://doi.org/10.1007/978-3-032-37281-9_31>) | — | — |
 | ECCV | [AirSplat: Alignment and Rating for Robust Feed-Forward 3D Gaussian Splatting](<https://doi.org/10.1007/978-3-032-37174-4_31>) | [Code](https://github.com/KAIST-VICLab/airsplat) | 3 |
 | ECCV | [AVSplat:Dense-View Feed-Forward 3D Gaussian Splatting with Assist-View Preconditioning](<https://doi.org/10.1007/978-3-032-37450-9_7>) | — | — |
 | ECCV | [BEV-GS: Feed-forward Gaussian Splatting in Bird’s-Eye-View for Road Reconstruction](<https://doi.org/10.1007/978-3-032-37592-6_13>) | [Code](https://github.com/IRMVLab/BEV-GS) | 2 |
 | ECCV | [DiGS-Avatar: Single-Image Animatable 3D Human Reconstruction via UV-Space Diffusion](<https://doi.org/10.1007/978-3-032-37467-7_30>) | [Code](https://github.com/KLMAV-CUC/DiGS-Avatar) | 13 |
+| ECCV | [DINOv3D: 2D-3D Joint Optimization for Unified Spatial Understanding](<https://link.springer.com/chapter/10.1007/978-3-032-37602-2_20>) | — | — |
 | ECCV | [EAGS: Error-Aware Gaussian Splatting with Dual-Confidence-Guided Modeling for Uncalibrated Driving Scenes](<https://doi.org/10.1007/978-3-032-37255-0_23>) | — | — |
 | ECCV | [Efficient Camera Pose Augmentation for View Generalization in Robotic Policy Learning](<https://doi.org/10.1007/978-3-032-37086-0_26>) | — | — |
 | ECCV | [FFAvatar: Feed-Forward 4D Head Avatar Reconstruction from Sparse Portrait Images](<https://doi.org/10.1007/978-3-032-36839-3_2>) | — | — |
@@ -1484,9 +1584,9 @@
 | ECCV | [NoDrift3R: Raymap-Guided Coupling for Drift-Robust Unposed Feed-Forward 3D Reconstruction](<https://doi.org/10.1007/978-3-032-37435-6_24>) | — | — |
 | ECCV | [One-Shot Feed-Forward 360° Animatable Avatar via Inpainted UV-Space Gaussian Modeling](<https://doi.org/10.1007/978-3-032-37211-6_22>) | — | — |
 | ECCV | [PointSplat: Compact Gaussian Splatting via Human-Centric Prediction](<https://doi.org/10.1007/978-3-032-37016-7_33>) | [Code](https://github.com/zju3dv/PointSplat) | 89 |
-| ECCV | [RayRoPE: Projective Ray Positional Encoding for Multi-view Attention](<https://doi.org/10.1007/978-3-032-37556-8_11>) | [Code](https://github.com/Lucas-707/RayRoPE) | 184 |
+| ECCV | [RayRoPE: Projective Ray Positional Encoding for Multi-view Attention](<https://doi.org/10.1007/978-3-032-37556-8_11>) | [Code](https://github.com/Lucas-707/RayRoPE) | 185 |
 | ECCV | [ReconPhys: Reconstruct Appearance and Physical Attributes from Single Video](<https://doi.org/10.1007/978-3-032-37718-0_28>) | [Code](https://github.com/chuanshuogushi/ReconPhys) | 21 |
-| ECCV | [ReconSplat: Generalizable 3D Scene Reconstruction Beyond Observed Views](<https://doi.org/10.1007/978-3-032-37464-6_17>) | [Code](https://github.com/visinf/reconsplat) | 40 |
+| ECCV | [ReconSplat: Generalizable 3D Scene Reconstruction Beyond Observed Views](<https://doi.org/10.1007/978-3-032-37464-6_17>) | [Code](https://github.com/visinf/reconsplat) | 41 |
 | ECCV | [REON-NVS: Real-Time Online Novel-View Synthesis from Sparse-View Videos](<https://doi.org/10.1007/978-3-032-37321-2_18>) | — | — |
 | ECCV | [ReSplat: Learning Recurrent Gaussian Splatting](<https://doi.org/10.1007/978-3-032-37435-6_20>) | [Code](https://github.com/cvg/resplat) | 394 |
 | ECCV | [Sparse auto-regressive modeling for scene generation from multi-view images](<https://doi.org/10.1007/978-3-032-37083-9_9>) | — | — |
@@ -1496,7 +1596,7 @@
 | ECCV | [SubSplat: High-Resolution Pixel-aligned 3DGS via Sub-pixel Gaussian Reparameterization](<https://doi.org/10.1007/978-3-032-37032-7_25>) | — | — |
 | ECCV | [UniQueR: Unified Query-based Feedforward 3D Reconstruction](<https://doi.org/10.1007/978-3-032-37032-7_20>) | — | — |
 | ECCV | [ViewSplat: View-Adaptive 3D Gaussian Splatting for Feed-Forward Synthesis](<https://doi.org/10.1007/978-3-032-37624-4_14>) | [Code](https://github.com/cvlab-uos/ViewSplat) | 34 |
-| ECCV | [VolSplat: Rethinking Feed-Forward 3D Gaussian Splatting with Voxel-Aligned Prediction](<https://doi.org/10.1007/978-3-032-37232-1_1>) | [Code](https://github.com/ziplab/VolSplat) | 337 |
+| ECCV | [VolSplat: Rethinking Feed-Forward 3D Gaussian Splatting with Voxel-Aligned Prediction](<https://doi.org/10.1007/978-3-032-37232-1_1>) | [Code](https://github.com/ziplab/VolSplat) | 338 |
 | ECCV | [WildSplat: Feedforward Gaussian Splatting from Unposed In-the-Wild Images](<https://doi.org/10.1007/978-3-032-37324-3_2>) | — | — |
 | ICLR | [CylinderSplat: 3D Gaussian Splatting with Cylindrical Triplanes for Panoramic Novel View Synthesis](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/ed032b08a8822c3635cdcd961012ce60-Abstract-Conference.html>) | [Code](https://github.com/wangqww/CylinderSplat) | 19 |
 | ICLR | [Distractor-free Generalizable 3D Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/386323978f477c536364902345f7ae27-Abstract-Conference.html>) | [Code](https://github.com/bbbbby-99/DGGS) | 20 |
@@ -1506,13 +1606,14 @@
 | ICLR | [Less Gaussians, Texture More: 4K Feed-Forward Textured Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/fe24df54d5ccd95cdf830a309f2bf5c0-Abstract-Conference.html>) | [Code](https://github.com/apple-aiml-research/ml-lgtm) | 189 |
 | ICLR | [ReSplat: Degradation-agnostic Feed-forward Gaussian Splatting via Self-guided Residual Diffusion](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/5cfdd20216dc20e50379a00a83608b0b-Abstract-Conference.html>) | [Code](https://github.com/yh-yoon/ReSplat) | 6 |
 | ICLR | [Splat Regression Models](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/ddd5c965bb68d141c52246504b228205-Abstract-Conference.html>) | — | — |
-| ICLR | [StreamSplat: Towards Online Dynamic 3D Reconstruction from Uncalibrated Video Streams](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/c822d05dcc00695ed6b63c9e97bb3449-Abstract-Conference.html>) | [Code](https://github.com/DSL-Lab/StreamSplat) | 207 |
+| ICLR | [StreamSplat: Towards Online Dynamic 3D Reconstruction from Uncalibrated Video Streams](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/c822d05dcc00695ed6b63c9e97bb3449-Abstract-Conference.html>) | [Code](https://github.com/DSL-Lab/StreamSplat) | 208 |
 | ICLR | [SurfSplat: Conquering Feedforward 2D Gaussian Splatting with Surface Continuity Priors](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/3a10c46572628d58cb44fb705f25cbbf-Abstract-Conference.html>) | [Code](https://github.com/hebing-sjtu/SurfSplat) | 88 |
 | ICLR | [UFO-4D: Unposed Feedforward 4D Reconstruction from Two Images](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/bb363e99bcaaa36a891ca927151ffb9a-Abstract-Conference.html>) | [Code](https://github.com/ufo-4d/ufo-4d) | 27 |
 | ICLR | [UniSplat: Unified Spatio-Temporal Fusion via 3D Latent Scaffolds for Dynamic Driving Scene Reconstruction](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/cb2266111eadcfa2c02187ace64e2183-Abstract-Conference.html>) | [Code](https://github.com/chenshi3/UniSplat) | 94 |
 | ICLR | [YoNoSplat: You Only Need One Model for Feedforward 3D Gaussian Splatting](<https://proceedings.iclr.cc/paper_files/paper/2026/hash/42f92b78a6695f60db0cd38b54d57a41-Abstract-Conference.html>) | [Code](https://github.com/cvg/YoNoSplat) | 239 |
 | ICML | [GADA: Geometry-Aware Deformable Aggregation for Image-Based Gaussian Splatting](<https://proceedings.mlr.press/v306/lim26c.html>) | — | — |
 | ICML | [Learning 3D-Gaussian Simulators from RGB Videos](<https://proceedings.mlr.press/v306/zhobro26a.html>) | [Code](https://github.com/martius-lab/3DGSim) | 6 |
+| ICML | [Taylor-Gaussians-Flow: Towards Non-uniform Motion for Novel View Synthesis from Monocular Video](<https://proceedings.mlr.press/v306/yan26b.html>) | — | — |
 | ICRA | [ADGaussian: Generalizable Gaussian Splatting for Autonomous Driving via Multi-modal Joint Learning](<https://ieeexplore.ieee.org/document/11695792>) | [Code](https://github.com/maggiesong7/ADGaussian) | 13 |
 | ICRA | [SemGS: Feed-Forward Semantic 3D Gaussian Splatting from Sparse Views for Generalizable Scene Understanding](<https://doi.org/10.1109/icra57385.2026.11696831>) | — | — |
 | ICRA | [VG3T: Visual Geometry Grounded Gaussian Transformer](<https://doi.org/10.1109/icra57385.2026.11696444>) | — | — |
@@ -1524,8 +1625,9 @@
 | NeurIPS (program) | [CodecSplat: Ultra-Compact Latent Coding for Feed-Forward 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/151528>) | [Code](https://github.com/pengpeng-yu/CodecSplat) | 9 |
 | NeurIPS (program) | [CompactSplat: Spatially Adaptive Gaussian Distribution for Feedforward Scene Reconstruction](<https://neurips.cc/virtual/2026/poster/155667>) | — | — |
 | NeurIPS (program) | [Complexity-guided Regularization for Generalizable Human Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/148201>) | [Code](https://github.com/DCVL-3D/CGR-GS_release) | 8 |
-| NeurIPS (program) | [FRUC: Feedforward Dynamic Scene Reconstruction from Uncalibrated Collaborative Driving Views](<https://neurips.cc/virtual/2026/poster/150220>) | [Code](https://github.com/yihangtao/FRUC) | 7 |
-| NeurIPS (program) | [GAMMA: A Feed-Forward 4D Gaussian Reconstruction Model for Novel View Synthesis of Monocular Videos](<https://neurips.cc/virtual/2026/poster/155397>) | [Code](https://github.com/weiqi-zhang/GAMMA) | 3 |
+| NeurIPS (program) | [FA-LAM: Focus-Aware Large Avatar Model for One-Shot 4D Animatable Gaussian Head](<https://neurips.cc/virtual/2026/poster/149554>) | — | — |
+| NeurIPS (program) | [FRUC: Feedforward Dynamic Scene Reconstruction from Uncalibrated Collaborative Driving Views](<https://neurips.cc/virtual/2026/poster/150220>) | [Code](https://github.com/yihangtao/FRUC) | 8 |
+| NeurIPS (program) | [GAMMA: A Feed-Forward 4D Gaussian Reconstruction Model for Novel View Synthesis of Monocular Videos](<https://neurips.cc/virtual/2026/poster/155397>) | [Code](https://github.com/weiqi-zhang/GAMMA) | 7 |
 | NeurIPS (program) | [Gaussian-Grounded Query Refinement for Feed-Forward 4D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/151444>) | — | — |
 | NeurIPS (program) | [Geometry-Aware Flow Matching for Sparse-View 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/148380>) | — | — |
 | NeurIPS (program) | [InstantHand: Feed-Forward 3D Gaussian Splatting for Animatable Hand Avatar Reconstruction from a Single Image](<https://neurips.cc/virtual/2026/poster/150475>) | [Code](https://github.com/coolho1129/InstantHand) | 14 |
@@ -1533,27 +1635,28 @@
 | NeurIPS (program) | [No Pose, No Problem in 4D: Feed-Forward Dynamic Gaussians from Unposed Multi-View Videos](<https://neurips.cc/virtual/2026/poster/155864>) | [Code](https://github.com/bralani/NoPo4D) | 127 |
 | NeurIPS (program) | [PF-SGS: Pose-Free Streaming 3D Gaussian Splatting for Online Scene Reconstruction](<https://neurips.cc/virtual/2026/poster/152045>) | — | — |
 | NeurIPS (program) | [PointForward: Feedforward Driving Reconstruction through Point-Aligned Representations](<https://neurips.cc/virtual/2026/poster/148350>) | — | — |
+| NeurIPS (program) | [Scenes as Objects, Not Primitives : Instance-Structured 3D Tokenization from Unposed Views](<https://neurips.cc/virtual/2026/poster/149694>) | — | — |
 | NeurIPS (program) | [Splatting the Invisible: Geometry and Appearance Scene Completion from Sparse Views](<https://neurips.cc/virtual/2026/poster/149531>) | — | — |
-| NeurIPS (program) | [StereoSplat: Metric-Scale Novel View Synthesis via Stereo-Grounded Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/153656>) | [Code](https://github.com/facebookresearch/stereo-splat) | 18 |
+| NeurIPS (program) | [StereoSplat: Metric-Scale Novel View Synthesis via Stereo-Grounded Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/153656>) | [Code](https://github.com/facebookresearch/stereo-splat) | 20 |
 | NeurIPS (program) | [StoSplat: Ray-Aligned Stochastic Preconditioning for Feed-Forward 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/155026>) | — | — |
 | NeurIPS (program) | [U-MVP: Encode Locally, Decode Globally for Feed-Forward 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/155292>) | — | — |
 | NeurIPS · [Official program](<https://neurips.cc/virtual/2026/poster/153643>) | [UltraVoxelGS: Voxel-First Feed-Forward Gaussian Splatting for 3D Ultrasound Reconstruction](<https://arxiv.org/abs/2611.11951>) | [Code](https://github.com/YuebyYue/UltraVoxelGS-camera-ready) | 5 |
 | NeurIPS (program) | [UniSHARP: Universal Sharp Monocular View Synthesis](<https://neurips.cc/virtual/2026/poster/148426>) | [Code](https://github.com/Insta360-Research-Team/UniSHARP) | 356 |
 | SIGGRAPH | [Generalizable and Relightable Gaussian Splatting for Human Novel View Synthesis](<https://doi.org/10.1145/3799902.3811132>) | — | — |
 | SIGGRAPH | [VFAvatar: Feed-Forward 3D Avatar Reconstruction from Casual Image Collections](<https://doi.org/10.1145/3799902.3811171>) | — | — |
-| SIGGRAPH Asia | [InfiniSplat: Implicit Gaussian Decoding for Large-Baseline Monocular View Synthesis](<https://doi.org/10.1145/3842585>) | [Code](https://github.com/zju3dv/InfiniSplat) | 814 |
+| SIGGRAPH Asia | [InfiniSplat: Implicit Gaussian Decoding for Large-Baseline Monocular View Synthesis](<https://doi.org/10.1145/3842585>) | [Code](https://github.com/zju3dv/InfiniSplat) | 816 |
 | SIGGRAPH Asia | [OMEGA-Avatar: One-shot Modeling of 360° Gaussian Avatars](<https://doi.org/10.1145/3829340.3842298>) | — | — |
 | SIGGRAPH Asia | [Tele360: Real-Time Feed-forward Human Reconstruction from Sparse Unposed Cameras](<https://doi.org/10.1145/3842578>) | — | — |
 | SIGGRAPH Asia | [VoLoDSplat: Voxel-based Hierarchical Feed-forward Gaussian Splatting](<https://doi.org/10.1145/3829340.3842198>) | — | — |
-| SIGGRAPH Asia | [WildAnySplat: Feed-Forward 3D Gaussian Splatting in the Wild](<https://doi.org/10.1145/3829340.3842323>) | [Code](https://github.com/wildanysplat/WildAnySplat) | 36 |
+| SIGGRAPH Asia | [WildAnySplat: Feed-Forward 3D Gaussian Splatting in the Wild](<https://doi.org/10.1145/3829340.3842323>) | [Code](https://github.com/wildanysplat/WildAnySplat) | 38 |
 | WACV | [PoseGaussian: Pose-Driven Novel View Synthesis for Robust 3D Human Reconstruction](<https://openaccess.thecvf.com/content/WACV2026/html/Shen_PoseGaussian_Pose-Driven_Novel_View_Synthesis_for_Robust_3D_Human_Reconstruction_WACV_2026_paper.html>) | — | — |
 | WACV | [Splatter Layout: Geometry-embedded 3D Reconstruction via Surface Unfolding](<https://openaccess.thecvf.com/content/WACV2026/html/Heryanto_Splatter_Layout_Geometry-embedded_3D_Reconstruction_via_Surface_Unfolding_WACV_2026_paper.html>) | — | — |
 
 </details>
 
-<details><summary>2027 · 42 papers</summary>
+<details><summary>2027 · 43 papers</summary>
 
-#### Per-scene optimization (20)
+#### Per-scene optimization (21)
 
 | Venue | Paper | GitHub | Stars |
 | --- | --- | --- | ---: |
@@ -1563,7 +1666,8 @@
 | WACV (program) | [Field2Sim: Turning In-Field Images into Simulation-Ready Plant Assets](<https://wacv.thecvf.com/virtual/2027/poster/2614>) | — | — |
 | WACV (program) | [Gaussians Can Subtract: Neural Dissolve Fields for Hybrid Scene Rendering](<https://wacv.thecvf.com/virtual/2027/poster/2670>) | — | — |
 | WACV (program) | [GC-GS: Optimizing 3D Gaussian Splatting with Gradient Conflict as a Geometry Signal](<https://wacv.thecvf.com/virtual/2027/poster/1686>) | — | — |
-| WACV · [Official program](<https://wacv.thecvf.com/virtual/2027/poster/2039>) | [GoDe: Gaussians on Demand for Backbone-Agnostic Progressive Compression](<https://arxiv.org/abs/2501.13558>) | [Code](https://github.com/gaussians-on-demand/GoDe) | 4 |
+| WACV · [Official program](<https://wacv.thecvf.com/virtual/2027/poster/2039>) | [GoDe: Gaussians on Demand for Backbone-Agnostic Progressive Compression](<https://arxiv.org/abs/2501.13558>) | [Code](https://github.com/gaussians-on-demand/GoDe) | 5 |
+| WACV (program) | [GraLagGS: Physics-Aware Graph Lagrangian Dynamics for Predictive 3D Gaussian Splatting](<https://wacv.thecvf.com/virtual/2027/poster/1946>) | — | — |
 | WACV (program) | [Layer-Based Gaussian Splatting with 3D Error Guidance for Sparse-View CT Reconstruction](<https://wacv.thecvf.com/virtual/2027/poster/2112>) | — | — |
 | WACV · [Official program](<https://wacv.thecvf.com/virtual/2027/poster/1902>) | [LoBE-GS: Load-Balanced and Efficient 3D Gaussian Splatting for Large-Scale Scene Reconstruction](<https://arxiv.org/abs/2510.01767>) | [Code](https://github.com/Sunnyhong0326/lobe-gs) | 6 |
 | WACV · [Official program](<https://wacv.thecvf.com/virtual/2027/poster/1896>) | [PLS-GS: Probabilistic Lidar Scaffolds for Compact, Surface-Aligned Gaussian Splatting](<https://arxiv.org/abs/2611.10699>) | [Code](https://github.com/k-harikumar/PLS-GS) | 2 |
@@ -1605,7 +1709,7 @@
 | --- | --- | --- | ---: |
 | WACV · [Official program](<https://wacv.thecvf.com/virtual/2027/poster/1974>) | [CrossPressor: Scalable Cross-View Fusion for Feed-Forward 3D Gaussian Splatting](<https://arxiv.org/abs/2611.06258>) | [Code](https://github.com/YuhsiHu/CrossPressor) | 1 |
 | WACV · [Official program](<https://wacv.thecvf.com/virtual/2027/poster/1717>) | [EGGHead: Efficient Generalizable Gaussian Heads from a Single Image](<https://arxiv.org/abs/2610.26898>) | — | — |
-| WACV · [Official program](<https://wacv.thecvf.com/virtual/2027/poster/1812>) | [GUSH3R: Everyone Everywhere All at Once as Gaussians](<https://arxiv.org/abs/2607.05243>) | [Code](https://github.com/abkeito/GUSH3R) | 119 |
+| WACV · [Official program](<https://wacv.thecvf.com/virtual/2027/poster/1812>) | [GUSH3R: Everyone Everywhere All at Once as Gaussians](<https://arxiv.org/abs/2607.05243>) | [Code](https://github.com/abkeito/GUSH3R) | 120 |
 | WACV (program) | [ParticleSplat: Self-supervised Object-centric Latent Particle Splatting](<https://wacv.thecvf.com/virtual/2027/poster/2357>) | — | — |
 | WACV (program) | [SPINS: Sparsely-Supervised Human Novel View Synthesis from a Single Image](<https://wacv.thecvf.com/virtual/2027/poster/2121>) | — | — |
 | WACV (program) | [ThermalSplat: Generalizable Pose-Free Gaussian Splatting for Sparse-View Thermal 3D Reconstruction](<https://wacv.thecvf.com/virtual/2027/poster/1759>) | — | — |
