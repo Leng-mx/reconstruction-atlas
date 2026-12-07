@@ -36,6 +36,8 @@ DASHES = str.maketrans({char: " " for char in "-‐‑‒–—―−"})
 BASE_ID = re.compile(r"v\d+$")
 EARLY_VERSION_REFERENCES = {
     "nerf": (date(2020, 3, 19), "https://arxiv.org/abs/2003.08934v1"),
+    "3dgs": (date(2023, 7, 26), "https://doi.org/10.1145/3592433"),
+    "4dgs": (date(2023, 10, 12), "https://arxiv.org/abs/2310.08528v1"),
 }
 
 CONTEXT = re.compile(
@@ -43,7 +45,7 @@ CONTEXT = re.compile(
     r"simultaneous locali[sz]ation (?:and|&) mapping|slam|visual (?:inertial )?odometry|"
     r"shape from (?:motion|shading|silhouettes?|stereo|texture)|"
     r"novel view synthesi[sz]\w*|view synthesis|radiance fields?|"
-    r"nerfs?|"
+    r"nerfs?|(?:[234] ?d) ?gs|gaussian splatting|gaussian surfels?|"
     r"volumetric (?:video|capture|fusion)|rgb ?d fusion|spatial mapping|scene mapping|"
     r"occupancy mapping|depth (?:estimation|completion|fusion|prediction|recovery)|"
     r"image based (?:3 ?d )?model(?:l)?ing|active (?:3 ?d )?reconstruction|"
@@ -184,12 +186,20 @@ TERMS = (
               "Dynamic scene descriptions and explicit non-rigid or deformable reconstruction terms.",
               ["dynamic scene", "dynamic 3D", "dynamic reconstruction", "deformable reconstruction"],
               r"\b(?:dynamic (?:scenes?|3 ?d|4 ?d|reconstruction|geometry|objects?|surfaces?|"
-              r"radiance fields?)|(?:non ?rigid|deformable) (?:scenes?|3 ?d|"
+              r"radiance fields?|gaussians?)|(?:non ?rigid|deformable) (?:scenes?|3 ?d|"
               r"reconstruction|motion|geometry|objects?|surfaces?))\b"),
     make_term("nerf", "Neural Radiance Fields", "NeRF", "rendering",
               "NeRF by name or the expanded phrase neural radiance field.",
               ["NeRF", "NeRFs", "neural radiance field"],
               r"\b(?:nerfs?|neural radiance fields?)\b"),
+    make_term("3dgs", "3D Gaussian Splatting", "3DGS", "rendering",
+              "Explicit 3D Gaussian splatting names and acronyms, including papers that compare against 3DGS.",
+              ["3DGS", "3D-GS", "3D Gaussian splatting", "3D Gaussian splats"],
+              r"\b3 ?d(?: ?gs| gaussians? splat(?:s|ting)?)\b"),
+    make_term("4dgs", "4D Gaussian Splatting", "4DGS", "motion",
+              "Explicit 4D Gaussian names and acronyms. Generic dynamic Gaussian terms alone do not qualify.",
+              ["4DGS", "4D-GS", "4D Gaussian splatting", "4D Gaussian splats"],
+              r"\b4 ?d(?: ?gs| gaussians? splat(?:s|ting)?)\b"),
     make_term("voxel", "Voxels and Voxel Grids", "Voxels", "geometry",
               "Volumetric cells mentioned in geometry, modeling, or rendering.",
               ["voxel", "voxels", "voxel grid", "voxelization"],
@@ -477,7 +487,7 @@ def build(snapshot_dir: Path, atom_cache: Path, atom_start: date, as_of: date):
             "url": "https://info.arxiv.org/help/bulk_data.html",
             "description": "One record per arXiv paper, grouped by its first submission date in UTC. "
                            "Terms are matched against the title and abstract available at retrieval, "
-                           "which can reflect later versions. Early NeRF matches "
+                           "which can reflect later versions. Early NeRF, 3DGS, and 4DGS matches "
                            "are checked against their records' original text. The generalist image-to-3D series also "
                            "includes reviewed studies that demonstrate the task in the full paper.",
             "corpus": "Cross-listed or primary cs.CV, cs.GR, cs.RO, or eess.IV papers matched "

@@ -150,7 +150,7 @@ function setChartMode(interactive) {
 
 async function loadArchive() {
   const timeout = 8000;
-  const dataUrl = "data/weeks.json?v=histomap-1";
+  const dataUrl = "data/weeks.json?v=gaussian-terms-1";
   // Reuse the same weekly snapshot while a reader moves between trends and the map.
   const cacheKey = "reconstruction-atlas:" + new URL(dataUrl, location.href).href;
   try {
@@ -209,6 +209,7 @@ async function init() {
     throw new Error("Vocabulary does not match the weekly archive");
   }
   const chart = get("chart");
+  const paperTimeline = get("tip-papers").getAttribute("href");
   const plot = get("plot");
   const canvas = get("plot-canvas");
   const form = get("chart-form");
@@ -308,7 +309,7 @@ async function init() {
     keys.forEach((key, j) => {
       key.dataset.emphasis = bandLayers[j]?.dataset.emphasis || "neutral";
       key.dataset.selected = String(active === j);
-      key.setAttribute("aria-pressed", String(pinned === j));
+      if (key.tagName === "BUTTON") key.setAttribute("aria-pressed", String(pinned === j));
     });
   }
 
@@ -330,12 +331,18 @@ async function init() {
       category.terms.forEach(id => groups.set(id, items));
     }
     terms.forEach((term, j) => {
-      const item = document.createElement("button");
+      const linksToTimeline = term.id === "3dgs";
+      const item = document.createElement(linksToTimeline ? "a" : "button");
       item.className = "term";
       item.id = "term-" + term.id;
       item.style.setProperty("--color", palette[j]);
-      item.type = "button";
-      item.addEventListener("click", (event) => toggleTerm(j, item, event));
+      if (linksToTimeline) {
+        item.href = paperTimeline;
+        item.setAttribute("aria-label", "3DGS, open the paper timeline");
+      } else {
+        item.type = "button";
+        item.addEventListener("click", (event) => toggleTerm(j, item, event));
+      }
       const chip = document.createElement("span");
       chip.className = "swatch";
       const name = document.createElement("span");
@@ -343,6 +350,17 @@ async function init() {
       name.textContent = displayName(term);
       item.append(chip, name);
       groups.get(term.id).append(item);
+      if (linksToTimeline) {
+        // Touch readers can inspect the term separately from opening its timeline.
+        const info = document.createElement("button");
+        info.className = "term-info";
+        info.type = "button";
+        info.textContent = "ⓘ";
+        info.setAttribute("aria-label", "About 3DGS and its paper count");
+        info.addEventListener("click", event => toggleTerm(j, info, event));
+        listenToKey(info, j);
+        item.after(info);
+      }
       listenToKey(item, j);
       keys.push(item);
     });
@@ -617,8 +635,14 @@ async function init() {
       }
       const {x, y, edgeX, edgeY, anchor} = tag;
       const color = palette[j];
-      const callout = element("g", {class: "band-callout", "data-id": terms[j].id,
+      const linksToTimeline = terms[j].id === "3dgs";
+      const callout = element(linksToTimeline ? "a" : "g", {class: "band-callout", "data-id": terms[j].id,
         "data-term": j, "data-sample": anchor.sample});
+      if (linksToTimeline) {
+        callout.setAttribute("href", paperTimeline);
+        // The ribbon already supplies the keyboard link for this annotation.
+        callout.setAttribute("tabindex", "-1");
+      }
       callout.style.setProperty("--color", color);
       callout.append(
         element("line", {class: "label-leader", x1: anchor.x, y1: anchor.y,
@@ -724,7 +748,11 @@ async function init() {
         "data-id": terms[j].id,
       });
       band.style.setProperty("--color", palette[j]);
-      bands.insertBefore(band, lift);
+      if (terms[j].id === "3dgs" && band.getAttribute("d")) {
+        const link = element("a", {href: paperTimeline, "aria-label": "Open the 3DGS paper timeline"});
+        link.append(band);
+        bands.insertBefore(link, lift);
+      } else bands.insertBefore(band, lift);
       bandLayers.push(band);
     }
     // Subdivide the four labelled intervals on the active share scale.
@@ -946,6 +974,7 @@ async function init() {
       source.textContent = ref ? ref.citation : "First mention in this archive";
     } else source.removeAttribute("href");
     const connections = get("tip-connections");
+    get("tip-papers").hidden = term.id !== "3dgs" && term.id !== "4dgs";
     connections.hidden = view !== "representations" && term.id !== "depth";
     if (connections.hidden) connections.removeAttribute("href");
     else {
@@ -1034,6 +1063,11 @@ async function init() {
   chart.addEventListener("pointerleave", (event) => {
     if (event.pointerType !== "touch") leaveTrigger(event);
   });
+  chart.addEventListener("focusin", (event) => {
+    const path = event.target.querySelector(".band");
+    if (path) showTerm(Number(path.dataset.term), event.target);
+  });
+  chart.addEventListener("focusout", leaveTrigger);
   chart.addEventListener("pointerdown", (event) => {
     downPointer = event.pointerType;
   });
@@ -1045,7 +1079,7 @@ async function init() {
     const fromTouch =
       event.pointerType === "touch" || (downPointer === "touch" && event.detail > 0);
     downPointer = null;
-    if (!pointSample(event)) return;
+    if (event.target.closest("a") || !pointSample(event)) return;
     const path = hitBand(event.target);
     if (!path && !corpusShare) {
       over = null;
@@ -1065,7 +1099,7 @@ async function init() {
     if (
       !tip.hidden &&
       !tip.contains(event.target) &&
-      !event.target.closest(".band,.band-callout,.term")
+      !event.target.closest(".band,.band-callout,.term,.term-info")
     )
       endHover();
   });

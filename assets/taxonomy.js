@@ -11,7 +11,7 @@ const atlasTaxonomy = {
       { id: "surfaces", label: "Points & surfaces", terms: ["pointcloud", "mesh"] },
       { id: "volumes", label: "Grids & distance fields", terms: ["voxel", "sdf", "tsdf"] },
       { id: "motion", label: "Motion fields", terms: ["sceneflow"] },
-      { id: "rendering", label: "Radiance fields", terms: ["nerf"] },
+      { id: "rendering", label: "Radiance fields & splats", terms: ["nerf", "3dgs", "4dgs"] },
     ],
   },
   colors: {
@@ -20,7 +20,7 @@ const atlasTaxonomy = {
     "mllm-reconstruction": "#608461", depth: "#856f99",
     pointcloud: "#a15862", mesh: "#be858a",
     voxel: "#507086", sdf: "#6888a6", tsdf: "#8ba3b1", sceneflow: "#749275",
-    nerf: "#8b759f",
+    nerf: "#8b759f", "3dgs": "#517f77", "4dgs": "#ac855a",
   },
 };
 for (const [view, families] of Object.entries(atlasTaxonomy.families)) {

@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#f4ecd8" />
     <meta
       name="description"
-      content="How scene representations appear in 3D and 4D reconstruction research over time."
+      content="Weekly trends in scene representations, including 3D and 4D Gaussian splatting."
     />
     <title>Representations · Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=band-relief-1" />
-    <script defer src="assets/term-sources.js?v=histomap-1"></script>
-    <script defer src="assets/taxonomy.js?v=band-relief-1"></script>
-    <script defer src="atlas.js?v=band-relief-3"></script>
+    <link rel="stylesheet" href="style.css?v=gaussian-terms-1" />
+    <script defer src="assets/term-sources.js?v=gaussian-terms-1"></script>
+    <script defer src="assets/taxonomy.js?v=gaussian-terms-1"></script>
+    <script defer src="atlas.js?v=gaussian-terms-1"></script>
   </head>
   <body data-view="representations">
     <a class="skip" href="#chart-sheet">Skip to chart</a>
@@ -62,9 +62,10 @@
             </div>
             <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/representation-bands.png?v=band-relief-2" aria-label="Open the full-size Representations chart">
-                <img src="assets/representation-bands.png?v=band-relief-2" alt="Representations since 2016, with one sample per 13 weeks" width="1140" height="736" />
+              <a href="assets/representation-bands.png?v=gaussian-terms-1" aria-label="Open the full-size Representations chart">
+                <img src="assets/representation-bands.png?v=gaussian-terms-1" alt="Representations since 2016, with one sample per 13 weeks" width="1140" height="736" />
               </a>
+              <a href="3dgs.html">3DGS paper timeline ↗</a>
             </div>
             <p id="scroll-hint" hidden>Scroll across to see the full chart.</p>
             <div
@@ -102,7 +103,7 @@
               <b id="tip-name"></b>
               <div class="tip-reading"><span id="tip-period"></span><strong id="tip-metric"></strong></div>
               <p id="tip-definition"></p>
-              <div class="tip-links"><a id="tip-source" target="_blank" rel="noopener noreferrer"></a><a id="tip-connections" hidden>See connections</a></div>
+              <div class="tip-links"><a id="tip-source" target="_blank" rel="noopener noreferrer"></a><a id="tip-connections" hidden>See connections</a><a id="tip-papers" href="3dgs.html" hidden>Paper timeline ↗</a></div>
             </aside>
             <div class="chart-footer" id="chart-footer" hidden>
               <span><i class="gap-key"></i><span id="gap-label">No matching mentions in period</span></span>
@@ -157,7 +158,7 @@
                 A single-term category shows the share of corpus papers mentioning that term.
               </p>
               <p>
-                Scene flow describes 3D motion. NeRF represents a scene as a radiance field. The Research page carries the broader Depth &amp; RGB-D series.
+                NeRF encodes a radiance field. 3DGS uses explicit Gaussian splats, and 4DGS tracks splats that vary over time. Scene flow describes 3D motion. The Research page carries the broader Depth &amp; RGB-D series.
               </p>
               <div class="method-links">
                 <a
