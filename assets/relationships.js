@@ -90,21 +90,38 @@ function initializeRelationships(signal) {
   }
 
   function placeCard(owner, pointer) {
-    let point = pointer;
-    if (!point) {
-      const path = owner.querySelector(".wire");
-      if (path) point = path.getPointAtLength(path.getTotalLength() / 2).matrixTransform(path.getScreenCTM());
-      else {
-        const box = owner.getBoundingClientRect();
-        point = {x: box.right, y: (box.top + box.bottom) / 2};
-      }
-    }
-    const {width, height} = card.getBoundingClientRect();
     const view = window.visualViewport;
     const left = view?.offsetLeft || 0, top = view?.offsetTop || 0;
     const right = left + (view?.width || document.documentElement.clientWidth);
     const bottom = top + (view?.height || document.documentElement.clientHeight);
     const gutter = 8;
+    const row = owner.dataset.side === "method" ? owner.getBoundingClientRect() : null;
+    const leftLane = row ? Math.min(row.right, right) - left - 2 * gutter : 0;
+    const belowGraph = row !== null && leftLane < 240;
+    card.classList.toggle("below-graph", belowGraph);
+    card.style.maxWidth = "";
+    card.style.maxHeight = "";
+    if (belowGraph) return;
+    if (row) {
+      // Use the outside margin when it can hold the text. Otherwise tuck the
+      // card above or below the selected label, within the left column.
+      const margin = row.left - left - 2 * gutter;
+      const outside = margin >= 160;
+      card.style.maxWidth = Math.min(300, outside ? margin : leftLane) + "px";
+      const above = row.top - top - 2 * gutter;
+      const below = bottom - row.bottom - 2 * gutter;
+      if (!outside) card.style.maxHeight = `min(26rem, ${Math.max(above, below)}px)`;
+      const {width, height} = card.getBoundingClientRect();
+      const x = outside ? row.left - gutter - width : left + gutter;
+      let y = (row.top + row.bottom - height) / 2;
+      if (!outside) y = below >= height || below >= above ? row.bottom + gutter : row.top - gutter - height;
+      card.style.left = x + "px";
+      card.style.top = Math.max(top + gutter, Math.min(y, bottom - height - gutter)) + "px";
+      return;
+    }
+    const path = owner.querySelector(".wire");
+    const point = pointer || path.getPointAtLength(path.getTotalLength() / 2).matrixTransform(path.getScreenCTM());
+    const {width, height} = card.getBoundingClientRect();
     const x = point.x + width / 2 < right ? point.x - 18 : point.x - width + 18;
     const y = point.y + height + 12 <= bottom ? point.y + 8 : point.y - height - 8;
     card.style.left = Math.max(left + gutter, Math.min(x, right - width - gutter)) + "px";
@@ -154,6 +171,9 @@ function initializeRelationships(signal) {
     });
     item.addEventListener("focus", () => {
       if (item !== pinned) pinned = null;
+      // A touch-generated focus precedes click. Opening the inline card here can
+      // scroll the tapped row out from under the finger before the click arrives.
+      if (touchStart === item && item.dataset.side === "method") return;
       show(item);
     });
     item.addEventListener("blur", leave);
@@ -168,6 +188,7 @@ function initializeRelationships(signal) {
   document.addEventListener("focusin", event => {
     if (!graph.contains(event.target) && !card.contains(event.target)) dismiss();
   }, {signal});
+  graph.addEventListener("pointercancel", () => { touchStart = null; });
 
   graph.addEventListener("click", event => {
     const item = itemFrom(event.target);
@@ -179,6 +200,7 @@ function initializeRelationships(signal) {
     pinned = item;
     const keyboard = event.detail === 0;
     show(item, keyboard ? null : {x: event.clientX, y: event.clientY});
+    if (!card.hidden && card.classList.contains("below-graph")) card.scrollIntoView({block: "nearest"});
     if (keyboard && !card.hidden) (links.querySelector("a") || document.getElementById("dismiss-relation")).focus();
   });
 
@@ -190,7 +212,7 @@ function initializeRelationships(signal) {
   card.addEventListener("focusout", leave);
 
   function closeFromCard() {
-    if (card.contains(document.activeElement)) current?.focus({preventScroll: true});
+    if (card.contains(document.activeElement)) current?.focus({preventScroll: !card.classList.contains("below-graph")});
     dismiss();
   }
   document.getElementById("dismiss-relation").addEventListener("click", closeFromCard);

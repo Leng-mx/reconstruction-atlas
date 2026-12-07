@@ -1,4 +1,5 @@
 body[data-view="relationships"] #atlas { display: contents; }
+body[data-view="relationships"] #atlas-details { overflow-anchor: none; }
 body[data-view="relationships"] .mast { border: 1px solid var(--line); }
 .relation-sheet {
   --columns: minmax(0, 28fr) minmax(0, 50fr) minmax(0, 22fr);
@@ -198,7 +199,12 @@ body[data-view="relationships"] .mast { border: 1px solid var(--line); }
   box-shadow: 0 4px 14px #413c2725;
 }
 .relation-card-head { display: flex; gap: 8px; align-items: start; justify-content: space-between; }
-#relation-pair { font: 700 .97rem/1.3 var(--serif); }
+#relation-card.below-graph {
+  position: static;
+  width: min(100%, 340px);
+  margin-top: 8px;
+}
+#relation-pair { min-width: 0; overflow-wrap: anywhere; font: 700 .97rem/1.3 var(--serif); }
 #dismiss-relation {
   flex: none;
   width: 27px;

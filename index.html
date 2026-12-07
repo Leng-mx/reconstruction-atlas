@@ -8,11 +8,11 @@
     <title>Research · Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css?v=gaussian-terms-1" />
-    <link rel="stylesheet" href="assets/relationships.css?v=atlas-navigation-1" />
+    <link rel="stylesheet" href="assets/relationships.css?v=approach-card-1" />
     <script defer src="assets/term-sources.js?v=physical-scenes-1"></script>
     <script defer src="assets/taxonomy.js?v=physical-scenes-1"></script>
     <script defer src="atlas.js?v=atlas-navigation-1"></script>
-    <script defer src="assets/relationships.js?v=atlas-navigation-1"></script>
+    <script defer src="assets/relationships.js?v=approach-card-1"></script>
     <script defer src="assets/navigation.js?v=atlas-navigation-1"></script>
   </head>
   <body data-view="methods">
@@ -502,6 +502,11 @@
         <figcaption id="relation-intro">Trace an approach to its representations. Select a line for supporting papers.</figcaption>
       </figure>
 
+      <aside id="relation-card" role="dialog" aria-labelledby="relation-pair" hidden>
+        <div class="relation-card-head"><strong id="relation-pair"></strong><button type="button" id="dismiss-relation" aria-label="Close details">×</button></div>
+        <p id="relation-note"></p>
+        <div id="relation-links"></div>
+      </aside>
       <details class="relation-notes" id="relation-sources">
         <summary>Sources by approach</summary>
         <p>A system can combine several approaches. Each line shows a documented input or output. Specialized uses appear below.</p>
@@ -517,11 +522,6 @@
 <section id="method-inverse-physics" tabindex="-1"><h3>Inverse physics fitting</h3><p>Adjust a simulation’s geometry or physical parameters until its predicted motion matches measurements of the real scene.</p><p class="method-trends">Related trends <a href="./#term-real-to-sim">Real-to-sim</a> · <a href="representations.html#term-simulation-model">Simulation models</a></p><section id="link-inverse-physics-simulation-model-output" tabindex="-1"><h4>Inverse physics fitting produces Simulation models</h4><p class="source-note">Fitting simulated motion to an observed sequence recovers parameters that can be reused under new forces or contacts.</p><ul class="source-papers"><li><a href="https://jianghanxiao.github.io/phystwin-web/" target="_blank" rel="noopener">PhysTwin: Physics-Informed Reconstruction and Simulation of Deformable Objects from Videos</a><small>Jiang et al. · ICCV 2025</small><p>Tracked deformations from RGB-D videos constrain a spring–mass model that can be tested under new interactions.</p></li><li><a href="https://arxiv.org/abs/2303.05512" target="_blank" rel="noopener">PAC-NeRF: Physics Augmented Continuum Neural Radiance Fields for Geometry-Agnostic System Identification</a><small>Li et al. · ICLR 2023</small><p>Multiview video constrains both object geometry and the physical parameters of a material-point simulator.</p></li></ul></section></section>
         </div>
       </details>
-      <aside id="relation-card" role="dialog" aria-labelledby="relation-pair" hidden>
-        <div class="relation-card-head"><strong id="relation-pair"></strong><button type="button" id="dismiss-relation" aria-label="Close details">×</button></div>
-        <p id="relation-note"></p>
-        <div id="relation-links"></div>
-      </aside>
 
     </template>
   </body>
