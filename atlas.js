@@ -581,7 +581,7 @@ async function init() {
   function drawBandLabels(marks, slices, positions) {
     labels.length = 0;
     const occupied = [];
-    const sizes = canvas.clientWidth >= 650 ? [15, 14, 13, 12, 11] : [13, 12, 11, 10];
+    const sizes = canvas.clientWidth >= 650 ? [19, 17, 15, 13, 11] : [15, 13, 12, 11];
     terms.forEach((term, j) => {
       const name = displayName(term);
       const label = element(
@@ -668,7 +668,7 @@ async function init() {
       element("path", {
         d: "M-1 1l2-2M0 7l7-7m-1 8l2-2",
         fill: "none",
-        stroke: "#e1e6dc",
+        stroke: "#c8c5b6",
         "stroke-width": 0.65,
       }),
     );
@@ -679,7 +679,7 @@ async function init() {
     const marks = element("g", { "pointer-events": "none" });
     chart.append(back, bands, marks);
     back.append(
-      element("rect", { x: axis, y: 0, width: w, height, fill: "#f6f7f1" }),
+      element("rect", { x: axis, y: 0, width: w, height, fill: "#f7f3e8" }),
     );
     const slices = rows.map((row, i) => {
       const total = corpusShare ? row.papers : row.mentions;
@@ -696,7 +696,7 @@ async function init() {
       });
     });
     get("chart-footer").hidden = !slices.includes(null);
-    const bevel = Math.min(5, Math.max(2, w * 0.006));
+    const bevel = Math.min(2.8, Math.max(1.4, w * 0.003));
     bandLayers.length = 0;
     for (let j = 0; j < terms.length; j++) {
       const surfaces = bandPaths(slices, j, positions, bevel, windowSize > 1);
@@ -712,8 +712,8 @@ async function init() {
       if (surfaces.fill) {
         const relief = element("g", { "aria-hidden": "true", "pointer-events": "none" });
         relief.append(
-          element("path", { class: "band-light", d: surfaces.light, fill: "#fff8e8", "fill-opacity": 0.40 }),
-          element("path", { class: "band-shade", d: surfaces.shade, fill: "#263d36", "fill-opacity": 0.32 }),
+          element("path", { class: "band-light", d: surfaces.light, fill: "#fff8e8", "fill-opacity": 0.52 }),
+          element("path", { class: "band-shade", d: surfaces.shade, fill: "#263d36", "fill-opacity": 0.20 }),
         );
         layer.append(relief);
       }
