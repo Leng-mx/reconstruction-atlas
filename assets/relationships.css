@@ -198,15 +198,16 @@ body[data-view="relationships"] .mast { border: 1px solid var(--line); }
   color: var(--ink);
   box-shadow: 0 4px 14px #413c2725;
 }
-.relation-card-head { display: flex; gap: 8px; align-items: start; justify-content: space-between; }
+.relation-card-head { display: flow-root; }
 #relation-card.below-graph {
   position: static;
   width: min(100%, 340px);
   margin-top: 8px;
 }
-#relation-pair { min-width: 0; overflow-wrap: anywhere; font: 700 .97rem/1.3 var(--serif); }
+#relation-pair { overflow-wrap: anywhere; font: 700 .97rem/1.3 var(--serif); }
 #dismiss-relation {
-  flex: none;
+  float: right;
+  margin-left: 8px;
   width: 27px;
   height: 27px;
   padding: 0;
