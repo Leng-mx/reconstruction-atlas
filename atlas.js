@@ -585,8 +585,16 @@ async function init() {
       const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
       let tag;
       for (const anchor of spans.sort((a, b) => b.width - a.width)) {
-        for (const dy of [0, -2, 2, -4, 4]) {
-          const y = clamp(anchor.y + dy * halfHeight, halfHeight + 1, geometry.height - halfHeight - 1);
+        // At coarse zoom several narrow bands can peak on the same date.
+        // Try the nearest clear row above or below each existing label.
+        const rowCandidates = [anchor.y, anchor.y - 2 * halfHeight, anchor.y + 2 * halfHeight];
+        for (const other of occupied) {
+          rowCandidates.push(other.y - other.halfHeight - halfHeight - 3,
+            other.y + other.halfHeight + halfHeight + 3);
+        }
+        rowCandidates.sort((a, b) => Math.abs(a - anchor.y) - Math.abs(b - anchor.y));
+        for (const row of rowCandidates) {
+          const y = clamp(row, halfHeight + 1, geometry.height - halfHeight - 1);
           for (const side of [1, -1]) {
             const x = clamp(anchor.x + side * (halfWidth + 9),
               geometry.axis + halfWidth + 1, geometry.width - halfWidth - 1);
