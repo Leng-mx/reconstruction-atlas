@@ -1,4 +1,5 @@
-.wrap > .mast { border: 1px solid var(--line); }
+body[data-view="relationships"] #atlas { display: contents; }
+body[data-view="relationships"] .mast { border: 1px solid var(--line); }
 .relation-sheet {
   --columns: minmax(0, 28fr) minmax(0, 50fr) minmax(0, 22fr);
   --indent: clamp(12px, 2vw, 28px);

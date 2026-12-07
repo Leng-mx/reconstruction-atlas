@@ -8,21 +8,34 @@
     <title>Relationships · Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css?v=gaussian-terms-1" />
-    <link rel="stylesheet" href="assets/relationships.css?v=histomap-1" />
+    <link rel="stylesheet" href="assets/relationships.css?v=atlas-navigation-1" />
+    <script defer src="assets/term-sources.js?v=physical-scenes-1"></script>
     <script defer src="assets/taxonomy.js?v=physical-scenes-1"></script>
-    <script defer src="assets/relationships.js?v=physical-scenes-1"></script>
+    <script defer src="atlas.js?v=atlas-navigation-1"></script>
+    <script defer src="assets/relationships.js?v=atlas-navigation-1"></script>
+    <script defer src="assets/navigation.js?v=atlas-navigation-1"></script>
   </head>
-  <body>
+  <body data-view="relationships">
     <a class="skip" href="#relation-graph">Skip to relationships</a>
     <main class="wrap" id="top">
-      <header class="mast">
-        <div class="identity">
-          <h1 id="atlas-title"><a class="brand" href="./"><img src="assets/mark.svg" width="25" height="25" alt="" /><span>Reconstruction <em>Atlas</em></span></a></h1>
-        </div>
-        <nav class="view-nav" aria-label="Atlas sections">
-          <a href="./">Research</a><a href="representations.html">Representations</a><a href="relationships.html" aria-current="page">Relationships</a>
-        </nav>
-      </header>
+      <section id="atlas" class="atlas" aria-labelledby="atlas-title">
+        <header class="mast">
+          <div class="identity">
+            <h1 id="atlas-title">
+              <a class="brand" href="./">
+                <img src="assets/mark.svg" alt="" width="25" height="25" />
+                <span>Reconstruction <em>Atlas</em></span>
+                <span class="sr">of 3D and 4D research terminology</span>
+              </a>
+            </h1>
+          </div>
+          <nav class="view-nav" aria-label="Atlas sections">
+            <a href="./" data-view="methods" data-description="Research fields, inference tasks and approaches in the 3D and 4D reconstruction literature.">Research</a>
+            <a href="representations.html" data-view="representations" data-description="Weekly trends in scene representations, from meshes and Gaussian splats to simulation models.">Representations</a>
+            <a href="relationships.html" data-view="relationships" data-description="Trace how reconstruction approaches use and produce scene representations." aria-current="page">Relationships</a>
+          </nav>
+        </header>
+        <div id="atlas-figure">
       <figure class="relation-sheet" aria-labelledby="relation-heading" aria-describedby="relation-intro">
         <h2 class="sr" id="relation-heading">Reconstruction approaches and scene representations</h2>
         <header class="relation-head">
@@ -192,6 +205,11 @@
         </div>
         <figcaption id="relation-intro">Trace an approach to its representations. Select a line for supporting papers.</figcaption>
       </figure>
+
+        </div>
+      </section>
+      <div id="atlas-details">
+
       <details class="relation-notes" id="relation-sources">
         <summary>Sources by approach</summary>
         <p>A system can combine several approaches. Each line shows a documented input or output. Specialized uses appear below.</p>
@@ -212,6 +230,299 @@
         <p id="relation-note"></p>
         <div id="relation-links"></div>
       </aside>
+
+      </div>
     </main>
+    <template data-view="methods">
+        <section class="sheet" id="chart-sheet" tabindex="-1" aria-label="Research trend">
+          <div class="chart-column">
+            <div class="figure-strip">
+              <h2 class="measure-title">Share of term mentions</h2>
+              <button id="filter-toggle" type="button" aria-controls="chart-form" aria-expanded="false" hidden>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="15" height="13" rx="2"/><path d="M6 2v5m8-5v5M3 9h14"/>
+                </svg>
+                <span id="filter-summary">13 weeks</span>
+              </button>
+              <label id="family-control" hidden>
+                <span class="sr">Filter Research by category</span>
+                <select id="family-filter"><option value="">All categories</option></select>
+              </label>
+              <form id="chart-form" class="chart-filters" aria-label="Chart dates and weeks per node" novalidate hidden>
+                <div class="filter-fields">
+                  <label>From<input id="start-date" type="date" required aria-describedby="date-hint" /></label>
+                  <label>To<input id="end-date" type="date" required aria-describedby="date-hint" /></label>
+                  <label title="Weeks per node">Weeks<input id="smoothing" type="text" inputmode="numeric" pattern="[0-9]+" value="13" required aria-describedby="window-hint" /></label>
+                </div>
+                <p id="date-hint" class="sr">Dates align to UTC Mondays. Both weeks are included.</p>
+                <p id="window-hint" class="sr">Each node pools this many weeks. Use 1 for weekly nodes.</p>
+                <p id="settings-error" class="settings-error" role="alert" hidden></p>
+              </form>
+            </div>
+            <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
+            <div class="chart-fallback" id="chart-fallback">
+              <a href="assets/atlas-bands.png?v=physical-scenes-1" aria-label="Open the full-size Research chart">
+                <img src="assets/atlas-bands.png?v=physical-scenes-1" alt="Research since 2016, with one sample per 13 weeks" width="1140" height="736" />
+              </a>
+            </div>
+            <p id="scroll-hint" hidden>Scroll across to see the full chart.</p>
+            <div
+              class="plot"
+              id="plot"
+              role="region"
+              aria-label="Research trend"
+              aria-busy="true"
+              tabindex="-1"
+              hidden
+            >
+              <div class="plot-canvas" id="plot-canvas">
+                <div class="measure-head" aria-hidden="true">
+                  <span>Year</span>
+                  <div class="ruler">
+                    <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+                  </div>
+                </div>
+                <div class="plot-surface">
+                  <svg
+                    id="chart"
+                    role="img"
+                    aria-label="Research over time"
+                    aria-describedby="figure-desc"
+                  >
+                    <desc id="figure-desc">
+                      Time increases downward. Each band is a share of the term mentions in a period.
+                      Focus a term below the chart and use the arrow keys to explore the periods.
+                    </desc>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <aside id="tip" aria-label="Term and period details" hidden>
+              <b id="tip-name"></b>
+              <div class="tip-reading"><span id="tip-period"></span><strong id="tip-metric"></strong></div>
+              <p id="tip-definition"></p>
+              <div class="tip-links"><a id="tip-source" target="_blank" rel="noopener noreferrer"></a><a id="tip-connections" hidden>See connections</a><a id="tip-papers" href="3dgs.html" hidden>Paper timeline ↗</a></div>
+            </aside>
+            <div class="chart-footer" id="chart-footer" hidden>
+              <span><i class="gap-key"></i><span id="gap-label">No matching mentions in period</span></span>
+            </div>
+          </div>
+          <div id="key-panel" class="chart-key" role="group" aria-label="Research colour key" hidden>
+            <div class="terms" id="terms"></div>
+          </div>
+        </section>
+
+        <nav class="foundations" id="foundations" aria-label="Historical landmarks and early archive">
+          <div>
+            <time datetime="1861">1861</time>
+            <a href="https://doi.org/10.5194/isprs-archives-XLIII-B2-2020-893-2020" target="_blank" rel="noopener">Photographic surveying</a>
+            <span>Laussedat</span>
+          </div>
+          <div>
+            <time datetime="1970">1970</time>
+            <a href="https://dspace.mit.edu/entities/publication/28c38023-493f-409e-863b-79ed797cc356" target="_blank" rel="noopener">Shape from shading</a>
+            <span>Horn</span>
+          </div>
+          <div>
+            <time datetime="1979">1979</time>
+            <a href="https://doi.org/10.1098/rspb.1979.0006" target="_blank" rel="noopener">Structure from motion</a>
+            <span>Ullman</span>
+          </div>
+          <div id="early-records">
+            <span class="archive-period"><time datetime="1999">1999</time>–2015</span>
+            <a id="early-source" href="data/weeks.json">Early arXiv records <span aria-hidden="true">↗</span></a>
+            <button id="early-weeks" type="button" aria-controls="plot" hidden>Early arXiv records <span aria-hidden="true">↗</span></button>
+          </div>
+        </nav>
+      <section class="method" id="method" aria-labelledby="method-title">
+        <details id="method-notes">
+          <summary id="method-title">Chart scale &amp; sources</summary>
+          <div class="method-body">
+            <form id="scale-form" novalidate hidden>
+              <label for="fixed-years">Expand after
+                <input id="fixed-years" type="number" min="1" max="100" step="1" value="11"
+                  inputmode="numeric" required aria-describedby="scale-hint size-error" />
+                years
+              </label>
+              <p id="scale-hint">Longer ranges keep the year spacing reached at this threshold.</p>
+              <p id="size-error" class="settings-error" role="alert" hidden></p>
+            </form>
+            <div class="source-notes">
+              <p id="paper-count"></p>
+              <p id="sample">Papers are grouped by the UTC week of their first arXiv submission.</p>
+              <p>
+                Each node pools consecutive UTC weeks. The first and last periods are clipped to the selected dates.
+                Each paper can match several terms. With multiple terms in view, widths show their shares of mentions.
+                A single-term category shows the share of corpus papers mentioning that term.
+              </p>
+              <p>
+                Photogrammetry and dynamic scene reconstruction are fields. Real-to-sim is the task of recovering a simulator scene from real observations. Agentic inverse graphics is one way to do this. The model builds or revises the scene using visual evidence.
+              </p>
+              <div class="method-links">
+                <a
+                  href="https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/method.md"
+                  >Corpus and vocabulary rules</a
+                >
+                <a href="data/weeks.json">Weekly data</a>
+                <a href="https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/agentic-inverse-graphics.md">Agentic reconstruction and real-to-sim</a>
+                <a href="https://info.arxiv.org/help/bulk_data.html"
+                  >arXiv metadata</a
+                >
+                <a href="https://xiangchen-dvi.github.io/llm-application-trend/"
+                  >Design reference</a
+                >
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </template>
+    <template data-view="representations">
+        <section class="sheet" id="chart-sheet" tabindex="-1" aria-label="Representations trend">
+          <div class="chart-column">
+            <div class="figure-strip">
+              <h2 class="measure-title">Share of representation mentions</h2>
+              <button id="filter-toggle" type="button" aria-controls="chart-form" aria-expanded="false" hidden>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="15" height="13" rx="2"/><path d="M6 2v5m8-5v5M3 9h14"/>
+                </svg>
+                <span id="filter-summary">13 weeks</span>
+              </button>
+              <label id="family-control" hidden>
+                <span class="sr">Filter Representations by category</span>
+                <select id="family-filter"><option value="">All categories</option></select>
+              </label>
+              <form id="chart-form" class="chart-filters" aria-label="Chart dates and weeks per node" novalidate hidden>
+                <div class="filter-fields">
+                  <label>From<input id="start-date" type="date" required aria-describedby="date-hint" /></label>
+                  <label>To<input id="end-date" type="date" required aria-describedby="date-hint" /></label>
+                  <label title="Weeks per node">Weeks<input id="smoothing" type="text" inputmode="numeric" pattern="[0-9]+" value="13" required aria-describedby="window-hint" /></label>
+                </div>
+                <p id="date-hint" class="sr">Dates align to UTC Mondays. Both weeks are included.</p>
+                <p id="window-hint" class="sr">Each node pools this many weeks. Use 1 for weekly nodes.</p>
+                <p id="settings-error" class="settings-error" role="alert" hidden></p>
+              </form>
+            </div>
+            <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
+            <div class="chart-fallback" id="chart-fallback">
+              <a href="assets/representation-bands.png?v=physical-scenes-1" aria-label="Open the full-size Representations chart">
+                <img src="assets/representation-bands.png?v=physical-scenes-1" alt="Representations since 2016, with one sample per 13 weeks" width="1140" height="736" />
+              </a>
+              <a href="3dgs.html">3DGS paper timeline ↗</a>
+            </div>
+            <p id="scroll-hint" hidden>Scroll across to see the full chart.</p>
+            <div
+              class="plot"
+              id="plot"
+              role="region"
+              aria-label="Representations trend"
+              aria-busy="true"
+              tabindex="-1"
+              hidden
+            >
+              <div class="plot-canvas" id="plot-canvas">
+                <div class="measure-head" aria-hidden="true">
+                  <span>Year</span>
+                  <div class="ruler">
+                    <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+                  </div>
+                </div>
+                <div class="plot-surface">
+                  <svg
+                    id="chart"
+                    role="img"
+                    aria-label="Representations over time"
+                    aria-describedby="figure-desc"
+                  >
+                    <desc id="figure-desc">
+                      Time increases downward. Each band is a share of the representation mentions in a period.
+                      Focus a term below the chart and use the arrow keys to explore the periods.
+                    </desc>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <aside id="tip" aria-label="Term and period details" hidden>
+              <b id="tip-name"></b>
+              <div class="tip-reading"><span id="tip-period"></span><strong id="tip-metric"></strong></div>
+              <p id="tip-definition"></p>
+              <div class="tip-links"><a id="tip-source" target="_blank" rel="noopener noreferrer"></a><a id="tip-connections" hidden>See connections</a><a id="tip-papers" href="3dgs.html" hidden>Paper timeline ↗</a></div>
+            </aside>
+            <div class="chart-footer" id="chart-footer" hidden>
+              <span><i class="gap-key"></i><span id="gap-label">No matching mentions in period</span></span>
+            </div>
+          </div>
+          <div id="key-panel" class="chart-key" role="group" aria-label="Representations colour key" hidden>
+            <div class="terms" id="terms"></div>
+          </div>
+        </section>
+
+        <nav class="foundations" id="foundations" aria-label="Historical landmarks and early archive">
+          <div>
+            <time datetime="1861">1861</time>
+            <a href="https://doi.org/10.5194/isprs-archives-XLIII-B2-2020-893-2020" target="_blank" rel="noopener">Photographic surveying</a>
+            <span>Laussedat</span>
+          </div>
+          <div>
+            <time datetime="1970">1970</time>
+            <a href="https://dspace.mit.edu/entities/publication/28c38023-493f-409e-863b-79ed797cc356" target="_blank" rel="noopener">Shape from shading</a>
+            <span>Horn</span>
+          </div>
+          <div>
+            <time datetime="1979">1979</time>
+            <a href="https://doi.org/10.1098/rspb.1979.0006" target="_blank" rel="noopener">Structure from motion</a>
+            <span>Ullman</span>
+          </div>
+          <div id="early-records">
+            <span class="archive-period"><time datetime="1999">1999</time>–2015</span>
+            <a id="early-source" href="data/weeks.json">Early arXiv records <span aria-hidden="true">↗</span></a>
+            <button id="early-weeks" type="button" aria-controls="plot" hidden>Early arXiv records <span aria-hidden="true">↗</span></button>
+          </div>
+        </nav>
+      <section class="method" id="method" aria-labelledby="method-title">
+        <details id="method-notes">
+          <summary id="method-title">Chart scale &amp; sources</summary>
+          <div class="method-body">
+            <form id="scale-form" novalidate hidden>
+              <label for="fixed-years">Expand after
+                <input id="fixed-years" type="number" min="1" max="100" step="1" value="11"
+                  inputmode="numeric" required aria-describedby="scale-hint size-error" />
+                years
+              </label>
+              <p id="scale-hint">Longer ranges keep the year spacing reached at this threshold.</p>
+              <p id="size-error" class="settings-error" role="alert" hidden></p>
+            </form>
+            <div class="source-notes">
+              <p id="paper-count"></p>
+              <p id="sample">Papers are grouped by the UTC week of their first arXiv submission.</p>
+              <p>
+                Each node pools consecutive UTC weeks. The first and last periods are clipped to the selected dates.
+                Each paper can match several terms. With multiple terms in view, widths show their shares of mentions.
+                A single-term category shows the share of corpus papers mentioning that term.
+              </p>
+              <p>
+                NeRF encodes a radiance field. 3DGS uses explicit Gaussian splats, and 4DGS tracks splats that vary over time. A simulation model specifies how the reconstructed scene behaves, for instance which parts are hinged or which surfaces can collide.
+              </p>
+              <div class="method-links">
+                <a
+                  href="https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/method.md"
+                  >Corpus and vocabulary rules</a
+                >
+                <a href="data/weeks.json">Weekly data</a>
+                <a href="https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/agentic-inverse-graphics.md">Agentic reconstruction and real-to-sim</a>
+                <a href="https://info.arxiv.org/help/bulk_data.html"
+                  >arXiv metadata</a
+                >
+                <a href="https://xiangchen-dvi.github.io/llm-application-trend/"
+                  >Design reference</a
+                >
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </template>
   </body>
 </html>

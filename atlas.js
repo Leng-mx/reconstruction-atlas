@@ -187,19 +187,39 @@ async function loadArchive() {
         if (abort) abort.abort();
       }, timeout);
     })]);
-    if (result.weeks?.length && result.terms?.length) {
-      try {
-        sessionStorage.setItem(cacheKey, JSON.stringify({loaded: Date.now(), archive: result}));
-      } catch { /* The loaded data still works when storage is full or disabled. */ }
-    }
+    if (!result?.weeks?.length || !result.terms?.length) throw new Error("Weekly archive is empty");
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({loaded: Date.now(), archive: result}));
+    } catch { /* The loaded data still works when storage is full or disabled. */ }
     return result;
   } finally {
     clearTimeout(timer);
   }
 }
 
-async function init() {
-  const { terms: vocabulary, weeks } = await loadArchive();
+let archivePromise;
+
+async function initializeTrend(signal) {
+  if (!archivePromise) {
+    archivePromise = loadArchive().catch(error => {
+      archivePromise = undefined;
+      throw error;
+    });
+  }
+  try {
+    const archive = await archivePromise;
+    if (!signal.aborted) drawTrend(archive, signal);
+  } catch (error) {
+    if (signal.aborted) return;
+    console.error(error);
+    setChartMode(false);
+    get("early-source").href = "https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/weeks.json";
+    get("plot").setAttribute("aria-busy", "false");
+    get("load-error").hidden = false;
+  }
+}
+
+function drawTrend({terms: vocabulary, weeks}, signal) {
   const view = document.body.dataset.view || (location.pathname.endsWith("/representations.html") ? "representations" : "methods");
   const group = view === "methods" ? "term" : "representation";
   const families = atlasTaxonomy.families[view];
@@ -235,8 +255,6 @@ async function init() {
   const firstDate = weeks[0].date;
   const lastDate = dayISO(dayTime(weeks[lastWeek].date) + 6 * utcDay);
   const indices = new Map(weeks.map((w, i) => [w.date, i]));
-  const chartLinks = Array.from(document.querySelectorAll('.view-nav a[href="./"], .view-nav a[href="representations.html"]'),
-    link => ({link, path: link.getAttribute("href")}));
   let windowSize = defaultWindow;
   let fixedYears = Number(fixedYearsInput.defaultValue);
   let start = defaultStart,
@@ -248,6 +266,7 @@ async function init() {
   let touchReference = false;
   const tip = get("tip");
   let tipOwner = null, tipTerm = null, tipPeriod = null, closeTimer;
+  signal.addEventListener("abort", () => clearTimeout(closeTimer), {once: true});
   let downPointer = null;
   let rows = [];
   let selectedRange;
@@ -396,9 +415,8 @@ async function init() {
     windowSize = sizeOf(params.get("weeks")) ?? defaultWindow;
   }
 
-  function updateLinks() {
+  function updateSettingsURL() {
     const url = new URL(location.href);
-    const query = new URLSearchParams();
     const values = {
       from: start === defaultStart ? null : weeks[start].date,
       to: end === lastWeek ? null : weeks[end].date,
@@ -406,20 +424,14 @@ async function init() {
     };
     for (const [name, value] of Object.entries(values)) {
       if (value === null) url.searchParams.delete(name);
-      else {
-        url.searchParams.set(name, value);
-        query.set(name, value);
-      }
+      else url.searchParams.set(name, value);
     }
     if (family) url.searchParams.set("family", family.id);
     else url.searchParams.delete("family");
-    if (url.href !== location.href) history.replaceState(history.state, "", url);
-    chartLinks.forEach(({link, path}) => {
-      const params = new URLSearchParams(query);
-      if (family && link.getAttribute("aria-current") === "page") params.set("family", family.id);
-      const search = params.toString();
-      link.setAttribute("href", path + (search ? "?" + search : ""));
-    });
+    if (url.href !== location.href) {
+      history.replaceState(history.state, "", url);
+      document.dispatchEvent(new Event("atlas:settings"));
+    }
   }
 
   function syncSettings() {
@@ -428,7 +440,7 @@ async function init() {
     windowInput.value = windowSize;
     const summary = windowSize + (windowSize === 1 ? " week" : " weeks");
     get("filter-summary").textContent = summary;
-    updateLinks();
+    updateSettingsURL();
     filterToggle.setAttribute("aria-label", `Edit date range and weeks per point, ${startInput.value} to ${endInput.value}, ${summary}`);
   }
 
@@ -464,7 +476,7 @@ async function init() {
     pinned = null;
     over = undefined;
     calculate();
-    updateLinks();
+    updateSettingsURL();
     hideTip();
     draw();
   }
@@ -837,7 +849,7 @@ async function init() {
     drawBandLabels(marks, slices, positions);
     if (document.fonts?.status === "loading") {
       document.fonts.ready.then(() => {
-        if (!marks.isConnected) return;
+        if (signal.aborted || !marks.isConnected) return;
         drawBandLabels(marks, slices, positions);
         highlight();
       });
@@ -877,7 +889,7 @@ async function init() {
   }
 
   function leaveTrigger(event) {
-    if (tip.contains(event.relatedTarget)) return;
+    if (signal.aborted || tip.contains(event.relatedTarget)) return;
     clearTimeout(closeTimer);
     closeTimer = setTimeout(() => {
       if (!tip.contains(document.activeElement) && !tip.matches(":hover")) endHover();
@@ -1108,7 +1120,7 @@ async function init() {
       !event.target.closest(".band,.band-callout,.term,.term-info")
     )
       endHover();
-  });
+  }, {signal});
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || tip.hidden) return;
     if (tip.contains(document.activeElement)) {
@@ -1116,14 +1128,14 @@ async function init() {
       trigger.focus({ preventScroll: true });
     }
     endHover();
-  });
+  }, {signal});
   // Dismiss touch notes when the reader swipes the chart.
   document.addEventListener(
     "touchmove",
     () => {
       if (touchReference) endHover();
     },
-    { passive: true },
+    { passive: true, signal },
   );
   window.addEventListener(
     "scroll",
@@ -1138,7 +1150,7 @@ async function init() {
         placeTip(tipOwner);
       else endHover();
     },
-    { capture: true, passive: true },
+    { capture: true, passive: true, signal },
   );
 
   form.addEventListener("submit", (event) => {
@@ -1149,13 +1161,13 @@ async function init() {
   form.addEventListener("change", applySettings);
   form.addEventListener("focusout", (event) => {
     if (event.target.matches("input") && applySettings()) syncSettings();
-  });
+  }, {signal});
   get("scale-form").addEventListener("submit", (event) => {
     event.preventDefault();
     applyScale();
   });
   fixedYearsInput.addEventListener("change", applyScale);
-  fixedYearsInput.addEventListener("blur", applyScale);
+  fixedYearsInput.addEventListener("blur", applyScale, {signal});
   fixedYearsInput.addEventListener("input", () => {
     fixedYearsInput.removeAttribute("aria-invalid");
     sizeError.hidden = true;
@@ -1182,7 +1194,7 @@ async function init() {
       url.hash = "";
       history.replaceState(history.state, "", url);
     }
-    updateLinks();
+    updateSettingsURL();
     draw();
   });
   [startInput, endInput].forEach((input) => {
@@ -1202,7 +1214,7 @@ async function init() {
     const id = location.hash.slice("#term-".length);
     if (family && allIds.includes(id) && !family.terms.includes(id)) {
       selectFamily(families.find(item => item.terms.includes(id)).id);
-      updateLinks();
+      updateSettingsURL();
       draw();
     }
     const index = keys.findIndex(key => "#" + key.id === location.hash);
@@ -1215,7 +1227,8 @@ async function init() {
         url.search = location.search;
         url.searchParams.delete("family");
         url.hash = location.hash;
-        location.replace(url);
+        if (window.atlasNavigate) window.atlasNavigate(url, {replace: true});
+        else location.replace(url);
       }
       return;
     }
@@ -1230,13 +1243,13 @@ async function init() {
     keys[index].focus({preventScroll: true});
     showTerm(index, keys[index]);
   }
-  window.addEventListener("hashchange", followAtlasLink);
+  window.addEventListener("hashchange", followAtlasLink, {signal});
   setChartMode(true);
   draw();
   plot.setAttribute("aria-busy", "false");
-  followAtlasLink();
   let measured = [plot.clientWidth, canvas.clientWidth];
   const redraw = () => {
+    if (signal.aborted) return;
     const next = [plot.clientWidth, canvas.clientWidth];
     if (next.every((width, i) => width === measured[i])) return;
     measured = next;
@@ -1248,17 +1261,12 @@ async function init() {
     const resize = new ResizeObserver(redraw);
     resize.observe(plot);
     resize.observe(canvas);
+    signal.addEventListener("abort", () => resize.disconnect(), {once: true});
   } else {
-    window.addEventListener("resize", redraw);
+    window.addEventListener("resize", redraw, {signal});
     canvas.addEventListener("pointerup", redraw);
   }
   const snapshot = get("chart-fallback");
   if (snapshot) snapshot.hidden = true;
+  followAtlasLink();
 }
-init().catch((error) => {
-  console.error(error);
-  setChartMode(false);
-  get("early-source").href = "https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/weeks.json";
-  get("plot").setAttribute("aria-busy", "false");
-  get("load-error").hidden = false;
-});
