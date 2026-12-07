@@ -248,6 +248,7 @@ async function init() {
   let selectedRange;
   let geometry;
   const bandLayers = [];
+  let lift;
   const labels = [];
   const keys = [];
   function selectFamily(id) {
@@ -284,12 +285,28 @@ async function init() {
 
   function highlight() {
     const active = over === undefined ? pinned : over;
-    bandLayers.forEach((layer, j) => {
-      const opacity = active === null || j === active ? "1" : ".45";
-      layer.style.opacity = opacity;
-      if (labels[j]) labels[j].style.opacity = opacity;
+    if (lift) {
+      const band = active == null ? null : bandLayers[active];
+      if (band?.getAttribute("d")) {
+        lift.setAttribute("href", "#" + band.id);
+        lift.style.setProperty("--color", palette[active]);
+        lift.setAttribute("visibility", "visible");
+      } else {
+        lift.removeAttribute("href");
+        lift.setAttribute("visibility", "hidden");
+      }
+    }
+    bandLayers.forEach((band, j) => {
+      const emphasis = active == null ? "neutral" : active === j ? "active" : "muted";
+      band.dataset.emphasis = emphasis;
+      if (labels[j]) {
+        labels[j].dataset.emphasis = emphasis;
+        const callout = labels[j].closest(".band-callout");
+        if (callout) callout.dataset.emphasis = emphasis;
+      }
     });
     keys.forEach((key, j) => {
+      key.dataset.emphasis = bandLayers[j]?.dataset.emphasis || "neutral";
       key.dataset.selected = String(active === j);
       key.setAttribute("aria-pressed", String(pinned === j));
     });
@@ -489,45 +506,125 @@ async function init() {
   }
 
   function drawBandLabels(marks, slices, positions) {
+    // Keep a separate annotation group so a redraw after fonts load replaces entire callouts.
+    marks.querySelector(".band-annotations")?.remove();
+    const annotations = element("g", {class: "band-annotations", "aria-hidden": "true"});
+    marks.append(annotations);
     labels.length = 0;
     const occupied = [];
-    const sizes = canvas.clientWidth >= 650 ? [13, 12, 11] : [12, 11, 10];
+    const pending = [];
+    const sizes = canvas.clientWidth >= 650 ? [14, 12, 11] : [12, 11, 10];
+
+    function measure(label, lines, size) {
+      label.replaceChildren();
+      label.setAttribute("font-size", size);
+      lines.forEach((line, index) => {
+        if (index) label.append(" ");
+        label.append(element("tspan", {x: 0, y: index * size * 1.1}, line));
+      });
+      return label.getBBox();
+    }
+
+    function place(label, box, x, y, vertical = false) {
+      const dx = -(box.x + box.width / 2), dy = -(box.y + box.height / 2);
+      label.setAttribute("transform", `translate(${x} ${y}) rotate(${vertical ? -90 : 0}) translate(${dx} ${dy})`);
+      label.removeAttribute("visibility");
+    }
+
     terms.forEach((term, j) => {
+      const spans = slices.flatMap((slice, i) => {
+        const span = slice?.[j];
+        return span && span.right > span.left ? [{
+          x: (span.left + span.right) / 2, y: positions[i].middle,
+          width: span.right - span.left, sample: i,
+        }] : [];
+      });
+      if (!spans.length) return;
       const name = displayName(term);
-      const label = element(
-        "text",
-        {
-          class: "band-label",
-          "text-anchor": "middle",
-          "dominant-baseline": "central",
-          "aria-hidden": "true",
-          visibility: "hidden",
-        },
-        name,
-      );
-      marks.append(label);
-      for (const size of sizes) {
-        label.setAttribute("font-size", size);
-        const textWidth =
-          label.getComputedTextLength() || name.length * size * 0.63;
-        const position = labelPosition(
-          slices,
-          positions,
-          j,
-          textWidth / 2 + 4,
-          size * 0.58 + 2,
-          occupied,
-        );
-        if (!position) continue;
-        label.setAttribute("x", position.x.toFixed(2));
-        label.setAttribute("y", position.y.toFixed(2));
-        label.removeAttribute("visibility");
-        occupied.push(position);
-        labels[j] = label;
-        return;
+      const compact = term.id === "shading" ? "SfS" : term.short || name;
+      const label = element("text", {
+        class: "band-label", "data-id": term.id, "text-anchor": "middle",
+        "dominant-baseline": "central", visibility: "hidden",
+      });
+      label.style.setProperty("--color", palette[j]);
+      annotations.append(label);
+      labels[j] = label;
+
+      const variants = [[name]];
+      if (compact !== name) variants.push([compact]);
+      const words = compact.split(" ");
+      if (words.length > 1) {
+        // Split at the space closest to the middle, keeping complete words on each line.
+        const split = words.slice(1).reduce((best, _, i) =>
+          Math.abs(words.slice(0, i + 1).join(" ").length - compact.length / 2) <
+          Math.abs(words.slice(0, best).join(" ").length - compact.length / 2) ? i + 1 : best, 1);
+        variants.push([words.slice(0, split).join(" "), words.slice(split).join(" ")]);
       }
-      label.remove();
+      const layouts = variants.map(lines => ({lines, vertical: false}));
+      layouts.push({lines: [compact], vertical: true});
+      for (const {lines, vertical} of layouts) {
+        for (const size of sizes) {
+          const box = measure(label, lines, size);
+          const halfWidth = (vertical ? box.height : box.width) / 2 + 2;
+          const halfHeight = (vertical ? box.width : box.height) / 2 + 1.5;
+          const position = labelPosition(slices, positions, j, halfWidth, halfHeight, occupied);
+          if (position) {
+            place(label, box, position.x, position.y, vertical);
+            occupied.push(position);
+            return;
+          }
+        }
+      }
+      pending.push({j, label, name: term.short || name, spans});
     });
+
+    // A tag with a leader preserves the true width of ribbons thinner than a letter.
+    for (const {j, label, name, spans} of pending) {
+      const box = measure(label, [name], 11);
+      const halfWidth = box.width / 2 + 4, halfHeight = box.height / 2 + 2;
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      let tag;
+      for (const anchor of spans.sort((a, b) => b.width - a.width)) {
+        for (const dy of [0, -2, 2, -4, 4]) {
+          const y = clamp(anchor.y + dy * halfHeight, halfHeight + 1, geometry.height - halfHeight - 1);
+          for (const side of [1, -1]) {
+            const x = clamp(anchor.x + side * (halfWidth + 9),
+              geometry.axis + halfWidth + 1, geometry.width - halfWidth - 1);
+            const edgeX = clamp(anchor.x, x - halfWidth, x + halfWidth);
+            const edgeY = clamp(anchor.y, y - halfHeight, y + halfHeight);
+            if (Math.hypot(edgeX - anchor.x, edgeY - anchor.y) < 4) continue;
+            if (occupied.some(p => Math.abs(x - p.x) < halfWidth + p.halfWidth + 2 &&
+                Math.abs(y - p.y) < halfHeight + p.halfHeight + 2)) continue;
+            tag = {x, y, halfWidth, halfHeight, edgeX, edgeY, anchor};
+            break;
+          }
+          if (tag) break;
+        }
+        if (tag) break;
+      }
+      if (!tag) {
+        label.remove();
+        delete labels[j];
+        continue;
+      }
+      const {x, y, edgeX, edgeY, anchor} = tag;
+      const color = palette[j];
+      const callout = element("g", {class: "band-callout", "data-id": terms[j].id,
+        "data-term": j, "data-sample": anchor.sample});
+      callout.style.setProperty("--color", color);
+      callout.append(
+        element("line", {class: "label-leader", x1: anchor.x, y1: anchor.y,
+          x2: edgeX, y2: edgeY, stroke: "#382e24", "stroke-width": 1}),
+        element("circle", {class: "label-anchor", cx: anchor.x, cy: anchor.y, r: 2,
+          fill: color, stroke: "#fffbef", "stroke-width": 0.8}),
+        element("rect", {class: "label-plate", x: x - halfWidth, y: y - halfHeight,
+          width: 2 * halfWidth, height: 2 * halfHeight, rx: 2, fill: color, "pointer-events": "all"}),
+        label,
+      );
+      annotations.append(callout);
+      place(label, box, x, y);
+      occupied.push(tag, {x: anchor.x, y: anchor.y, halfWidth: 2, halfHeight: 2});
+    }
   }
 
   function draw() {
@@ -586,6 +683,9 @@ async function init() {
     const back = element("g");
     const bands = element("g");
     const marks = element("g", { "pointer-events": "none" });
+    lift = element("use", {class: "band-lift", "pointer-events": "none", "aria-hidden": "true", visibility: "hidden"});
+    // Keep the hit-tested bands and the share grid fixed while the active band casts its shadow.
+    bands.append(lift);
     chart.append(back, bands, marks);
     back.append(
       element("rect", { x: axis, y: 0, width: w, height, fill: "#e8dcc4" }),
@@ -609,12 +709,14 @@ async function init() {
     for (let j = 0; j < terms.length; j++) {
       const band = element("path", {
         class: "band",
+        id: "ribbon-" + terms[j].id,
         d: bandPath(slices, j, positions),
         fill: palette[j],
         "data-term": j,
         "data-id": terms[j].id,
       });
-      bands.append(band);
+      band.style.setProperty("--color", palette[j]);
+      bands.insertBefore(band, lift);
       bandLayers.push(band);
     }
     // Subdivide the four labelled intervals on the active share scale.
@@ -696,7 +798,6 @@ async function init() {
     if (document.fonts?.status === "loading") {
       document.fonts.ready.then(() => {
         if (!marks.isConnected) return;
-        labels.forEach(label => label.remove());
         drawBandLabels(marks, slices, positions);
         highlight();
       });
@@ -860,7 +961,10 @@ async function init() {
     downPointer = null;
     if (pinned === null && fromTouch) {
       endHover();
-    } else showTerm(id, owner, {period: selectedRange, fromTouch});
+    } else {
+      showTerm(id, owner, {period: selectedRange, fromTouch});
+      highlight();
+    }
   }
 
   function listenToKey(owner, id) {
@@ -882,7 +986,13 @@ async function init() {
     owner.addEventListener("pointerleave", (event) => {
       if (event.pointerType !== "touch") leaveTrigger(event);
     });
-    owner.addEventListener("focus", () => showTerm(id, owner, {period: selectedRange}));
+    owner.addEventListener("focus", () => {
+      const strip = get("terms");
+      const bounds = strip.getBoundingClientRect(), item = owner.getBoundingClientRect();
+      if (item.left < bounds.left) strip.scrollLeft += item.left - bounds.left;
+      else if (item.right > bounds.right) strip.scrollLeft += item.right - bounds.right;
+      showTerm(id, owner, {period: selectedRange});
+    });
     owner.addEventListener("blur", leaveTrigger);
   }
 
@@ -891,13 +1001,20 @@ async function init() {
   tip.addEventListener("pointerleave", leaveTrigger);
   tip.addEventListener("focusout", leaveTrigger);
 
+  function hitBand(target) {
+    const tag = target.closest(".band-callout");
+    if (!tag) return target.closest(".band");
+    sample = Number(tag.dataset.sample);
+    return bandLayers[Number(tag.dataset.term)];
+  }
+
   chart.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     if (!pointSample(event)) {
       endHover();
       return;
     }
-    const path = event.target.closest(".band");
+    const path = hitBand(event.target);
     if (path || corpusShare)
       showTerm(path ? Number(path.dataset.term) : 0, path || chart, {
         point: {left: event.clientX, top: event.clientY},
@@ -923,8 +1040,8 @@ async function init() {
     const fromTouch =
       event.pointerType === "touch" || (downPointer === "touch" && event.detail > 0);
     downPointer = null;
-    const path = event.target.closest(".band");
     if (!pointSample(event)) return;
+    const path = hitBand(event.target);
     if (!path && !corpusShare) {
       over = null;
       pinned = null;
@@ -936,13 +1053,14 @@ async function init() {
     const id = path ? Number(path.dataset.term) : 0;
     pinned = id;
     showTerm(id, path || chart, {point: {left: event.clientX, top: event.clientY}, fromTouch});
+    highlight();
   });
 
   document.addEventListener("pointerdown", (event) => {
     if (
       !tip.hidden &&
       !tip.contains(event.target) &&
-      !event.target.closest(".band,.term")
+      !event.target.closest(".band,.band-callout,.term")
     )
       endHover();
   });
@@ -971,7 +1089,7 @@ async function init() {
         (event.target instanceof Node && tip.contains(event.target))
       )
         return;
-      if (tipOwner === document.activeElement || tip.contains(document.activeElement))
+      if (tipOwner === document.activeElement || tip.contains(document.activeElement) || tipOwner?.matches(".term:hover"))
         placeTip(tipOwner);
       else endHover();
     },

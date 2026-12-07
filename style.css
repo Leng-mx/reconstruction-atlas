@@ -38,7 +38,7 @@ button, select, input { font: inherit; color: inherit; }
 button, select { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.wrap { width: min(calc(100% - 32px), 990px); margin: 0 auto 28px; }
+.wrap { width: min(calc(100% - 32px), 1140px); margin: 0 auto 28px; }
 .atlas { border: 1px solid var(--rim); background: var(--paper); box-shadow: var(--sheet-shadow); }
 .mast {
   display: flex;
@@ -265,7 +265,21 @@ button, select { cursor: pointer; }
 .time-rule.major { stroke-width: 1; stroke-opacity: .58; }
 .year-label { font: 400 11px var(--serif); font-variant-numeric: tabular-nums; fill: var(--muted); }
 .year-label.major { fill: var(--ink); }
-.band { transition: opacity .15s ease; }
+.band, .label-plate, .label-anchor { transition: fill .14s ease; }
+.label-plate, .label-anchor { fill: var(--color); }
+.band[data-emphasis="active"],
+.band-callout[data-emphasis="active"] :is(.label-plate, .label-anchor) {
+  fill: color-mix(in srgb, var(--color) 69%, #221e25);
+}
+.band[data-emphasis="muted"],
+.band-callout[data-emphasis="muted"] :is(.label-plate, .label-anchor) {
+  fill: color-mix(in srgb, var(--color) 47%, #f6efdf);
+}
+.band-lift {
+  pointer-events: none;
+  transform: translate(-.6px, -1.75px);
+  filter: drop-shadow(-.45px -.65px 0 #fff3d8bf) drop-shadow(1.5px 2.5px 1.4px #31232180);
+}
 .chart-footer {
   display: flex;
   justify-content: space-between;
@@ -294,40 +308,53 @@ button, select { cursor: pointer; }
 }
 
 .chart-key {
-  padding: 6px 2% 8px 5%;
+  padding: 4px 1.5%;
   border-top: 1px solid var(--line);
   background: var(--paper);
 }
-.terms { display: flex; flex-wrap: wrap; gap: 10px 0; }
-.term-family { min-width: 0; max-width: 100%; flex-grow: 1; padding-inline-end: 12px; }
-.term-family + .term-family { border-inline-start: 1px solid var(--line); padding-inline-start: 14px; }
+.terms {
+  display: flex;
+  padding: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rim) var(--paper);
+  /* The end shadows appear only where the strip continues off screen. */
+  background:
+    linear-gradient(to right, var(--paper) 55%, transparent) left / 20px 100% local no-repeat,
+    linear-gradient(to left, var(--paper) 55%, transparent) right / 20px 100% local no-repeat,
+    linear-gradient(to right, #5c4f3a38, transparent) left / 10px 100% scroll no-repeat,
+    linear-gradient(to left, #5c4f3a38, transparent) right / 10px 100% scroll no-repeat;
+}
+.term-family { flex: 1 0 auto; padding-inline-end: 6px; }
+.term-family + .term-family { border-inline-start: 1px solid var(--line); padding-inline-start: 6px; }
 .term-family:last-child { padding-inline-end: 0; }
 .family-name {
-  margin: 0 0 2px 4px;
+  margin: 0 0 1px 3px;
   color: var(--muted);
-  font: 620 10px/1.2 var(--sans);
-  letter-spacing: .1em;
+  font: 600 9px/1.3 var(--serif);
+  letter-spacing: .06em;
+  white-space: nowrap;
   text-transform: uppercase;
 }
 .family-terms {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0 4px;
+  gap: 2px;
 }
 .term {
   display: inline-flex;
   align-items: center;
-}
-.term {
-  gap: 6px;
-  min-height: 33px;
-  padding: 4px 5px;
+  gap: 4px;
+  min-height: 28px;
+  padding: 3px 2px;
   border: 0;
   border-radius: 3px;
   color: var(--text);
   background: transparent;
   text-align: left;
+  white-space: nowrap;
   text-decoration: none;
   font: 400 .73rem/1.3 var(--serif);
 }
@@ -338,8 +365,8 @@ button, select { cursor: pointer; }
   background: var(--soft);
 }
 .term .swatch {
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
   flex: none;
   border-radius: 2px;
   background: var(--color);
@@ -504,11 +531,8 @@ button, select { cursor: pointer; }
   display: none;
 }
 
-@media (min-width: 601px) {
-  .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
-  .term-family { display: flex; align-items: baseline; gap: 5px; }
-  .term-family + .term-family { border: 0; padding: 0; }
-  .family-name { max-width: 90px; flex-shrink: 0; font-size: 9px; }
+@media (pointer: coarse) {
+  .term { min-height: 40px; }
 }
 @media (max-width: 690px) {
   .mast { gap: 5px; padding-left: 34px; }
@@ -538,29 +562,17 @@ button, select { cursor: pointer; }
   .foundations time, .foundations div > span, .foundations .archive-period { font-size: 10px; }
   .measure-head { font-size: 9px; }
   .year-label { font-size: 9px; }
-  .chart-key { padding: 4px 7px; }
-  .terms { display: grid; gap: 0; }
-  .term-family, .term-family + .term-family {
-    display: grid;
-    grid-template-columns: minmax(83px, 26%) minmax(0, 1fr);
-    align-items: baseline;
-    gap: 5px;
-    padding: 3px 0;
-    border-inline-start: 0;
-  }
-  .term-family + .term-family { border-top: 1px solid var(--line); }
-  .family-name { margin: 0; font-size: 9px; }
-  .family-terms { gap: 0 2px; }
-  .term { min-height: 30px; padding-inline: 2px; font-size: 12px; }
+  .chart-key { padding-inline: 3px; }
   .method-body { grid-template-columns: 1fr; gap: 10px; }
   #scale-form { padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .band-lift { transform: none; }
 }
 .band-label {
-  fill: #faf6ee;
-  stroke: #30271f;
+  fill: #fff;
+  stroke: color-mix(in srgb, var(--color) 30%, #30271f);
   paint-order: stroke fill;
   stroke-width: 2.5px;
   stroke-linejoin: round;
