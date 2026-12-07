@@ -1204,7 +1204,7 @@ async function init() {
 init().catch((error) => {
   console.error(error);
   setChartMode(false);
-  get("early-source").href = "https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/weeks.json";
+  get("early-source").href = "https://github.com/Leng-mx/reconstruction-atlas/blob/3dgs/data/weeks.json";
   get("plot").setAttribute("aria-busy", "false");
   get("load-error").hidden = false;
 });
