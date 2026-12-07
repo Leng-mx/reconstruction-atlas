@@ -885,12 +885,9 @@ async function init() {
       if (x + box.width > right - 5) x = anchor.left - box.width - 8;
       y = anchor.top + 5;
       if (y + box.height > bottom - 5) y = anchor.top - box.height - 5;
-    } else if (anchor.left - box.width - 6 >= left) {
-      // Place a legend note beside its row so the neighboring terms remain accessible.
-      x = anchor.left - box.width - 6;
-      y = anchor.top + (anchor.height - box.height) / 2;
     } else {
-      x = anchor.left;
+      // Keep the entire row available when moving between legend terms.
+      x = anchor.left + (anchor.width - box.width) / 2;
       y = anchor.bottom + 6;
       if (y + box.height > bottom - 5) y = anchor.top - box.height - 6;
     }
