@@ -40,80 +40,33 @@ function displayName(term) {
   return term.short || term.name;
 }
 
-function edgePath(points, command, smooth) {
-  const coordinate = ([x, y]) => x.toFixed(2) + "," + y.toFixed(2);
-  let path = command + coordinate(points[0]);
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1], b = points[i];
-    if (!smooth || a[0] === b[0]) {
-      path += "L" + coordinate(b);
-      continue;
-    }
-    // Time runs linearly; the same bounded easing of x keeps stacked edges ordered.
-    const third = (b[1] - a[1]) / 3;
-    path += "C" + coordinate([a[0], a[1] + third]) + " "
-      + coordinate([b[0], b[1] - third]) + " " + coordinate(b);
-  }
-  return path;
-}
-
-function bandPaths(slices, term, positions, bevel, smooth) {
-  const fills = [], lights = [], shades = [];
-  const at = (i) => slices[i] && slices[i][term];
-  const hasSpan = (span) => span && span.right > span.left;
-  let right = [], left = [], lightEdge = [], shadeEdge = [];
-  const polygon = (outward, back) => edgePath(outward, "M", smooth) + edgePath(back, "L", smooth) + "Z";
+function bandPath(slices, term, positions) {
+  const polygons = [];
+  const right = [], left = [];
+  const spanAt = index => slices[index]?.[term];
+  const visible = span => span && span.right > span.left;
   const add = (span, y) => {
-    const width = span.right - span.left;
-    // Each face stays inside the measured band and tapers to zero with its share.
-    right.push([span.right, y]);
-    left.push([span.left, y]);
-    lightEdge.push([span.left + Math.min(bevel * 0.7, width * 0.14), y]);
-    shadeEdge.push([span.right - Math.min(bevel, width * 0.18), y]);
+    right.push(span.right.toFixed(2) + "," + y.toFixed(2));
+    left.push(span.left.toFixed(2) + "," + y.toFixed(2));
   };
   for (let i = 0; i < slices.length; i++) {
-    const span = at(i);
-    if (!hasSpan(span)) continue;
-    const previous = at(i - 1),
-      next = at(i + 1);
-    // At an observed zero the ribbon converges at the shared boundary. At a gap
-    // it ends at the edge of its own period, leaving the entire gap undrawn.
-    if (!right.length) {
-      add(previous || span, previous ? positions[i - 1].middle : positions[i].top);
-    }
+    const span = spanAt(i);
+    if (!visible(span)) continue;
+    const previous = spanAt(i - 1), next = spanAt(i + 1);
+    // Stop at missing periods and taper to the midpoint of an observed zero.
+    if (!right.length) add(previous || span, previous ? positions[i - 1].middle : positions[i].top);
     add(span, positions[i].middle);
-    if (!hasSpan(next)) {
+    if (!visible(next)) {
       add(next || span, next ? positions[i + 1].middle : positions[i].bottom);
-      left.reverse();
-      fills.push(polygon(right, left));
-      lights.push(polygon(lightEdge, left));
-      shades.push(polygon(right, shadeEdge.reverse()));
-      right = [];
-      left = [];
-      lightEdge = [];
-      shadeEdge = [];
+      polygons.push("M" + right.join("L") + "L" + left.reverse().join("L") + "Z");
+      right.length = left.length = 0;
     }
   }
-  return { fill: fills.join(""), light: lights.join(""), shade: shades.join("") };
-}
-
-function labelTone(color) {
-  const linear = (hex) => {
-    const s = parseInt(hex, 16) / 255;
-    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  };
-  const luminance = (color) =>
-    0.2126 * linear(color.slice(1, 3)) +
-    0.7152 * linear(color.slice(3, 5)) +
-    0.0722 * linear(color.slice(5, 7));
-  const bg = luminance(color);
-  return (bg + 0.05) / (luminance("#172c26") + 0.05) >= 1.05 / (bg + 0.05)
-    ? "dark"
-    : "light";
+  return polygons.join("");
 }
 
 // Each sample lives at the calendar midpoint of its own (possibly partial) bin.
-function labelPosition(slices, positions, term, halfWidth, halfHeight, occupied, smooth) {
+function labelPosition(slices, positions, term, halfWidth, halfHeight, occupied) {
   let best;
   for (let i = 0; i < slices.length; i++) {
     if (!slices[i]) continue;
@@ -133,9 +86,8 @@ function labelPosition(slices, positions, term, halfWidth, halfHeight, occupied,
         }
         const b = slices[k][term];
         const t = Math.min(1, (edge - positions[j].middle) / (positions[k].middle - positions[j].middle));
-        const weight = smooth ? t * t * (3 - 2 * t) : t;
-        left = Math.max(left, a.left + (b.left - a.left) * weight);
-        right = Math.min(right, a.right + (b.right - a.right) * weight);
+        left = Math.max(left, a.left + (b.left - a.left) * t);
+        right = Math.min(right, a.right + (b.right - a.right) * t);
         if (t < 1 || right - left < 2 * halfWidth) break;
         j = k;
       }
@@ -198,7 +150,7 @@ function setChartMode(interactive) {
 
 async function loadArchive() {
   const timeout = 8000;
-  const dataUrl = "data/weeks.json?v=taxonomy-2";
+  const dataUrl = "data/weeks.json?v=histomap-1";
   // Reuse the same weekly snapshot while a reader moves between trends and the map.
   const cacheKey = "reconstruction-atlas:" + new URL(dataUrl, location.href).href;
   try {
@@ -339,8 +291,7 @@ async function init() {
     });
     keys.forEach((key, j) => {
       key.dataset.selected = String(active === j);
-      if (key.tagName === "BUTTON")
-        key.setAttribute("aria-pressed", String(pinned === j));
+      key.setAttribute("aria-pressed", String(pinned === j));
     });
   }
 
@@ -362,60 +313,19 @@ async function init() {
       category.terms.forEach(id => groups.set(id, items));
     }
     terms.forEach((term, j) => {
-      const goesToPapers = term.id === "3dgs";
-      const item = document.createElement(goesToPapers ? "a" : "button");
+      const item = document.createElement("button");
       item.className = "term";
       item.id = "term-" + term.id;
       item.style.setProperty("--color", palette[j]);
-      if (goesToPapers) {
-        item.href = "3dgs.html";
-        item.setAttribute("aria-label", term.name + ", open conference paper timeline");
-      } else {
-        item.type = "button";
-        item.addEventListener("click", (event) => toggleTerm(j, item, event));
-      }
+      item.type = "button";
+      item.addEventListener("click", (event) => toggleTerm(j, item, event));
       const chip = document.createElement("span");
       chip.className = "swatch";
       const name = document.createElement("span");
       name.className = "term-name";
       name.textContent = displayName(term);
       item.append(chip, name);
-      if (goesToPapers) {
-        const icon = element("svg", {
-          class: "term-link",
-          viewBox: "0 0 16 16",
-          fill: "none",
-          stroke: "currentColor",
-          "aria-hidden": "true",
-        });
-        icon.append(
-          element("path", {
-            d: "M6.5 9.5l3-3m-5 1-1.2 1.2a2.8 2.8 0 0 0 4 4l2-2m-2.6-5 2-2a2.8 2.8 0 0 1 4 4l-1.3 1.3",
-          }),
-        );
-        item.append(icon);
-        const group = document.createElement("div");
-        group.className = "term-tools";
-        const info = document.createElement("button");
-        info.type = "button";
-        info.className = "term-info";
-        const infoIcon = element("svg", {
-          width: 16, height: 16, viewBox: "0 0 16 16", fill: "none",
-          stroke: "currentColor", "stroke-width": 1.3, "aria-hidden": "true",
-        });
-        infoIcon.append(
-          element("circle", { cx: 8, cy: 8, r: 6.25 }),
-          element("path", { d: "M8 7.2v4m0-6.5v.3", "stroke-linecap": "round" }),
-        );
-        info.append(infoIcon);
-        info.setAttribute("aria-label", "About " + term.name);
-        info.addEventListener("click", (event) => toggleTerm(j, info, event));
-        listenToKey(info, j);
-        group.append(item, info);
-        groups.get(term.id).append(group);
-      } else {
-        groups.get(term.id).append(item);
-      }
+      groups.get(term.id).append(item);
       listenToKey(item, j);
       keys.push(item);
     });
@@ -581,15 +491,13 @@ async function init() {
   function drawBandLabels(marks, slices, positions) {
     labels.length = 0;
     const occupied = [];
-    const sizes = canvas.clientWidth >= 650 ? [19, 17, 15, 13, 11] : [15, 13, 12, 11];
+    const sizes = canvas.clientWidth >= 650 ? [13, 12, 11] : [12, 11, 10];
     terms.forEach((term, j) => {
       const name = displayName(term);
       const label = element(
         "text",
         {
           class: "band-label",
-          stroke: palette[j],
-          "data-tone": labelTone(palette[j]),
           "text-anchor": "middle",
           "dominant-baseline": "central",
           "aria-hidden": "true",
@@ -609,7 +517,6 @@ async function init() {
           textWidth / 2 + 4,
           size * 0.58 + 2,
           occupied,
-          windowSize > 1,
         );
         if (!position) continue;
         label.setAttribute("x", position.x.toFixed(2));
@@ -637,7 +544,8 @@ async function init() {
     // Quantize the mean Gregorian year to whole plotted weeks. Beyond the
     // threshold, preserve the pixels per week reached at that span.
     const fixedWeeks = Math.round(fixedYears * 365.2425 / 7);
-    const height = Math.round(574 * Math.max(1, length / fixedWeeks));
+    const baseHeight = Math.max(350, Math.min(650, (plot.clientWidth - axis) * 0.70));
+    const height = Math.round(baseHeight * Math.max(1, length / fixedWeeks));
     const w = width - axis;
     const rowH = height / length;
     const positions = rows.map(({first, last}) => {
@@ -669,7 +577,7 @@ async function init() {
       element("path", {
         d: "M-1 1l2-2M0 7l7-7m-1 8l2-2",
         fill: "none",
-        stroke: "#c8c5b6",
+        stroke: "#b5a588",
         "stroke-width": 0.65,
       }),
     );
@@ -680,7 +588,7 @@ async function init() {
     const marks = element("g", { "pointer-events": "none" });
     chart.append(back, bands, marks);
     back.append(
-      element("rect", { x: axis, y: 0, width: w, height, fill: "#f7f3e8" }),
+      element("rect", { x: axis, y: 0, width: w, height, fill: "#e8dcc4" }),
     );
     const slices = rows.map((row, i) => {
       const total = corpusShare ? row.papers : row.mentions;
@@ -697,37 +605,17 @@ async function init() {
       });
     });
     get("chart-footer").hidden = !slices.includes(null);
-    const bevel = Math.min(2.8, Math.max(1.4, w * 0.003));
     bandLayers.length = 0;
     for (let j = 0; j < terms.length; j++) {
-      const surfaces = bandPaths(slices, j, positions, bevel, windowSize > 1);
-      const layer = element("g", { class: "band-layer" });
-      const path = element("path", {
-        d: surfaces.fill,
-        fill: palette[j],
+      const band = element("path", {
         class: "band",
+        d: bandPath(slices, j, positions),
+        fill: palette[j],
         "data-term": j,
         "data-id": terms[j].id,
       });
-      layer.append(path);
-      if (surfaces.fill) {
-        const relief = element("g", { "aria-hidden": "true", "pointer-events": "none" });
-        relief.append(
-          element("path", { class: "band-light", d: surfaces.light, fill: "#fff8e8", "fill-opacity": 0.52 }),
-          element("path", { class: "band-shade", d: surfaces.shade, fill: "#263d36", "fill-opacity": 0.20 }),
-        );
-        layer.append(relief);
-      }
-      if (terms[j].id === "3dgs") {
-        path.dataset.link = "true";
-        const link = element("a", {
-          href: "3dgs.html",
-          "aria-label": "Open 3DGS paper timeline",
-        });
-        link.append(layer);
-        bands.append(link);
-      } else bands.append(layer);
-      bandLayers.push(layer);
+      bands.append(band);
+      bandLayers.push(band);
     }
     // Subdivide the four labelled intervals on the active share scale.
     const wideGrid = w >= 720;
@@ -745,7 +633,7 @@ async function init() {
       const y = positions[i].middle;
       marks.append(element("line", {
         class: "sample-tick", x1: axis - 5, x2: axis - 2, y1: y, y2: y,
-        stroke: "#768b79", "stroke-width": 1,
+        stroke: "#a79574", "stroke-width": 1,
         visibility: positions[i].bottom - positions[i].top >= 4 ? "visible" : "hidden",
         "data-start": weeks[row.first].date, "data-end": weeks[row.last].date,
       }));
@@ -805,6 +693,14 @@ async function init() {
       }
     }
     drawBandLabels(marks, slices, positions);
+    if (document.fonts?.status === "loading") {
+      document.fonts.ready.then(() => {
+        if (!marks.isConnected) return;
+        labels.forEach(label => label.remove());
+        drawBandLabels(marks, slices, positions);
+        highlight();
+      });
+    }
     marks.append(
       element("line", {
         id: "week-line",
@@ -812,7 +708,7 @@ async function init() {
         x2: width,
         y1: 0,
         y2: 0,
-        stroke: "#264439",
+        stroke: "#2c2416",
         "stroke-width": 1.25,
         visibility: "hidden",
       }),
@@ -1016,11 +912,6 @@ async function init() {
   chart.addEventListener("pointerleave", (event) => {
     if (event.pointerType !== "touch") leaveTrigger(event);
   });
-  chart.addEventListener("focusin", (event) => {
-    const path = event.target.querySelector("path[data-link]");
-    if (path) showTerm(Number(path.dataset.term), event.target);
-  });
-  chart.addEventListener("focusout", leaveTrigger);
   chart.addEventListener("pointerdown", (event) => {
     downPointer = event.pointerType;
   });
@@ -1033,7 +924,7 @@ async function init() {
       event.pointerType === "touch" || (downPointer === "touch" && event.detail > 0);
     downPointer = null;
     const path = event.target.closest(".band");
-    if (path?.dataset.link || !pointSample(event)) return;
+    if (!pointSample(event)) return;
     if (!path && !corpusShare) {
       over = null;
       pinned = null;
@@ -1051,7 +942,7 @@ async function init() {
     if (
       !tip.hidden &&
       !tip.contains(event.target) &&
-      !event.target.closest(".band,.term,.term-info")
+      !event.target.closest(".band,.term")
     )
       endHover();
   });

@@ -11,16 +11,16 @@ const atlasTaxonomy = {
       { id: "surfaces", label: "Points & surfaces", terms: ["pointcloud", "mesh"] },
       { id: "volumes", label: "Grids & distance fields", terms: ["voxel", "sdf", "tsdf"] },
       { id: "motion", label: "Motion fields", terms: ["sceneflow"] },
-      { id: "rendering", label: "Radiance fields & splats", terms: ["nerf", "3dgs", "4dgs"] },
+      { id: "rendering", label: "Radiance fields", terms: ["nerf"] },
     ],
   },
   colors: {
-    photogrammetry: "#39685d", dynamic: "#c6cda6",
-    sfm: "#79a696", mvs: "#dabe7e", shading: "#bf8472", slam: "#536284",
-    "mllm-reconstruction": "#975f48", depth: "#d7afa0",
-    pointcloud: "#769980", mesh: "#dfc6a2",
-    voxel: "#a0b8c7", sdf: "#716284", tsdf: "#c4a1af", sceneflow: "#75a8aa",
-    nerf: "#d4bd7d", "3dgs": "#355f55", "4dgs": "#a2c0ab",
+    photogrammetry: "#7a3238", dynamic: "#d08c94",
+    sfm: "#a8c0d0", mvs: "#88a4b8", shading: "#7496ac", slam: "#42607c",
+    "mllm-reconstruction": "#3a5c3c", depth: "#6c5a8c",
+    pointcloud: "#8f4248", mesh: "#e4b0b4",
+    voxel: "#324e68", sdf: "#547490", tsdf: "#9bb5c7", sceneflow: "#749c78",
+    nerf: "#806ea0",
   },
 };
 for (const [view, families] of Object.entries(atlasTaxonomy.families)) {

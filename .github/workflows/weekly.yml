@@ -5,6 +5,11 @@ on:
     # Monday 18:23 China Standard Time (UTC+8).
     - cron: '23 10 * * 1'
   workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: Publish the current editions without refreshing the weekly data
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -34,7 +39,7 @@ jobs:
           ref: main
 
       - name: Refresh completed weeks
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.deploy_only)
         run: |
           python3 data/update_weeks.py --input data/weeks.json
           python3 -m json.tool data/weeks.json > /dev/null
@@ -53,10 +58,14 @@ jobs:
         run: |
           site="$RUNNER_TEMP/atlas-site"
           mkdir -- "$site"
-          git archive HEAD -- index.html representations.html relationships.html style.css atlas.js 3dgs.html README.md assets \
-            data/weeks.json data/method.md data/build_weeks.py data/update_weeks.py \
+          git archive HEAD -- index.html representations.html relationships.html style.css atlas.js README.md README.zh-CN.md assets \
+            data/weeks.json data/method.md data/agentic-inverse-graphics.md data/build_weeks.py data/update_weeks.py \
             data/snapshot-sha256.txt \
             | tar -xf - -C "$site"
+          # Keep the published paper URL stable. Its sole source is the specialist branch.
+          git fetch --no-tags --depth=1 origin refs/heads/3dgs
+          git show FETCH_HEAD:3dgs.html > "$site/3dgs.html"
+          test -s "$site/3dgs.html"
           test -s "$site/index.html"
           test -s "$site/representations.html"
           test -s "$site/relationships.html"

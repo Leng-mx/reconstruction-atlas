@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f3efe5" />
+    <meta name="theme-color" content="#f4ecd8" />
     <meta
       name="description"
       content="How scene representations appear in 3D and 4D reconstruction research over time."
     />
     <title>Representations · Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=grid-1" />
-    <script defer src="assets/term-sources.js?v=taxonomy-2"></script>
-    <script defer src="assets/taxonomy.js?v=grid-1"></script>
-    <script defer src="atlas.js?v=grid-1"></script>
+    <link rel="stylesheet" href="style.css?v=histomap-1" />
+    <script defer src="assets/term-sources.js?v=histomap-1"></script>
+    <script defer src="assets/taxonomy.js?v=histomap-1"></script>
+    <script defer src="atlas.js?v=histomap-1"></script>
   </head>
   <body data-view="representations">
     <a class="skip" href="#chart-sheet">Skip to chart</a>
@@ -28,46 +28,27 @@
                 <span class="sr">of 3D and 4D research terminology</span>
               </a>
             </h1>
-            <img class="terrain" src="assets/terrain.svg" alt="" width="960" height="400" />
           </div>
           <nav class="view-nav" aria-label="Atlas sections">
             <a href="./">Research</a>
             <a href="representations.html" aria-current="page">Representations</a>
             <a href="relationships.html">Relationships</a>
           </nav>
-          <button id="filter-toggle" type="button" aria-controls="chart-form" aria-expanded="false" hidden>
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <rect x="2.5" y="4.5" width="15" height="13" rx="2"/><path d="M6 2v5m8-5v5M3 9h14"/>
-            </svg>
-            <span id="filter-summary">13 weeks</span>
-          </button>
         </header>
-        <nav class="foundations" id="foundations" aria-label="Historical landmarks and early archive">
-          <div>
-            <time datetime="1861">1861</time>
-            <a href="https://doi.org/10.5194/isprs-archives-XLIII-B2-2020-893-2020" target="_blank" rel="noopener">Photographic surveying</a>
-            <span>Laussedat</span>
-          </div>
-          <div>
-            <time datetime="1970">1970</time>
-            <a href="https://dspace.mit.edu/entities/publication/28c38023-493f-409e-863b-79ed797cc356" target="_blank" rel="noopener">Shape from shading</a>
-            <span>Horn</span>
-          </div>
-          <div>
-            <time datetime="1979">1979</time>
-            <a href="https://doi.org/10.1098/rspb.1979.0006" target="_blank" rel="noopener">Structure from motion</a>
-            <span>Ullman</span>
-          </div>
-          <div id="early-records">
-            <span class="archive-period"><time datetime="1999">1999</time>–2015</span>
-            <a id="early-source" href="data/weeks.json">Early arXiv records <span aria-hidden="true">↗</span></a>
-            <button id="early-weeks" type="button" aria-controls="plot" hidden>Early arXiv records <span aria-hidden="true">↗</span></button>
-          </div>
-        </nav>
         <section class="sheet" id="chart-sheet" tabindex="-1" aria-label="Representations trend">
           <div class="chart-column">
             <div class="figure-strip">
               <h2 class="measure-title">Share of representation mentions</h2>
+              <button id="filter-toggle" type="button" aria-controls="chart-form" aria-expanded="false" hidden>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="15" height="13" rx="2"/><path d="M6 2v5m8-5v5M3 9h14"/>
+                </svg>
+                <span id="filter-summary">13 weeks</span>
+              </button>
+              <label id="family-control" hidden>
+                <span class="sr">Filter Representations by category</span>
+                <select id="family-filter"><option value="">All categories</option></select>
+              </label>
               <form id="chart-form" class="chart-filters" aria-label="Chart dates and weeks per node" novalidate hidden>
                 <div class="filter-fields">
                   <label>From<input id="start-date" type="date" required aria-describedby="date-hint" /></label>
@@ -78,17 +59,12 @@
                 <p id="window-hint" class="sr">Each node pools this many weeks. Use 1 for weekly nodes.</p>
                 <p id="settings-error" class="settings-error" role="alert" hidden></p>
               </form>
-              <label id="family-control" hidden>
-                <span class="sr">Filter Representations by category</span>
-                <select id="family-filter"><option value="">All categories</option></select>
-              </label>
             </div>
             <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/representation-bands.png?v=grid-1" aria-label="Open the full-size Representations chart">
-                <img src="assets/representation-bands.png?v=grid-1" alt="Representations since 2016, with one sample per 13 weeks" width="1000" height="728" />
+              <a href="assets/representation-bands.png?v=histomap-1" aria-label="Open the full-size Representations chart">
+                <img src="assets/representation-bands.png?v=histomap-1" alt="Representations since 2016, with one sample per 13 weeks" width="1000" height="783" />
               </a>
-              <a class="fallback-papers" href="3dgs.html">3DGS paper timeline ↗</a>
             </div>
             <p id="scroll-hint" hidden>Scroll across to see the full chart.</p>
             <div
@@ -137,6 +113,28 @@
           </div>
         </section>
       </section>
+        <nav class="foundations" id="foundations" aria-label="Historical landmarks and early archive">
+          <div>
+            <time datetime="1861">1861</time>
+            <a href="https://doi.org/10.5194/isprs-archives-XLIII-B2-2020-893-2020" target="_blank" rel="noopener">Photographic surveying</a>
+            <span>Laussedat</span>
+          </div>
+          <div>
+            <time datetime="1970">1970</time>
+            <a href="https://dspace.mit.edu/entities/publication/28c38023-493f-409e-863b-79ed797cc356" target="_blank" rel="noopener">Shape from shading</a>
+            <span>Horn</span>
+          </div>
+          <div>
+            <time datetime="1979">1979</time>
+            <a href="https://doi.org/10.1098/rspb.1979.0006" target="_blank" rel="noopener">Structure from motion</a>
+            <span>Ullman</span>
+          </div>
+          <div id="early-records">
+            <span class="archive-period"><time datetime="1999">1999</time>–2015</span>
+            <a id="early-source" href="data/weeks.json">Early arXiv records <span aria-hidden="true">↗</span></a>
+            <button id="early-weeks" type="button" aria-controls="plot" hidden>Early arXiv records <span aria-hidden="true">↗</span></button>
+          </div>
+        </nav>
       <section class="method" id="method" aria-labelledby="method-title">
         <details id="method-notes">
           <summary id="method-title">Chart scale &amp; sources</summary>
@@ -159,7 +157,7 @@
                 A single-term category shows the share of corpus papers mentioning that term.
               </p>
               <p>
-                Scene flow describes 3D motion. NeRF, 3DGS and 4DGS are grouped by the scene models they encode. The Research page carries the broader Depth &amp; RGB-D series.
+                Scene flow describes 3D motion. NeRF represents a scene as a radiance field. The Research page carries the broader Depth &amp; RGB-D series.
               </p>
               <div class="method-links">
                 <a

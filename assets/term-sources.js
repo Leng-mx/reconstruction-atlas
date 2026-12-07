@@ -65,16 +65,6 @@ const termReferences = {
     citation: "Mildenhall et al. · ECCV 2020",
     url: "https://www.matthewtancik.com/nerf",
   },
-  "3dgs": {
-    definition: "A scene is represented by colored 3D Gaussians with learned positions, shapes and opacities. Their projected footprints blend to render each view.",
-    citation: "Kerbl et al. · SIGGRAPH 2023",
-    url: "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
-  },
-  "4dgs": {
-    definition: "A moving scene is represented with Gaussian splats whose position, shape or appearance varies over time. Views can be rendered at a chosen instant.",
-    citation: "Wu et al. · CVPR 2024",
-    url: "https://openaccess.thecvf.com/content/CVPR2024/html/Wu_4D_Gaussian_Splatting_for_Real-Time_Dynamic_Scene_Rendering_CVPR_2024_paper.html",
-  },
   voxel: {
     definition: "A voxel is a cell in a 3D grid that can store occupancy, color or density. The series also counts voxelization, the conversion of geometry into grid cells.",
     citation: "Seitz & Dyer · CVPR 1997",
