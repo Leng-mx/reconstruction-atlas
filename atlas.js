@@ -150,7 +150,7 @@ function setChartMode(interactive) {
 
 async function loadArchive() {
   const timeout = 8000;
-  const dataUrl = "data/weeks.json?v=gaussian-terms-1";
+  const dataUrl = "data/weeks.json?v=physical-scenes-1";
   // Reuse the same weekly snapshot while a reader moves between trends and the map.
   const cacheKey = "reconstruction-atlas:" + new URL(dataUrl, location.href).href;
   try {
@@ -208,6 +208,10 @@ async function init() {
   if (!weeks.length || !allIds.length || allIds.some(id => !sourceIndex.has(id))) {
     throw new Error("Vocabulary does not match the weekly archive");
   }
+  const researchConnections = {
+    "mllm-reconstruction": "approach-scene-programs",
+    "real-to-sim": "rep-simulation-model",
+  };
   const chart = get("chart");
   const paperTimeline = get("tip-papers").getAttribute("href");
   const plot = get("plot");
@@ -975,10 +979,12 @@ async function init() {
     } else source.removeAttribute("href");
     const connections = get("tip-connections");
     get("tip-papers").hidden = term.id !== "3dgs" && term.id !== "4dgs";
-    connections.hidden = view !== "representations" && term.id !== "depth";
+    const graphNode = view === "representations" || term.id === "depth"
+      ? "rep-" + term.id : researchConnections[term.id];
+    connections.hidden = !graphNode;
     if (connections.hidden) connections.removeAttribute("href");
     else {
-      connections.href = "relationships.html#rep-" + term.id;
+      connections.href = "relationships.html#" + graphNode;
       connections.textContent = term.id === "depth" ? "Depth map connections" : "See connections";
     }
     // Keep the links next in keyboard order after their trigger.

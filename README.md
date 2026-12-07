@@ -6,4 +6,4 @@ Explore trends in 3D and 4D reconstruction, including [3D Gaussian Splatting](ht
 
 [![Weekly mentions of scene representations, including 3DGS and 4DGS](assets/atlas-preview.png)](https://leng-mx.github.io/reconstruction-atlas/representations.html)
 
-[Counting rules](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/method.md) · [Weekly data](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/weeks.json) · [Agentic inverse graphics](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/agentic-inverse-graphics.md) · [3DGS paper catalog](https://github.com/Leng-mx/reconstruction-atlas/tree/3dgs)
+[Counting rules](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/method.md) · [Weekly data](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/weeks.json) · [Agentic reconstruction and real-to-sim](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/agentic-inverse-graphics.md) · [3DGS paper catalog](https://github.com/Leng-mx/reconstruction-atlas/tree/3dgs)

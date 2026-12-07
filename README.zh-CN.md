@@ -6,4 +6,4 @@
 
 [![包括 3DGS 与 4DGS 的场景表征热度趋势](assets/atlas-preview.png)](https://leng-mx.github.io/reconstruction-atlas/representations.html)
 
-[统计口径](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/method.md) · [逐周数据](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/weeks.json) · [智能体逆图形学](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/agentic-inverse-graphics.md) · [3DGS 论文目录](https://github.com/Leng-mx/reconstruction-atlas/tree/3dgs)
+[统计口径](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/method.md) · [逐周数据](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/weeks.json) · [智能体重建与 real-to-sim](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/agentic-inverse-graphics.md) · [3DGS 论文目录](https://github.com/Leng-mx/reconstruction-atlas/tree/3dgs)

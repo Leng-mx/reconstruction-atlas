@@ -1,11 +1,11 @@
 # arXiv weekly term data
 
-The atlas counts **papers per UTC week** in a defined subset of arXiv. Sixteen series track terms in titles and abstracts. **Agentic inverse graphics** tracks studies that use or evaluate a general-purpose multimodal language model for image-conditioned reconstruction. A paper can contribute to several series.
+The atlas counts **papers per UTC week** in a defined subset of arXiv. Sixteen series track vocabulary in titles and abstracts. Three further series combine text matching with reviewed experiments to track agentic inverse graphics, real-to-sim reconstruction and simulation models. A paper may contribute to any combination of these series.
 
 ## Corpus and dates
 
 - Start with arXiv papers primarily or secondarily classified as `cs.CV`, `cs.GR`, `cs.RO`, or `eess.IV`.
-- Keep papers with a reconstruction context in the title or abstract. The rule covers photogrammetry, structure from motion, multi-view stereo, SLAM, visual odometry, depth estimation, novel-view synthesis, radiance fields, and reconstruction of geometry, scenes, or surfaces. A qualifying agentic inverse graphics study also establishes reconstruction context, including engineering-drawing papers that call the task CAD program generation. Both rules appear in [build_weeks.py](build_weeks.py).
+- Keep papers with a reconstruction context in the title or abstract. The rule covers photogrammetry, structure from motion, multi-view stereo, SLAM, visual odometry, depth estimation, novel-view synthesis, radiance fields, and reconstruction of geometry, scenes, or surfaces. A qualifying observation-based agentic, real-to-sim or simulation-model study also establishes reconstruction context. This includes engineering drawings converted to CAD programs and filmed interactions converted into simulator episodes. The rules appear in [build_weeks.py](build_weeks.py).
 - Use one record per base arXiv ID. Assign a paper to the UTC week of its initial submission, from `versions[v1].created` in the snapshot and `published` in the arXiv Atom records. Weeks start on Monday and end on Sunday. The initial dataset ends **November 29, 2026**. The current data file records its last covered day in `source.lastWeekEnd`.
 - Match terms against the title and abstract available in the snapshot or API response. These texts may include changes after the initial submission, so an early match can reflect a later revision. `firstObserved` means the earliest matching record in this corpus. Use separate sources to establish the historical origin of a method.
 
@@ -15,9 +15,11 @@ For NeRF, 3DGS, and 4DGS, matches earlier than the corresponding reference paper
 
 The normalization converts Unicode compatibility characters, folds case, treats dashes as spaces, and collapses whitespace. Whole words and phrases count once per paper per term. **Depth** uses explicit depth-map, measurement, estimation, and RGB-D phrases to reduce matches about network depth. **SDF** excludes the `truncated signed distance` expansion, while a paper mentioning standalone SDF and TSDF can qualify for both. **3DGS** and **4DGS** use explicit dimensional names and acronyms. The labels and exact patterns are in [build_weeks.py](build_weeks.py).
 
-**Agentic inverse graphics.** A general-purpose multimodal language model receives a reference image, video or engineering drawing and produces or edits the spatial layout, geometry commands or executable 3D/4D program. A benchmark counts when it runs that experiment, including an evaluated generalist baseline in a paper about a specialized model. The builder records full-paper checks by base arXiv ID in `REVIEWED_PROGRAM_STUDIES`. Its conservative text rule also recognizes previously unseen papers that explicitly link a visual input, a generalist model acting as the author, and a geometry program in a short passage in the title or abstract. This scope leaves out text-only synthesis, visual judging and specialist geometry predictors. The first matching submission in the four selected categories is OpenECAD, whose first version tested GPT-4o with CAD reference views. A 2023 engineering study evaluated GPT-4V on this task in `cs.AI` and `cs.CE`, outside the sampled categories. [OpenECAD experiments](https://arxiv.org/html/2406.09913v1) · [2023 engineering study](https://arxiv.org/abs/2311.12668) · [Thinking in Blender](https://arxiv.org/abs/2606.02580) · [LEGO-Anything](https://arxiv.org/abs/2609.36380) · [4DCodeBench](https://arxiv.org/abs/2610.03715)
+**Agentic inverse graphics** tracks a general-purpose multimodal model or coding agent making reconstruction decisions from visual evidence. These can be a scene program, an asset and its pose, a support relation, a joint, or material parameters. A study can qualify through a demonstrated generalist baseline. The visual experiment in the original GraphDreamer appendix, for example, uses GPT-4V to recover a scene graph and approximate object locations. [GraphDreamer, appendix C](https://arxiv.org/html/2312.00093v1#A3)
 
-Through November 29, 2026, the series counts 31 studies, with 5 in 2024, 6 in 2025 and 20 in 2026.
+**Real-to-sim** tracks the task of building or fitting a simulator counterpart to an observed real scene, object or interaction. **Simulation models** tracks a representation recovered from observations that can be executed in a simulator, such as a jointed asset or a deformable body with fitted material parameters. Drawings or rendered reference views can support the representation series. Real-to-sim additionally requires a real referent. The two series overlap with agentic reconstruction when the agent contributes to building that counterpart. [Definitions and study examples](agentic-inverse-graphics.md)
+
+For these three series, the matcher combines explicit roles in the metadata with individually reviewed studies keyed by base arXiv ID. The review records cover experiments described only in the full paper, distinguish the task from the output, and remove ambiguous matches such as tactile image style transfer. Qualifying work with different terminology or insufficient detail in its metadata can remain uncounted. The series measure coverage within the sampled arXiv categories. [Reviewed IDs and matching rules](build_weeks.py)
 
 Every record in [weeks.json](weeks.json) pairs a UTC Monday (`date`) with the corpus paper count (`n`) and a vector of integer term counts (`c`) in the order listed under `terms`. Each paper contributes at most once to each matching term and can contribute to several terms.
 
@@ -28,11 +30,12 @@ The trend charts pool counts in non-overlapping periods aligned to Monday, Janua
 | Role in the atlas | Weekly series |
 | --- | --- |
 | Research fields | Photogrammetry, dynamic scene reconstruction |
-| Inference tasks | Structure from motion, multi-view stereo, shape from shading, SLAM |
+| Inference tasks | Structure from motion, multi-view stereo, shape from shading, SLAM, real-to-sim |
 | Method families | Agentic inverse graphics |
 | Cross-cutting topic | Depth & RGB-D, including observations, estimation and supervision |
 | Geometry and motion representations | Point clouds, meshes, voxel grids, SDF, TSDF, scene flow |
 | Appearance and dynamic scene representations | NeRF, 3DGS, 4DGS |
+| Physics and interaction representations | Simulation models |
 
 The chart groups describe each term’s role. The archive’s older `family` field records broad subject tags such as capture or motion. SfM and MVS name estimation tasks here. A paper can tackle either task with a particular pipeline. The dynamic scene series also matches papers that mention dynamic objects or non-rigid motion in a reconstruction context. [ISPRS definition of photogrammetry](https://www.isprs.org/society/) · [Structure-from-Motion Revisited](https://openaccess.thecvf.com/content_cvpr_2016/html/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html) · [MVSNet](https://arxiv.org/abs/1804.02505)
 
@@ -42,7 +45,7 @@ The relationship map groups techniques by how they reconstruct a scene. For exam
 
 ## Sources and reproduction
 
-The historical input is Cornell's arXiv metadata snapshot, pinned to Hugging Face mirror revision `c428226b689a0e17db2cd55265133b9eca15d97f`. The snapshot contributes submissions before October 19, 2026. ArXiv's official Atom API supplies the six initial complete weeks from October 19 to November 29, as well as subsequent updates. Checks cover snapshot shard count, snapshot row count, unique IDs, complete pagination, and per-record week bounds. The generated source metadata includes the Atom page digests and the partial overlap with the historical snapshot. [Cornell distribution](https://www.kaggle.com/datasets/Cornell-University/arxiv) · [Pinned mirror](https://huggingface.co/datasets/librarian-bots/arxiv-metadata-snapshot/tree/c428226b689a0e17db2cd55265133b9eca15d97f) · [arXiv Atom API](https://info.arxiv.org/help/api/user-manual.html)
+The historical input is Cornell's arXiv metadata snapshot, pinned to Hugging Face mirror revision `c428226b689a0e17db2cd55265133b9eca15d97f`. The snapshot contributes submissions before October 19, 2026. ArXiv's official Atom API supplies complete UTC weeks from October 19 onward. Checks cover snapshot shard count, snapshot row count, unique IDs, complete pagination, and per-record week bounds. The generated source metadata includes the Atom page digests and the partial overlap with the historical snapshot. [Cornell distribution](https://www.kaggle.com/datasets/Cornell-University/arxiv) · [Pinned mirror](https://huggingface.co/datasets/librarian-bots/arxiv-metadata-snapshot/tree/c428226b689a0e17db2cd55265133b9eca15d97f) · [arXiv Atom API](https://info.arxiv.org/help/api/user-manual.html)
 
 ### Weekly updates
 
@@ -77,7 +80,7 @@ done
 (cd "$atlas_cache" && sha256sum --check "$atlas_checksum")
 python -m pip install pyarrow==22.0.0
 python "$atlas_data/build_weeks.py" --snapshot-dir "$atlas_cache" \
-  --atom-cache "$atlas_cache/atom" --atom-start 2026-10-19 --as-of 2026-12-05
+  --atom-cache "$atlas_cache/atom" --atom-start 2026-10-19 --as-of 2026-12-07
 ```
 
 The builder caches fetched Atom pages outside the checkout. Keeping the cache preserves the inputs for an exact rerun. A later fresh query can return revised titles, abstracts, or categories. The published atlas includes the weekly aggregates, the matching rules and citations. The reviewed arXiv IDs in the builder identify the full-paper evidence for the generalist series.

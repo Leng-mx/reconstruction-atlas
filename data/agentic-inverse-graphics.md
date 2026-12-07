@@ -1,59 +1,25 @@
-# Agentic inverse graphics
+# From observations to editable and simulatable scenes
 
-Give a multimodal model a photograph or video and ask it to reconstruct what the camera saw. The model can write a Blender program that sets the camera, builds the geometry and assigns materials. It can then render its work, compare the result with the reference and revise the program. For a single photograph, unseen surfaces and absolute scale can remain ambiguous even when the original view matches well. [Explore the weekly series](https://leng-mx.github.io/reconstruction-atlas/#term-mllm-reconstruction)
+A room photograph can tell us where a cabinet stands. A video of someone opening it can also reveal the hinge axis and range of motion. Recovering the room layout, estimating the hinge, and testing the reconstructed cabinet in a simulator answer different questions. The atlas tracks three parts of this work.
 
-| Study | Visual input | What the model produces |
-| --- | --- | --- |
-| OpenECAD · June 2024 | Three views of a CAD part | A baseline gives GPT-4o the views and asks it to write sketch and solid-construction commands. The authors also evaluate their own fine-tuned models. [First version](https://arxiv.org/abs/2406.09913v1) |
-| IR3D-Bench · NeurIPS 2025, Datasets and Benchmarks | One scene image | An executable scene. The benchmark evaluates geometry, spatial relations and appearance separately. [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/0ac5ec73577646c2a5b3dded72b9ecfd-Abstract-Datasets_and_Benchmarks_Track.html) |
-| Thinking in Blender · June 2026 | One image | Claude Opus 4.7 writes and checks successive versions of a Blender scene, recovering geometry, materials and lighting in stages. [Paper](https://arxiv.org/abs/2606.02580) |
-| LEGO-Anything · September 2026 | One scene image | A coding agent, including GPT-6 Astra in the evaluation, writes, executes and revises a Blender program. The resulting scene supports new views and object queries. [Paper](https://arxiv.org/abs/2609.36380) |
-| 4DCodeBench · October 2026 | One video | GPT-6 and Claude agents write executable programs for moving scenes. The benchmark evaluates geometry, appearance and motion. [Paper](https://arxiv.org/abs/2610.03715) · [Experiments](https://4dcodebench.com/) |
-| SceneWright · November 2026 | Calibrated photographs or a survey video | Coding agents reconstruct an editable outdoor scene. Results include sparse-view and dense-view tasks. [Paper](https://arxiv.org/abs/2611.40692) |
+| Atlas series | What a paper must demonstrate or describe |
+| --- | --- |
+| [Agentic inverse graphics](https://leng-mx.github.io/reconstruction-atlas/#term-mllm-reconstruction) · method | A general-purpose multimodal model or coding agent uses visual evidence to write or revise a scene, select and place assets, or infer a component such as articulation, material, or support relationships. The output can be a single structured prediction or the result of a render-and-revise loop. |
+| [Real-to-sim reconstruction](https://leng-mx.github.io/reconstruction-atlas/#term-real-to-sim) · task | Observations of a particular real object, scene, or event guide the construction or fitting of a counterpart for simulation. The resulting model may approximate the observed object's behavior or preserve a room's layout and affordances using substitute assets. |
+| [Simulation models](https://leng-mx.github.io/reconstruction-atlas/representations.html#term-simulation-model) · representation | The recovered model encodes something a simulator can execute, such as joint motion, collisions and contacts, or a deformable material's response to a force. An articulated body description and a fitted spring–mass model are two examples. |
 
-<details>
-<summary>All studies in the November 29, 2026 archive (31)</summary>
+## How the distinctions show up in papers
 
-Each paper below tests a general-purpose model on visual input. Some recover an entire scene. Others recover a specific part of it, such as the room layout in HARMONY or the joint structure in SPARK. Baseline experiments count even when the model fails to reproduce the target.
+| Study | What is recovered from the observation |
+| --- | --- |
+| PAC-NeRF · 2023 | Multi-view videos constrain both object shape and physical parameters, including the elasticity of a real ball. A differentiable simulator fits the material from motion. This is an example of real-to-sim through numerical optimization. [Paper](https://arxiv.org/abs/2303.05512) |
+| ACDC · 2024 | From one room photograph, the system retrieves objects with similar affordances. GPT helps choose the substitute asset and its orientation. The assembled scene preserves layout and interaction while allowing different cabinet or drawer models. [Method](https://arxiv.org/html/2410.07408v1) |
+| Articulate-Anything · 2024 | In the video-conditioned experiments, vision-language models write and check joint descriptions so the simulated object moves like the one in the video. These experiments connect all three series. [Paper](https://arxiv.org/abs/2410.13882) |
+| PhysSplat · 2024 preprint, ICCV 2025 | The preprint calls the system *Sim Anything*. GPT-4V infers material candidates and physical parameters from images of reconstructed objects. Gaussians provide the visual scene, and particles carry the simulated response. The estimates are visual material priors. [Original method](https://arxiv.org/html/2411.12789v1) · [Project](https://sim-gs.github.io/) |
+| IR3D-Bench · 2025 | A vision-language agent uses programming and rendering tools to recreate the scene in an image. The benchmark measures geometry, spatial relations and appearance. This is an example of agentic reconstruction evaluated on visual fidelity. [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/0ac5ec73577646c2a5b3dded72b9ecfd-Abstract-Datasets_and_Benchmarks_Track.html) |
+| Agentic Real2Sim · 2026 | Vision-language agents turn recordings of robot–object interaction into MuJoCo episodes with scene geometry, object states and physical parameters. The authors test replay and interaction in the recovered environments. [Project and paper](https://agentic-real2sim.github.io/) |
+| RoboSimReady · 2026 | Given a room video, object references, or a robot demonstration, coding agents produce native simulator assets. The benchmark checks loading, contact stability, articulation and replay separately from reconstruction fidelity. [Paper](https://arxiv.org/abs/2612.00957) |
 
-**2024**
+Papers can appear in more than one series. A VLM that only judges a final render supplies evaluation evidence. A policy trained in a procedurally generated kitchen supplies sim-to-real evidence. Counting either as reconstruction requires an experiment that recovers a scene component from observations. [RoboCasa](https://arxiv.org/abs/2406.02523) illustrates the distinction with its procedurally assembled kitchens and generated assets.
 
-- [OpenECAD](https://arxiv.org/abs/2406.09913)
-- [Img2CAD (VLM-assisted conditional factorization)](https://arxiv.org/abs/2408.01437)
-- [Articulate-Anything](https://arxiv.org/abs/2410.13882)
-- [CAD-Assistant](https://arxiv.org/abs/2412.13810)
-- [CAD-GPT](https://arxiv.org/abs/2412.19663)
-
-**2025**
-
-- [BlenderGym](https://arxiv.org/abs/2504.01786)
-- [CAD-Coder (image-to-CAD evaluation)](https://arxiv.org/abs/2505.14646)
-- [VideoCAD](https://arxiv.org/abs/2505.24838)
-- [IR3D-Bench](https://arxiv.org/abs/2506.23329)
-- [SPARK](https://arxiv.org/abs/2512.01629)
-- [ReCAD](https://arxiv.org/abs/2512.06328)
-
-**2026**
-
-- [Vision-as-Inverse-Graphics Agent](https://arxiv.org/abs/2601.11109)
-- [Zero-to-CAD](https://arxiv.org/abs/2604.24479)
-- [CADBench](https://arxiv.org/abs/2605.10873)
-- [Code-as-Room](https://arxiv.org/abs/2605.18451)
-- [3DCodeBench](https://arxiv.org/abs/2606.01057)
-- [Thinking in Blender](https://arxiv.org/abs/2606.02580)
-- [3D-CoS](https://arxiv.org/abs/2606.10478)
-- [OmniMech](https://arxiv.org/abs/2608.05539)
-- [NeoWorld-Pro](https://arxiv.org/abs/2608.24212)
-- [3DHarnessBench](https://arxiv.org/abs/2609.06535)
-- [HARMONY](https://arxiv.org/abs/2609.26793)
-- [LEGO-Anything](https://arxiv.org/abs/2609.36380)
-- [4DCodeBench](https://arxiv.org/abs/2610.03715)
-- [GATOR](https://arxiv.org/abs/2610.11215)
-- [BlenderWorld](https://arxiv.org/abs/2610.23986)
-- [SceneRig](https://arxiv.org/abs/2610.28585)
-- [Learning to Code the World](https://arxiv.org/abs/2610.37046)
-- [Parametric CAD Bench v3](https://arxiv.org/abs/2611.02659)
-- [Frontier3DBench](https://arxiv.org/abs/2611.09017)
-- [LightHarness](https://arxiv.org/abs/2611.24565)
-
-</details>
+The chart counts each paper once per series in the week of its first arXiv submission. The examples above illustrate the definitions. The published matcher lists the individually reviewed records, including image-to-CAD and Blender-code studies whose abstracts omit the relevant experiment. [Weekly counting rules](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/method.md) · [Reviewed record IDs and matching rules](https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/build_weeks.py) · [Explore method–representation links](https://leng-mx.github.io/reconstruction-atlas/relationships.html#rep-simulation-model)

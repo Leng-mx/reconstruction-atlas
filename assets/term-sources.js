@@ -80,9 +80,19 @@ const termReferences = {
     citation: "Seitz & Dyer · CVPR 1997",
     url: "https://www.cs.cmu.edu/~seitz/vcolor.html",
   },
+  "real-to-sim": {
+    definition: "Reconstruct an observed object, scene or interaction inside a simulator. A model of a real cabinet, for example, can reproduce how its doors and drawers move.",
+    citation: "Chen et al. · URDFormer, RSS 2024",
+    url: "https://urdformer.github.io/",
+  },
   "mllm-reconstruction": {
-    definition: "A multimodal language model reads images or video and builds a 3D scene by writing code or operating a modeling tool. It can render a new view or compare a rendering with the input and revise the scene.",
-    citation: "Li et al. · LEGO-Anything, 2026",
-    url: "https://arxiv.org/abs/2609.36380",
+    definition: "A general-purpose multimodal model uses observations to decide what to build. It can write scene code, select and arrange parts, infer joints or direct tools to fit a scene. Renderings and simulated motion can guide revisions.",
+    citation: "Le et al. · Articulate-Anything, ICLR 2025",
+    url: "https://articulate-anything.github.io/",
+  },
+  "simulation-model": {
+    definition: "A recovered model that a simulator can run. It can encode joint limits on a cabinet, the collision geometry of a rigid object or material properties that let a cloth deform under a new force.",
+    citation: "Jiang et al. · PhysTwin, ICCV 2025",
+    url: "https://jianghanxiao.github.io/phystwin-web/",
   },
 };

@@ -218,8 +218,8 @@ window.addEventListener("resize", refreshCard);
 function followFragment() {
   const id = location.hash.slice(1);
   const target = document.getElementById(id);
-  if (target?.matches('.relation-node[data-side="representation"]')) {
-    // A deep link already traces this representation. A tap can return straight to its trend.
+  if (target?.matches(".relation-node")) {
+    // Keep the traced node selected on touch. A representation tap returns to its trend.
     pinned = matchMedia("(pointer: coarse) and (hover: none)").matches ? target : null;
     target.focus({preventScroll: true});
     show(target);

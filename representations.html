@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#f4ecd8" />
     <meta
       name="description"
-      content="Weekly trends in scene representations, including 3D and 4D Gaussian splatting."
+      content="Weekly trends in scene representations, from meshes and Gaussian splats to simulation models."
     />
     <title>Representations · Reconstruction Atlas</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css?v=gaussian-terms-1" />
-    <script defer src="assets/term-sources.js?v=gaussian-terms-1"></script>
-    <script defer src="assets/taxonomy.js?v=gaussian-terms-1"></script>
-    <script defer src="atlas.js?v=gaussian-terms-1"></script>
+    <script defer src="assets/term-sources.js?v=physical-scenes-1"></script>
+    <script defer src="assets/taxonomy.js?v=physical-scenes-1"></script>
+    <script defer src="atlas.js?v=physical-scenes-1"></script>
   </head>
   <body data-view="representations">
     <a class="skip" href="#chart-sheet">Skip to chart</a>
@@ -62,8 +62,8 @@
             </div>
             <p id="load-error" role="alert" hidden>Weekly data is unavailable.</p>
             <div class="chart-fallback" id="chart-fallback">
-              <a href="assets/representation-bands.png?v=gaussian-terms-1" aria-label="Open the full-size Representations chart">
-                <img src="assets/representation-bands.png?v=gaussian-terms-1" alt="Representations since 2016, with one sample per 13 weeks" width="1140" height="736" />
+              <a href="assets/representation-bands.png?v=physical-scenes-1" aria-label="Open the full-size Representations chart">
+                <img src="assets/representation-bands.png?v=physical-scenes-1" alt="Representations since 2016, with one sample per 13 weeks" width="1140" height="736" />
               </a>
               <a href="3dgs.html">3DGS paper timeline ↗</a>
             </div>
@@ -158,7 +158,7 @@
                 A single-term category shows the share of corpus papers mentioning that term.
               </p>
               <p>
-                NeRF encodes a radiance field. 3DGS uses explicit Gaussian splats, and 4DGS tracks splats that vary over time. Scene flow describes 3D motion. The Research page carries the broader Depth &amp; RGB-D series.
+                NeRF encodes a radiance field. 3DGS uses explicit Gaussian splats, and 4DGS tracks splats that vary over time. A simulation model specifies how the reconstructed scene behaves, for instance which parts are hinged or which surfaces can collide.
               </p>
               <div class="method-links">
                 <a
@@ -166,6 +166,7 @@
                   >Corpus and vocabulary rules</a
                 >
                 <a href="data/weeks.json">Weekly data</a>
+                <a href="https://github.com/Leng-mx/reconstruction-atlas/blob/main/data/agentic-inverse-graphics.md">Agentic reconstruction and real-to-sim</a>
                 <a href="https://info.arxiv.org/help/bulk_data.html"
                   >arXiv metadata</a
                 >
