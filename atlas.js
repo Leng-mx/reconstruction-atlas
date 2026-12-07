@@ -588,6 +588,7 @@ async function init() {
         "text",
         {
           class: "band-label",
+          stroke: palette[j],
           "data-tone": labelTone(palette[j]),
           "text-anchor": "middle",
           "dominant-baseline": "central",
@@ -728,20 +729,17 @@ async function init() {
       } else bands.append(layer);
       bandLayers.push(layer);
     }
-    for (const fraction of [0, 0.25, 0.5, 0.75, 1]) {
-      const x = axis + w * fraction;
-      marks.append(
-        element("line", {
-          x1: x,
-          x2: x,
-          y1: 0,
-          y2: height,
-          stroke: "#536d5a",
-          "stroke-opacity": 0.16,
-          "stroke-width": 0.7,
-          "stroke-dasharray": "2 5",
-        }),
-      );
+    // Subdivide the four labelled intervals on the active share scale.
+    const wideGrid = w >= 720;
+    const divisionsPerQuarter = wideGrid ? 5 : 2;
+    const divisions = 4 * divisionsPerQuarter;
+    plot.style.setProperty("--minor-tick-step", `${100 / divisions}%`);
+    for (let i = 1; i < divisions; i++) {
+      const x = axis + w * i / divisions;
+      marks.append(element("line", {
+        class: i % divisionsPerQuarter === 0 ? "share-rule major" : "share-rule",
+        x1: x, x2: x, y1: 0, y2: height,
+      }));
     }
     rows.forEach((row, i) => {
       const y = positions[i].middle;
@@ -753,7 +751,11 @@ async function init() {
       }));
     });
     const tickSpacing = short ? 29 : 14;
+    const minGridGap = wideGrid ? 12 : 18;
+    const monthHeight = rowH * (365.2425 / 12 / 7);
+    const monthStep = [1, 3, 6].find(step => step * monthHeight >= minGridGap);
     let lastTick = -tickSpacing;
+    let lastGuide = -minGridGap;
     for (let i = 0; i < length; i++) {
       const date = weeks[start + i].date;
       const previous = i ? weeks[start + i - 1].date : "";
@@ -782,12 +784,24 @@ async function init() {
             x2: width,
             y1: y,
             y2: y,
-            stroke: "#536d5a",
-            "stroke-opacity": 0.22,
-            "stroke-width": 0.7,
           }),
         );
         lastTick = y;
+        lastGuide = y;
+      } else if (y - lastGuide >= minGridGap && height - y >= minGridGap / 2) {
+        const month = Number(date.slice(5, 7));
+        const startsMonth = date.slice(0, 7) !== previous.slice(0, 7);
+        const monthGuide = startsMonth && monthStep && (month - 1) % monthStep === 0;
+        // For close-up views, the first and third archive Mondays split each month.
+        const day = Number(date.slice(8));
+        const weekGuide = short && (rowH >= minGridGap ||
+          (2 * rowH >= minGridGap && day >= 15 && day <= 21));
+        if (monthGuide || weekGuide) {
+          marks.append(element("line", {
+            class: "time-guide", x1: axis, x2: width, y1: y, y2: y,
+          }));
+          lastGuide = y;
+        }
       }
     }
     drawBandLabels(marks, slices, positions);

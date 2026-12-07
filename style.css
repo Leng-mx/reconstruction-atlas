@@ -207,7 +207,7 @@ button, select { cursor: pointer; }
   font-variant-numeric: tabular-nums;
 }
 .ruler { position: relative; }
-/* Short 5% and long 25% ticks extend the share scale down to the figure. */
+/* The ruler and the SVG share the same subdivisions at each canvas width. */
 .ruler::after {
   content: "";
   position: absolute;
@@ -215,7 +215,7 @@ button, select { cursor: pointer; }
   height: 6px;
   background:
     repeating-linear-gradient(90deg, #768978 0 1px, transparent 1px 25%) bottom / 100% 5px no-repeat,
-    repeating-linear-gradient(90deg, #a7b2a3 0 1px, transparent 1px 5%) bottom / 100% 3px no-repeat;
+    repeating-linear-gradient(90deg, #a7b2a3 0 1px, transparent 1px var(--minor-tick-step, 5%)) bottom / 100% 3px no-repeat;
   border-right: 1px solid #889b89;
   pointer-events: none;
 }
@@ -308,10 +308,22 @@ button, select { cursor: pointer; }
   border: 1px solid #4c584ad9;
 
 }
+.share-rule, .time-guide, .time-rule {
+  stroke: #243843;
+  fill: none;
+}
+.share-rule, .time-guide {
+  stroke-width: .8;
+  stroke-opacity: .25;
+}
+.time-guide { stroke-opacity: .20; }
+.share-rule.major, .time-rule {
+  stroke-width: 1;
+  stroke-opacity: .36;
+}
 .time-rule.major {
-  stroke: #354e40;
-  stroke-width: 0.95;
-  stroke-opacity: 0.42;
+  stroke-width: 1.2;
+  stroke-opacity: .5;
 }
 .year-label.major {
   fill: #263e31;
@@ -695,6 +707,9 @@ button, select { cursor: pointer; }
   * { transition: none !important; }
 }
 .band-label {
+  paint-order: stroke fill;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 600;
   pointer-events: none;

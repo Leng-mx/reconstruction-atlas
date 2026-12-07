@@ -15,13 +15,12 @@ const atlasTaxonomy = {
     ],
   },
   colors: {
-    photogrammetry: "#415f50", sfm: "#789981", mvs: "#b9c49c",
-    shading: "#d7a386", "mllm-reconstruction": "#9b655d",
-    slam: "#62798e", dynamic: "#bfd1c7",
-    depth: "#d3b990", sceneflow: "#aebfc8",
-    pointcloud: "#b69770", mesh: "#dfc8a9",
-    voxel: "#c8c0ca", sdf: "#7c7088", tsdf: "#b293a5",
-    nerf: "#b8c3a2", "3dgs": "#437564", "4dgs": "#8caf9d",
+    photogrammetry: "#39685d", dynamic: "#c6cda6",
+    sfm: "#79a696", mvs: "#dabe7e", shading: "#bf8472", slam: "#536284",
+    "mllm-reconstruction": "#975f48", depth: "#d7afa0",
+    pointcloud: "#769980", mesh: "#dfc6a2",
+    voxel: "#a0b8c7", sdf: "#716284", tsdf: "#c4a1af", sceneflow: "#75a8aa",
+    nerf: "#d4bd7d", "3dgs": "#355f55", "4dgs": "#a2c0ab",
   },
 };
 for (const [view, families] of Object.entries(atlasTaxonomy.families)) {
