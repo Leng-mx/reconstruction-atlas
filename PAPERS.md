@@ -103,7 +103,7 @@
 | ECCV | [BAGS: Blur Agnostic Gaussian Splatting through Multi-Scale Kernel Modeling](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/10394_ECCV_2024_paper.php>) | [Code](https://github.com/snldmt/BAGS) | 93 |
 | ECCV | [CG-SLAM: Efficient Dense RGB-D SLAM in a Consistent Uncertainty-aware 3D Gaussian Field](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/3580_ECCV_2024_paper.php>) | [Code](https://github.com/hjr37/CG-SLAM) | 125 |
 | ECCV | [CityGaussian: Real-time High-quality Large-Scale Scene Rendering with Gaussians](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/2472_ECCV_2024_paper.php>) | [Code](https://github.com/Linketic/CityGaussian) | 1,300 |
-| ECCV | [Compact 3D Scene Representation via Self-Organizing Gaussian Grids](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/11348_ECCV_2024_paper.php>) | [Code](https://github.com/fraunhoferhhi/Self-Organizing-Gaussians) | 403 |
+| ECCV | [Compact 3D Scene Representation via Self-Organizing Gaussian Grids](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/11348_ECCV_2024_paper.php>) | [Code](https://github.com/fraunhoferhhi/Self-Organizing-Gaussians) | 404 |
 | ECCV | [CompGS: Smaller and Faster Gaussian Splatting with Vector Quantization](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/4735_ECCV_2024_paper.php>) | [Code](https://github.com/UCDvision/compact3d) | 228 |
 | ECCV | [Deblurring 3D Gaussian Splatting](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/7539_ECCV_2024_paper.php>) | [Code](https://github.com/benhenryL/Deblurring-3D-Gaussian-Splatting) | 345 |
 | ECCV | [DGD: Dynamic 3D Gaussians Distillation](<https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/8614_ECCV_2024_paper.php>) | [Code](https://github.com/Isaaclabe/DGD-Dynamic-3D-Gaussians-Distillation) | 70 |
@@ -419,7 +419,7 @@
 | ICCV | [4D Gaussian Splatting SLAM](<https://openaccess.thecvf.com/content/ICCV2025/html/Li_4D_Gaussian_Splatting_SLAM_ICCV_2025_paper.html>) | — | — |
 | ICCV | [7DGS: Unified Spatial-Temporal-Angular Gaussian Splatting](<https://openaccess.thecvf.com/content/ICCV2025/html/Gao_7DGS_Unified_Spatial-Temporal-Angular_Gaussian_Splatting_ICCV_2025_paper.html>) | — | — |
 | ICCV | [A Constrained Optimization Approach for Gaussian Splatting from Coarsely-posed Images and Noisy Lidar Point Clouds](<https://openaccess.thecvf.com/content/ICCV2025/html/Peng_A_Constrained_Optimization_Approach_for_Gaussian_Splatting_from_Coarsely-posed_Images_ICCV_2025_paper.html>) | [Code](https://github.com/eldentse/contrained-optimization-3dgs) | 21 |
-| ICCV | [AAA-Gaussians: Anti-Aliased and Artifact-Free 3D Gaussian Rendering](<https://openaccess.thecvf.com/content/ICCV2025/html/Steiner_AAA-Gaussians_Anti-Aliased_and_Artifact-Free_3D_Gaussian_Rendering_ICCV_2025_paper.html>) | [Code](https://github.com/DerThomy/AAA-Gaussians) | 63 |
+| ICCV | [AAA-Gaussians: Anti-Aliased and Artifact-Free 3D Gaussian Rendering](<https://openaccess.thecvf.com/content/ICCV2025/html/Steiner_AAA-Gaussians_Anti-Aliased_and_Artifact-Free_3D_Gaussian_Rendering_ICCV_2025_paper.html>) | [Code](https://github.com/DerThomy/AAA-Gaussians) | 64 |
 | ICCV | [AccidentalGS: 3D Gaussian Splatting from Accidental Camera Motion](<https://openaccess.thecvf.com/content/ICCV2025/html/Mao_AccidentalGS_3D_Gaussian_Splatting_from_Accidental_Camera_Motion_ICCV_2025_paper.html>) | — | — |
 | ICCV | [AD-GS: Object-Aware B-Spline Gaussian Splatting for Self-Supervised Autonomous Driving](<https://openaccess.thecvf.com/content/ICCV2025/html/Xu_AD-GS_Object-Aware_B-Spline_Gaussian_Splatting_for_Self-Supervised_Autonomous_Driving_ICCV_2025_paper.html>) | [Code](https://github.com/JiaweiXu8/AD-GS) | 47 |
 | ICCV | [BezierGS: Dynamic Urban Scene Reconstruction with Bezier Curve Gaussian Splatting](<https://openaccess.thecvf.com/content/ICCV2025/html/Ma_BezierGS_Dynamic_Urban_Scene_Reconstruction_with_Bezier_Curve_Gaussian_Splatting_ICCV_2025_paper.html>) | [Code](https://github.com/LogosIntelligenceLab/BezierGS) | 139 |
@@ -1641,10 +1641,10 @@
 | NeurIPS (program) | [StoSplat: Ray-Aligned Stochastic Preconditioning for Feed-Forward 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/155026>) | — | — |
 | NeurIPS (program) | [U-MVP: Encode Locally, Decode Globally for Feed-Forward 3D Gaussian Splatting](<https://neurips.cc/virtual/2026/poster/155292>) | — | — |
 | NeurIPS · [Official program](<https://neurips.cc/virtual/2026/poster/153643>) | [UltraVoxelGS: Voxel-First Feed-Forward Gaussian Splatting for 3D Ultrasound Reconstruction](<https://arxiv.org/abs/2611.11951>) | [Code](https://github.com/YuebyYue/UltraVoxelGS-camera-ready) | 5 |
-| NeurIPS (program) | [UniSHARP: Universal Sharp Monocular View Synthesis](<https://neurips.cc/virtual/2026/poster/148426>) | [Code](https://github.com/Insta360-Research-Team/UniSHARP) | 347 |
+| NeurIPS (program) | [UniSHARP: Universal Sharp Monocular View Synthesis](<https://neurips.cc/virtual/2026/poster/148426>) | [Code](https://github.com/Insta360-Research-Team/UniSHARP) | 348 |
 | SIGGRAPH | [Generalizable and Relightable Gaussian Splatting for Human Novel View Synthesis](<https://doi.org/10.1145/3799902.3811132>) | — | — |
 | SIGGRAPH | [VFAvatar: Feed-Forward 3D Avatar Reconstruction from Casual Image Collections](<https://doi.org/10.1145/3799902.3811171>) | — | — |
-| SIGGRAPH Asia | [InfiniSplat: Implicit Gaussian Decoding for Large-Baseline Monocular View Synthesis](<https://doi.org/10.1145/3842585>) | [Code](https://github.com/zju3dv/InfiniSplat) | 837 |
+| SIGGRAPH Asia | [InfiniSplat: Implicit Gaussian Decoding for Large-Baseline Monocular View Synthesis](<https://doi.org/10.1145/3842585>) | [Code](https://github.com/zju3dv/InfiniSplat) | 838 |
 | SIGGRAPH Asia | [OMEGA-Avatar: One-shot Modeling of 360° Gaussian Avatars](<https://doi.org/10.1145/3829340.3842298>) | — | — |
 | SIGGRAPH Asia | [Tele360: Real-Time Feed-forward Human Reconstruction from Sparse Unposed Cameras](<https://doi.org/10.1145/3842578>) | — | — |
 | SIGGRAPH Asia | [VoLoDSplat: Voxel-based Hierarchical Feed-forward Gaussian Splatting](<https://doi.org/10.1145/3829340.3842198>) | — | — |
